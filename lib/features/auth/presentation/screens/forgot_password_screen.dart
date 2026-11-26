@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_flame_logo.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -101,9 +102,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         });
         _startCooldown();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Correo de recuperación reenviado con éxito.'),
-            backgroundColor: Color(0xFF10B981),
+          SnackBar(
+            content: Text(context.l10n.authForgotResendSuccess),
+            backgroundColor: const Color(0xFF10B981),
           ),
         );
       }
@@ -168,8 +169,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'RECUPERACIÓN DE CONTRASEÑA',
-                    style: TextStyle(
+                    context.l10n.authForgotHeader,
+                    style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 3.0,
@@ -199,7 +200,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   const SizedBox(height: 24),
                   Text(
-                    '© ${DateTime.now().year} PyrosFit. Todos los derechos reservados.',
+                    context.l10n.commonCopyright(DateTime.now().year),
                     style: const TextStyle(
                       fontSize: 11,
                       color: AppTheme.mutedForeground,
@@ -215,14 +216,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildFormState() {
+    final l10n = context.l10n;
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            '¿Olvidaste tu contraseña?',
-            style: TextStyle(
+          Text(
+            l10n.authForgotTitle,
+            style: const TextStyle(
               fontFamily: 'DelaGothicOne',
               fontSize: 20,
               color: AppTheme.foreground,
@@ -230,9 +232,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
-          const Text(
-            'No te preocupes. Ingresa tu correo electrónico y te enviaremos un enlace seguro para restablecerla.',
-            style: TextStyle(
+          Text(
+            l10n.authForgotSubtitle,
+            style: const TextStyle(
               fontSize: 13,
               color: AppTheme.mutedForeground,
               height: 1.4,
@@ -265,9 +267,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             const SizedBox(height: 16),
           ],
 
-          const Text(
-            'CORREO ELECTRÓNICO',
-            style: TextStyle(
+          Text(
+            l10n.authForgotEmailLabel,
+            style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.2,
@@ -281,7 +283,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             autofillHints: const [AutofillHints.email],
             style: const TextStyle(color: AppTheme.foreground, fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'tu@correo.com',
+              hintText: l10n.authForgotEmailHint,
               hintStyle: const TextStyle(color: Color(0xFF71717A), fontSize: 14),
               prefixIcon: const Icon(Icons.mail_outline_rounded, color: AppTheme.mutedForeground, size: 20),
               filled: true,
@@ -306,11 +308,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'Por favor ingresa tu correo electrónico';
+                return l10n.authForgotEmailEmpty;
               }
               final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
               if (!emailRegex.hasMatch(value.trim())) {
-                return 'Ingresa un correo electrónico válido';
+                return l10n.authForgotEmailInvalid;
               }
               return null;
             },
@@ -349,8 +351,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   child: _isLoading
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            SizedBox(
+                          children: [
+                            const SizedBox(
                               height: 18,
                               width: 18,
                               child: CircularProgressIndicator(
@@ -358,10 +360,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                               ),
                             ),
-                            SizedBox(width: 10),
+                            const SizedBox(width: 10),
                             Text(
-                              'Enviando...',
-                              style: TextStyle(
+                              l10n.commonSending,
+                              style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
@@ -371,12 +373,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(Icons.send_rounded, color: Colors.white, size: 18),
-                            SizedBox(width: 8),
+                          children: [
+                            const Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                            const SizedBox(width: 8),
                             Text(
-                              'Enviar enlace de recuperación',
-                              style: TextStyle(
+                              l10n.authForgotSendLink,
+                              style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
@@ -398,9 +400,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: TextButton.icon(
               onPressed: () => context.go('/login'),
               icon: const Icon(Icons.arrow_back_rounded, size: 16, color: AppTheme.mutedForeground),
-              label: const Text(
-                'Volver a Iniciar Sesión',
-                style: TextStyle(
+              label: Text(
+                l10n.authForgotBackToLogin,
+                style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppTheme.mutedForeground,
@@ -414,6 +416,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildSuccessState() {
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -451,9 +454,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               color: const Color(0xFF10B981).withOpacity(0.3),
             ),
           ),
-          child: const Text(
-            'CORREO ENVIADO',
-            style: TextStyle(
+          child: Text(
+            l10n.authForgotEmailSentBadge,
+            style: const TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
@@ -462,9 +465,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          '¡Revisa tu bandeja!',
-          style: TextStyle(
+        Text(
+          l10n.authForgotCheckInboxTitle,
+          style: const TextStyle(
             fontFamily: 'DelaGothicOne',
             fontSize: 20,
             color: AppTheme.foreground,
@@ -473,7 +476,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Hemos enviado un mensaje a $_submittedEmail con el enlace seguro para restablecer tu contraseña.',
+          l10n.authForgotCheckInboxSubtitle(_submittedEmail),
           style: const TextStyle(
             fontSize: 13,
             color: AppTheme.mutedForeground,
@@ -494,14 +497,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Row(
                 children: [
-                  Icon(Icons.timer_outlined, size: 15, color: AppTheme.primaryGlow),
-                  SizedBox(width: 6),
+                  const Icon(Icons.timer_outlined, size: 15, color: AppTheme.primaryGlow),
+                  const SizedBox(width: 6),
                   Text(
-                    'Vigencia del enlace:',
-                    style: TextStyle(
+                    l10n.authForgotLinkValidityTitle,
+                    style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.primaryGlow,
@@ -509,10 +512,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Text(
-                'Por motivos de seguridad, el enlace expirará en 2 horas. Si no lo encuentras en tu bandeja principal, revisa tu carpeta de Spam.',
-                style: TextStyle(
+                l10n.authForgotLinkValidityDesc,
+                style: const TextStyle(
                   fontSize: 11,
                   color: AppTheme.mutedForeground,
                   height: 1.3,
@@ -538,8 +541,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 : const Icon(Icons.refresh_rounded, size: 16),
             label: Text(
               _resendCooldown > 0
-                  ? 'Reenviar en (${_resendCooldown}s)'
-                  : '¿No recibiste el correo? Reenviar',
+                  ? l10n.authForgotResendCountdown(_resendCooldown)
+                  : l10n.authForgotResendPrompt,
               style: const TextStyle(fontSize: 13),
             ),
             style: OutlinedButton.styleFrom(
@@ -581,9 +584,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               child: Container(
                 alignment: Alignment.center,
-                child: const Text(
-                  'Volver al Inicio de Sesión',
-                  style: TextStyle(
+                child: Text(
+                  l10n.authForgotBackToSignIn,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,

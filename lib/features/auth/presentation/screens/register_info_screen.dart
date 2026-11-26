@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/services/student_service.dart';
 import 'package:pyrosfitmovil/features/auth/data/models/user_auth_model.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,7 @@ class _RegisterInfoScreenState extends State<RegisterInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (loading) {
       return const Scaffold(
         backgroundColor: Color(0xFF09090B),
@@ -51,11 +53,10 @@ class _RegisterInfoScreenState extends State<RegisterInfoScreen> {
       type: "student",
       countries: countries,
       phoneCodes: phoneCodes,
-      title: "Información Personal",
-      subtitle: "Cuéntanos sobre ti para personalizar tu entrenamiento",
-      successTitle: "¡Registro exitoso!",
-      successMessage: (form) =>
-          "Gracias ${form.firstName}, tus datos se han registrado correctamente. Ya puedes iniciar sesión.",
+      title: l10n.authRegisterStudentTitle,
+      subtitle: l10n.authRegisterStudentSubtitle,
+      successTitle: l10n.authRegisterSuccessTitle,
+      successMessage: (form) => l10n.authRegisterStudentSuccessMessage(form.firstName),
       onSubmit: (form) async {
         final data = await AuthService.register(form);
         final rawId = data?['id'] ?? data?['userId'];
@@ -63,8 +64,7 @@ class _RegisterInfoScreenState extends State<RegisterInfoScreen> {
             rawId != null ? int.tryParse(rawId.toString()) : null;
 
         if (userId == null || userId <= 0) {
-          throw Exception(
-              "No se pudo obtener el identificador del usuario registrado.");
+          throw Exception(l10n.authRegisterUserIdError);
         }
 
         final clientData = await StudentService.createStudent({

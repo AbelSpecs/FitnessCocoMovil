@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_flame_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -59,8 +60,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
       if (mounted) {
         setState(() {
           _status = ConfirmEmailStatus.error;
-          _errorMessage =
-              'El enlace no contiene el token o código de activación requerido.';
+          _errorMessage = '';
         });
       }
       return;
@@ -88,9 +88,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
         setState(() {
           _status = ConfirmEmailStatus.error;
           final rawMsg = e.toString().replaceFirst('Exception: ', '').trim();
-          _errorMessage = rawMsg.isNotEmpty
-              ? rawMsg
-              : 'El enlace de activación ha expirado o ya ha sido utilizado.';
+          _errorMessage = rawMsg;
         });
       }
     }
@@ -120,7 +118,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
 
                     // Footer Info
                     Text(
-                      '© ${DateTime.now().year} PyrosFit. Todos los derechos reservados.',
+                      context.l10n.commonCopyright(DateTime.now().year),
                       style: const TextStyle(
                         color: Colors.white38,
                         fontSize: 11,
@@ -180,9 +178,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'ACTIVACIÓN DE CUENTA',
-          style: TextStyle(
+        Text(
+          context.l10n.authConfirmHeader,
+          style: const TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.bold,
             letterSpacing: 3.0,
@@ -229,6 +227,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
 
   // 1. ESTADO: VALIDANDO (CARGA)
   Widget _buildValidatingState() {
+    final l10n = context.l10n;
     return Column(
       key: const ValueKey('validating'),
       mainAxisSize: MainAxisSize.min,
@@ -258,9 +257,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
           ),
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Validando tu cuenta...',
-          style: TextStyle(
+        Text(
+          l10n.authConfirmValidatingTitle,
+          style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
             fontFamily: 'Barlow',
@@ -269,9 +268,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Estamos verificando tu enlace de activación en nuestros servidores. Solo tomará unos segundos.',
-          style: TextStyle(
+        Text(
+          l10n.authConfirmValidatingSubtitle,
+          style: const TextStyle(
             color: Colors.white70,
             fontSize: 13,
             height: 1.4,
@@ -292,7 +291,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
             ),
             const SizedBox(width: 10),
             Text(
-              'Procesando confirmación segura',
+              l10n.authConfirmProcessing,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 12,
@@ -306,6 +305,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
 
   // 2. ESTADO: ÉXITO (VALIDADA)
   Widget _buildSuccessState() {
+    final l10n = context.l10n;
     return Column(
       key: const ValueKey('success'),
       mainAxisSize: MainAxisSize.min,
@@ -339,9 +339,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.35)),
           ),
-          child: const Text(
-            'Cuenta Verificada',
-            style: TextStyle(
+          child: Text(
+            l10n.authConfirmSuccessBadge,
+            style: const TextStyle(
               color: Color(0xFF34D399),
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -349,9 +349,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
           ),
         ),
         const SizedBox(height: 14),
-        const Text(
-          '¡Tu cuenta ha sido validada!',
-          style: TextStyle(
+        Text(
+          l10n.authConfirmSuccessTitle,
+          style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
             fontFamily: 'Barlow',
@@ -360,9 +360,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Tu dirección de correo ha sido confirmada con éxito. Ya puedes iniciar sesión con tus credenciales y acceder a tus entrenamientos.',
-          style: TextStyle(
+        Text(
+          l10n.authConfirmSuccessSubtitle,
+          style: const TextStyle(
             color: Colors.white70,
             fontSize: 13,
             height: 1.4,
@@ -384,18 +384,18 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
               elevation: 4,
               shadowColor: AppTheme.primary.withValues(alpha: 0.5),
             ),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Iniciar Sesión',
-                  style: TextStyle(
+                  l10n.authLoginTitle,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(width: 8),
-                Icon(Icons.arrow_forward_rounded, size: 18),
+                const SizedBox(width: 8),
+                const Icon(Icons.arrow_forward_rounded, size: 18),
               ],
             ),
           ),
@@ -406,6 +406,14 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
 
   // 3. ESTADO: ERROR (EXPIRADO / INVÁLIDO)
   Widget _buildErrorState() {
+    final l10n = context.l10n;
+    final hasToken = widget.token?.isNotEmpty == true || widget.code?.isNotEmpty == true;
+    final displayError = _errorMessage.isNotEmpty
+        ? _errorMessage
+        : (!hasToken
+            ? l10n.authConfirmMissingToken
+            : l10n.authConfirmErrorDefault24h);
+
     return Column(
       key: const ValueKey('error'),
       mainAxisSize: MainAxisSize.min,
@@ -439,9 +447,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: const Color(0xFFEF4444).withValues(alpha: 0.35)),
           ),
-          child: const Text(
-            'Enlace No Válido',
-            style: TextStyle(
+          child: Text(
+            l10n.authConfirmErrorBadge,
+            style: const TextStyle(
               color: Color(0xFFF87171),
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -449,9 +457,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
           ),
         ),
         const SizedBox(height: 14),
-        const Text(
-          'Enlace no válido o expirado',
-          style: TextStyle(
+        Text(
+          l10n.authResetInvalidTitle,
+          style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
             fontFamily: 'Barlow',
@@ -461,9 +469,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
         ),
         const SizedBox(height: 10),
         Text(
-          _errorMessage.isNotEmpty
-              ? _errorMessage
-              : 'El enlace de activación ha caducado (límite de 24 horas) o ya ha sido utilizado para validar tu cuenta.',
+          displayError,
           style: const TextStyle(
             color: Colors.white70,
             fontSize: 13,
@@ -486,9 +492,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
               elevation: 4,
               shadowColor: AppTheme.primary.withValues(alpha: 0.4),
             ),
-            child: const Text(
-              'Ir al Inicio de Sesión',
-              style: TextStyle(
+            child: Text(
+              l10n.authConfirmGoToLogin,
+              style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
@@ -508,9 +514,9 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen>
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'Crear una nueva cuenta',
-              style: TextStyle(fontSize: 13),
+            child: Text(
+              l10n.authConfirmCreateNewAccount,
+              style: const TextStyle(fontSize: 13),
             ),
           ),
         ),

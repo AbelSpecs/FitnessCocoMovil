@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/legal/terms_dialog.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_flame_logo.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
@@ -151,9 +152,9 @@ class _LoginPageState extends State<LoginPage> {
       // 5. Notificación de éxito
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("¡Logueado con éxito!"),
-            backgroundColor: Color.fromRGBO(253, 91, 11, 1),
+          SnackBar(
+            content: Text(context.l10n.authLoginSuccess),
+            backgroundColor: const Color.fromRGBO(253, 91, 11, 1),
           ),
         );
 
@@ -186,6 +187,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     // Definición de la paleta de colores oscura/moderna de PyrosFit (Estilo Tailwind/Shadcn)
     const backgroundColor =
         Color(0xFF09090B); // Negro zinc-950 puro (bg-background)
@@ -294,21 +296,21 @@ class _LoginPageState extends State<LoginPage> {
                                       24.0, // space-y-6 del contenedor del card
                                   children: [
                                     // Cabecera del Card
-                                    const Column(
+                                    Column(
                                       spacing: 4.0,
                                       children: [
                                         Text(
-                                          'Iniciar Sesión',
-                                          style: TextStyle(
+                                          l10n.authLoginTitle,
+                                          style: const TextStyle(
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
                                             color: Colors.white,
                                           ),
                                         ),
                                         Text(
-                                          'Ingresa tus credenciales para continuar',
+                                          l10n.authLoginSubtitle,
                                           textAlign: TextAlign.center,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             fontSize: 14,
                                             color: textMuted,
                                           ),
@@ -349,8 +351,8 @@ class _LoginPageState extends State<LoginPage> {
                                               CrossAxisAlignment.start,
                                           spacing: 8.0,
                                           children: [
-                                            const Text('Usuario',
-                                                style: TextStyle(
+                                            Text(l10n.authUsernameLabel,
+                                                style: const TextStyle(
                                                     color: Colors.white,
                                                     fontWeight:
                                                         FontWeight.w500)),
@@ -359,10 +361,10 @@ class _LoginPageState extends State<LoginPage> {
                                               style: const TextStyle(
                                                   color: Colors.white),
                                               decoration: _buildInputDecoration(
-                                                  'usuario', borderColor),
+                                                  l10n.authUsernameHint, borderColor),
                                               validator: (value) =>
                                                   value == null || value.isEmpty
-                                                      ? 'Campo requerido'
+                                                      ? l10n.commonRequiredField
                                                       : null,
                                             ),
                                           ],
@@ -378,8 +380,8 @@ class _LoginPageState extends State<LoginPage> {
                                               mainAxisAlignment:
                                                   MainAxisAlignment.spaceBetween,
                                               children: [
-                                                const Text('Contraseña',
-                                                    style: TextStyle(
+                                                Text(l10n.authPasswordLabel,
+                                                    style: const TextStyle(
                                                         color: Colors.white,
                                                         fontWeight:
                                                             FontWeight.w500)),
@@ -387,9 +389,9 @@ class _LoginPageState extends State<LoginPage> {
                                                   onTap: () {
                                                     context.push('/forgot-password');
                                                   },
-                                                  child: const Text(
-                                                    '¿Olvidaste tu contraseña?',
-                                                    style: TextStyle(
+                                                  child: Text(
+                                                    l10n.authForgotPasswordLink,
+                                                    style: const TextStyle(
                                                       color: Color(0xFFF97316),
                                                       fontSize: 12,
                                                       fontWeight: FontWeight.w600,
@@ -407,7 +409,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   '••••••••', borderColor),
                                               validator: (value) =>
                                                   value == null || value.isEmpty
-                                                      ? 'Campo requerido'
+                                                      ? l10n.commonRequiredField
                                                       : null,
                                             ),
                                           ],
@@ -439,7 +441,7 @@ class _LoginPageState extends State<LoginPage> {
                                               text: TextSpan(
                                                 style: const TextStyle(color: textMuted, fontSize: 11, height: 1.35),
                                                 children: [
-                                                  const TextSpan(text: 'He leído y acepto los '),
+                                                  TextSpan(text: l10n.authAcceptTermsPrefix),
                                                   WidgetSpan(
                                                     alignment: PlaceholderAlignment.baseline,
                                                     baseline: TextBaseline.alphabetic,
@@ -449,9 +451,9 @@ class _LoginPageState extends State<LoginPage> {
                                                         initialTab: 0,
                                                         onAccept: () => setState(() => _acceptedTerms = true),
                                                       ),
-                                                      child: const Text(
-                                                        'Términos y Condiciones',
-                                                        style: TextStyle(
+                                                      child: Text(
+                                                        l10n.authTermsAndConditions,
+                                                        style: const TextStyle(
                                                           color: AppTheme.primaryGlow,
                                                           fontSize: 11,
                                                           fontWeight: FontWeight.bold,
@@ -460,7 +462,7 @@ class _LoginPageState extends State<LoginPage> {
                                                       ),
                                                     ),
                                                   ),
-                                                  const TextSpan(text: ' y la '),
+                                                  TextSpan(text: l10n.authAcceptTermsAnd),
                                                   WidgetSpan(
                                                     alignment: PlaceholderAlignment.baseline,
                                                     baseline: TextBaseline.alphabetic,
@@ -470,9 +472,9 @@ class _LoginPageState extends State<LoginPage> {
                                                         initialTab: 1,
                                                         onAccept: () => setState(() => _acceptedTerms = true),
                                                       ),
-                                                      child: const Text(
-                                                        'Política de Privacidad',
-                                                        style: TextStyle(
+                                                      child: Text(
+                                                        l10n.authPrivacyPolicy,
+                                                        style: const TextStyle(
                                                           color: AppTheme.primaryGlow,
                                                           fontSize: 11,
                                                           fontWeight: FontWeight.bold,
@@ -519,9 +521,9 @@ class _LoginPageState extends State<LoginPage> {
                                                 width: 20,
                                                 child: Spinner(size: 20),
                                               )
-                                            : const Text(
-                                                'Ingresar',
-                                                style: TextStyle(
+                                            : Text(
+                                                l10n.authSignInButton,
+                                                style: const TextStyle(
                                                     color: Colors.black,
                                                     fontSize: 16,
                                                     fontWeight:
@@ -537,18 +539,18 @@ class _LoginPageState extends State<LoginPage> {
                                           alignment: WrapAlignment.center,
                                           crossAxisAlignment: WrapCrossAlignment.center,
                                           children: [
-                                            const Text(
-                                                '¿Eres entrenador? ',
-                                                style: TextStyle(
+                                            Text(
+                                                l10n.authAreYouCoach,
+                                                style: const TextStyle(
                                                     color: textMuted,
                                                     fontSize: 14)),
                                             GestureDetector(
                                               onTap: () {
                                                 context.go('/register');
                                               },
-                                              child: const Text(
-                                                'Regístrate Aquí',
-                                                style: TextStyle(
+                                              child: Text(
+                                                l10n.authRegisterHere,
+                                                style: const TextStyle(
                                                   color: Color(
                                                       0xFFF97316), // text-primary
                                                   fontWeight: FontWeight.bold,
@@ -562,9 +564,9 @@ class _LoginPageState extends State<LoginPage> {
                                           alignment: WrapAlignment.center,
                                           crossAxisAlignment: WrapCrossAlignment.center,
                                           children: [
-                                            const Text(
-                                                '¿Quieres entrenar? ',
-                                                style: TextStyle(
+                                            Text(
+                                                l10n.authWantToTrain,
+                                                style: const TextStyle(
                                                     color: textMuted,
                                                     fontSize: 14)),
                                             GestureDetector(
@@ -572,9 +574,9 @@ class _LoginPageState extends State<LoginPage> {
                                                 context.go(
                                                     '/register-info?coachId=9');
                                               },
-                                              child: const Text(
-                                                'Crea tu cuenta Aquí',
-                                                style: TextStyle(
+                                              child: Text(
+                                                l10n.authCreateAccountHere,
+                                                style: const TextStyle(
                                                   color: Color(
                                                       0xFFF97316), // text-primary
                                                   fontWeight: FontWeight.bold,
@@ -584,11 +586,11 @@ class _LoginPageState extends State<LoginPage> {
                                           ],
                                         ),
                                         const SizedBox(height: 12),
-                                        const Padding(
-                                          padding: EdgeInsets.symmetric(horizontal: 8.0),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
                                           child: Text(
-                                            '* Si eres cliente, pídele a tu entrenador que te comparta el link de registro.',
-                                            style: TextStyle(
+                                            l10n.authClientInviteNote,
+                                            style: const TextStyle(
                                               color: textMuted,
                                               fontSize: 11.5,
                                               height: 1.3,

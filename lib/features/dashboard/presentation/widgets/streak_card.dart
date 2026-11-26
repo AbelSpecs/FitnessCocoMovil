@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/streak_models.dart';
 import 'package:pyrosfitmovil/core/utils/streak_helpers.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
@@ -282,7 +283,7 @@ class _PrMedalState extends State<PrMedal> with TickerProviderStateMixin {
                         ],
                       ),
                       child: Text(
-                        'Peso Máx',
+                        context.l10n.streakMaxWeight,
                         style: TextStyle(
                           color: widget.tier.textColor,
                           fontSize: 11,
@@ -453,9 +454,9 @@ class IceShieldsButton extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Escudos de Hielo 🛡️',
-                    style: TextStyle(
+                  Text(
+                    context.l10n.streakIceShieldsTitle,
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                       color: Colors.white,
@@ -463,8 +464,8 @@ class IceShieldsButton extends StatelessWidget {
                   ),
                   Text(
                     shields > 0
-                        ? 'Protegen tu racha ante un día de inactividad'
-                        : 'No tienes escudos disponibles en este momento',
+                        ? context.l10n.streakIceShieldsHas
+                        : context.l10n.streakIceShieldsNone,
                     style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 11,
@@ -481,7 +482,7 @@ class IceShieldsButton extends StatelessWidget {
                 border: Border.all(color: const Color(0xFF38BDF8).withValues(alpha: 0.3)),
               ),
               child: Text(
-                '$shields disp.',
+                context.l10n.streakIceShieldsAvail(shields),
                 style: const TextStyle(
                   color: Color(0xFF38BDF8),
                   fontWeight: FontWeight.w900,
@@ -612,8 +613,8 @@ class ExperienceMilestoneBar extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           next != null
-              ? '${next.min - streak} días para ${next.label} · ${progress.toInt()}%'
-              : 'Nivel máximo: ${streakTiers.last.label} 🔥',
+              ? context.l10n.streakDaysToNextTier(next.min - streak, next.label, progress.toInt())
+              : context.l10n.streakMaxTier(streakTiers.last.label),
           style: const TextStyle(
             fontSize: 12,
             color: Colors.grey,
@@ -700,7 +701,7 @@ class PyrosStreakCard extends StatelessWidget {
             text: TextSpan(
               style: const TextStyle(color: Colors.grey, fontSize: 13, fontFamily: 'Barlow'),
               children: [
-                const TextSpan(text: 'Hoy te toca '),
+                TextSpan(text: context.l10n.streakTodayFocusPrefix),
                 TextSpan(
                   text: dailyFocus,
                   style: const TextStyle(
@@ -708,7 +709,7 @@ class PyrosStreakCard extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                TextSpan(text: ' · $dailyExercisesNum ejercicios.'),
+                TextSpan(text: context.l10n.streakTodayExercisesCount(dailyExercisesNum)),
               ],
             ),
           ),
@@ -739,9 +740,9 @@ class PyrosStreakCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 2),
-                      const Text(
-                        'Días Seguidos',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.streakDaysInARow,
+                        style: const TextStyle(
                           fontSize: 12,
                           color: Colors.grey,
                           fontWeight: FontWeight.w500,
@@ -838,7 +839,7 @@ class StreakCelebrationDialog extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              '¡Racha Incrementada a $streak días! 🔥',
+              context.l10n.streakCelebrationTitle(streak),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 22,
@@ -848,7 +849,7 @@ class StreakCelebrationDialog extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Seguís encendido, $studentName. Mantén el fuego mañana también.',
+              context.l10n.streakCelebrationSubtitle(studentName),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Colors.grey,
@@ -861,7 +862,7 @@ class StreakCelebrationDialog extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: onDismiss,
                 icon: const Icon(Icons.celebration, size: 18),
-                label: const Text('¡Vamos!'),
+                label: Text(context.l10n.streakCelebrationButton),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primary,
                   foregroundColor: Colors.white,
@@ -968,10 +969,10 @@ class _FreezeShieldDialogState extends State<FreezeShieldDialog> {
             const SizedBox(height: 16),
 
             // Title
-            const Text(
-              'Escudos de Hielo 🛡️❄️',
+            Text(
+              context.l10n.streakIceShieldsDialogTitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
                 color: Colors.white,
@@ -986,23 +987,22 @@ class _FreezeShieldDialogState extends State<FreezeShieldDialog> {
                   ? TextSpan(
                       style: const TextStyle(color: Colors.grey, fontSize: 13, height: 1.4, fontFamily: 'Barlow'),
                       children: [
-                        const TextSpan(text: 'Tienes '),
+                        TextSpan(text: context.l10n.streakShieldHavePrefix),
                         TextSpan(
-                          text: '${widget.shields} ${widget.shields == 1 ? "escudo disponible" : "escudos disponibles"}',
+                          text: context.l10n.streakShieldAvailableCount(widget.shields),
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                         ),
-                        const TextSpan(text: '. Al activar un escudo, tu racha de '),
+                        TextSpan(text: context.l10n.streakShieldMiddle),
                         TextSpan(
-                          text: '${widget.streak} días',
+                          text: context.l10n.streakShieldDaysCount(widget.streak),
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                         ),
-                        const TextSpan(text: ' no se romperá si hoy o mañana no puedes entrenar.'),
+                        TextSpan(text: context.l10n.streakShieldSuffix),
                       ],
                     )
-                  : const TextSpan(
-                      style: TextStyle(color: Colors.grey, fontSize: 13, height: 1.4, fontFamily: 'Barlow'),
-                      text:
-                          'No te quedan escudos disponibles. Sigue entrenando y alcanzando nuevos hitos de racha para desbloquear más escudos.',
+                  : TextSpan(
+                      style: const TextStyle(color: Colors.grey, fontSize: 13, height: 1.4, fontFamily: 'Barlow'),
+                      text: context.l10n.streakShieldEmptyDesc,
                     ),
             ),
             const SizedBox(height: 24),
@@ -1022,7 +1022,7 @@ class _FreezeShieldDialogState extends State<FreezeShieldDialog> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text('Cancelar'),
+                      child: Text(context.l10n.commonCancel),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -1046,9 +1046,9 @@ class _FreezeShieldDialogState extends State<FreezeShieldDialog> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text(
-                              'Activar Escudo 🛡️',
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          : Text(
+                              context.l10n.streakActivateShieldButton,
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                             ),
                     ),
                   ),
@@ -1067,7 +1067,7 @@ class _FreezeShieldDialogState extends State<FreezeShieldDialog> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text('Entendido'),
+                  child: Text(context.l10n.commonUnderstood),
                 ),
               ),
           ],

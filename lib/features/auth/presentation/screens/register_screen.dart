@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/services/coach_service.dart';
 import 'package:flutter/material.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/widgets/registration_form_widget.dart';
@@ -41,11 +42,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (loading) {
       return Scaffold(
         backgroundColor: const Color(0xFF09090B),
         body: context.pyrosStyles.buildMeshBackground(
-          child: const Center(child: Spinner(size: 60, label: 'Cargando')),
+          child: Center(child: Spinner(size: 60, label: l10n.commonLoadingShort)),
         ),
       );
     }
@@ -54,11 +56,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       type: "coach",
       countries: countries,
       phoneCodes: phoneCodes,
-      title: "Crear Cuenta",
+      title: l10n.authRegisterCoachTitle,
       subtitle: "",
-      successTitle: "¡Registro exitoso!",
-      successMessage: (form) =>
-          "Gracias ${form.firstName}, tu cuenta de entrenador ha sido creada correctamente. Ya puedes iniciar sesión.",
+      successTitle: l10n.authRegisterSuccessTitle,
+      successMessage: (form) => l10n.authRegisterCoachSuccessMessage(form.firstName),
       onSubmit: (form) async {
         final data = await AuthService.register(form);
         final rawId = data?['id'] ?? data?['userId'];
@@ -66,8 +67,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             rawId != null ? int.tryParse(rawId.toString()) : null;
 
         if (userId == null || userId == 0) {
-          throw Exception(
-              "No se pudo obtener el identificador del usuario registrado.");
+          throw Exception(l10n.authRegisterUserIdError);
         }
 
         final coachCreated = await CoachService.createCoach({

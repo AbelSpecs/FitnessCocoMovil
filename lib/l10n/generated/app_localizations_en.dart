@@ -33,6 +33,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonLoading => 'Loading...';
 
   @override
+  String get commonLoadingShort => 'Loading';
+
+  @override
   String get commonError => 'Error';
 
   @override
@@ -40,6 +43,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonComingSoon => 'Coming soon';
+
+  @override
+  String get commonSend => 'Send';
+
+  @override
+  String get commonSending => 'Sending...';
+
+  @override
+  String get commonNext => 'Next';
+
+  @override
+  String get commonPrevious => 'Previous';
+
+  @override
+  String get commonRequiredField => 'Required field';
+
+  @override
+  String commonCopyright(int year) {
+    return '© $year PyrosFit. All rights reserved.';
+  }
 
   @override
   String get navHome => 'Home';
@@ -147,4 +170,675 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGoHome => 'Go Home';
+
+  @override
+  String get authLoginSuccess => 'Signed in successfully!';
+
+  @override
+  String get authLoginTitle => 'Sign In';
+
+  @override
+  String get authLoginSubtitle => 'Enter your credentials to continue';
+
+  @override
+  String get authUsernameLabel => 'Username';
+
+  @override
+  String get authUsernameHint => 'username';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authForgotPasswordLink => 'Forgot your password?';
+
+  @override
+  String get authAcceptTermsPrefix => 'I have read and accept the ';
+
+  @override
+  String get authTermsAndConditions => 'Terms & Conditions';
+
+  @override
+  String get authAcceptTermsAnd => ' and the ';
+
+  @override
+  String get authPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get authSignInButton => 'Sign In';
+
+  @override
+  String get authAreYouCoach => 'Are you a coach? ';
+
+  @override
+  String get authRegisterHere => 'Register Here';
+
+  @override
+  String get authWantToTrain => 'Want to train? ';
+
+  @override
+  String get authCreateAccountHere => 'Create your account here';
+
+  @override
+  String get authClientInviteNote =>
+      '* If you are a client, ask your coach to share your registration link.';
+
+  @override
+  String get authRegisterCoachTitle => 'Create Account';
+
+  @override
+  String get authRegisterStudentTitle => 'Personal Information';
+
+  @override
+  String get authRegisterStudentSubtitle =>
+      'Tell us about yourself to personalize your training';
+
+  @override
+  String get authRegisterSuccessTitle => 'Registration successful!';
+
+  @override
+  String authRegisterCoachSuccessMessage(String firstName) {
+    return 'Thank you $firstName, your coach account has been created successfully. You can now sign in.';
+  }
+
+  @override
+  String authRegisterStudentSuccessMessage(String firstName) {
+    return 'Thank you $firstName, your information has been registered successfully. You can now sign in.';
+  }
+
+  @override
+  String get authRegisterUserIdError =>
+      'Could not retrieve the registered user identifier.';
+
+  @override
+  String get authRegisterButton => 'Sign Up';
+
+  @override
+  String get authAlreadyHaveAccount => 'Already have an account? ';
+
+  @override
+  String get authSignInLink => 'Sign in';
+
+  @override
+  String authStep1Title(int total) {
+    return 'Step 1 of $total: Basic information';
+  }
+
+  @override
+  String authStep2Title(int total) {
+    return 'Step 2 of $total: Additional information';
+  }
+
+  @override
+  String get authStep3Title => 'Step 3 of 3: Training';
+
+  @override
+  String get authFirstNameLabel => 'First Name';
+
+  @override
+  String get authLastNameLabel => 'Last Name';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authEmailHint => 'you@email.com';
+
+  @override
+  String get authUsernameInputHint => 'Username';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm Password';
+
+  @override
+  String get authBirthdateLabel => 'Date of Birth';
+
+  @override
+  String get authBirthdateHint => 'Select your date';
+
+  @override
+  String get authCountryLabel => 'Country';
+
+  @override
+  String get authCountryHint => 'Select your country';
+
+  @override
+  String get authCityLabel => 'City';
+
+  @override
+  String get authCityHint => 'Select city';
+
+  @override
+  String get authPhoneLabel => 'Phone';
+
+  @override
+  String get authAddressLabel => 'Address';
+
+  @override
+  String get authWeightKgLabel => 'Weight (kg)';
+
+  @override
+  String get authGoalsLabel => 'Goals';
+
+  @override
+  String get goalMuscle => 'Muscle gain';
+
+  @override
+  String get goalFatLoss => 'Fat loss';
+
+  @override
+  String get goalStrength => 'Build strength';
+
+  @override
+  String get goalEndurance => 'Build endurance';
+
+  @override
+  String get authErrFirstNameRequired => 'First name is required';
+
+  @override
+  String get authErrLastNameRequired => 'Last name is required';
+
+  @override
+  String get authErrEmailRequired => 'Email is required';
+
+  @override
+  String get authErrEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authErrUsernameRequired => 'Username is required';
+
+  @override
+  String get authErrPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get authErrPasswordMinLength =>
+      'Password must be at least 8 characters long';
+
+  @override
+  String get authErrBirthdateRequired => 'Select a date of birth';
+
+  @override
+  String get authErrBirthdateInvalid => 'Enter a valid date of birth';
+
+  @override
+  String get authErrCountryRequired => 'Select a country';
+
+  @override
+  String get authErrCityRequired => 'Select a city';
+
+  @override
+  String get authErrPhoneCodeRequired => 'Phone country code is required';
+
+  @override
+  String get authErrPhoneRequired => 'Phone number is required';
+
+  @override
+  String authErrPhoneDigits(int digits, String country) {
+    return 'Phone number must have $digits digits for $country';
+  }
+
+  @override
+  String get authErrSelectedCountry => 'the selected country';
+
+  @override
+  String get authErrAddressRequired => 'Address is required';
+
+  @override
+  String get authErrWeightRange => 'Weight must be between 30 and 300 kg';
+
+  @override
+  String get authErrGoalRequired => 'You must select a goal';
+
+  @override
+  String get authForgotHeader => 'PASSWORD RECOVERY';
+
+  @override
+  String get authForgotTitle => 'Forgot your password?';
+
+  @override
+  String get authForgotSubtitle =>
+      'Don\'t worry. Enter your email address and we\'ll send you a secure link to reset it.';
+
+  @override
+  String get authForgotEmailLabel => 'EMAIL ADDRESS';
+
+  @override
+  String get authForgotEmailHint => 'you@email.com';
+
+  @override
+  String get authForgotEmailEmpty => 'Please enter your email address';
+
+  @override
+  String get authForgotEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authForgotSendLink => 'Send recovery link';
+
+  @override
+  String get authForgotBackToLogin => 'Back to Sign In';
+
+  @override
+  String get authForgotResendSuccess => 'Recovery email resent successfully.';
+
+  @override
+  String get authForgotEmailSentBadge => 'EMAIL SENT';
+
+  @override
+  String get authForgotCheckInboxTitle => 'Check your inbox!';
+
+  @override
+  String authForgotCheckInboxSubtitle(String email) {
+    return 'We sent a message to $email with a secure link to reset your password.';
+  }
+
+  @override
+  String get authForgotLinkValidityTitle => 'Link validity:';
+
+  @override
+  String get authForgotLinkValidityDesc =>
+      'For security reasons, the link will expire in 2 hours. If you don\'t see it in your main inbox, check your Spam folder.';
+
+  @override
+  String authForgotResendCountdown(int seconds) {
+    return 'Resend in (${seconds}s)';
+  }
+
+  @override
+  String get authForgotResendPrompt => 'Didn\'t receive the email? Resend';
+
+  @override
+  String get authForgotBackToSignIn => 'Back to Sign In';
+
+  @override
+  String get authResetHeader => 'RESET PASSWORD';
+
+  @override
+  String get authResetTitle => 'Create your new password';
+
+  @override
+  String get authResetSubtitle =>
+      'Enter your new access password for your PyrosFit account.';
+
+  @override
+  String get authResetMissingToken =>
+      'The link does not contain the required reset token or code.';
+
+  @override
+  String get authResetNewPasswordLabel => 'NEW PASSWORD';
+
+  @override
+  String get authResetMinLengthHint => 'At least 8 characters';
+
+  @override
+  String get authResetStrongPasswordHint =>
+      'Include uppercase letters and numbers (recommended)';
+
+  @override
+  String get authResetConfirmPasswordLabel => 'CONFIRM PASSWORD';
+
+  @override
+  String get authResetPasswordsMatch => 'Matches';
+
+  @override
+  String get authResetRepeatPasswordHint => 'Repeat password';
+
+  @override
+  String get authResetUpdating => 'Updating password...';
+
+  @override
+  String get authResetButton => 'Reset Password';
+
+  @override
+  String get authResetRemembered => 'Remembered your password? ';
+
+  @override
+  String get authResetSuccessBadge => 'CHANGE CONFIRMED';
+
+  @override
+  String get authResetSuccessTitle => 'Password updated!';
+
+  @override
+  String get authResetSuccessSubtitle =>
+      'Your PyrosFit account password has been changed successfully. You can now sign in with your new password.';
+
+  @override
+  String get authResetInvalidBadge => 'INVALID LINK';
+
+  @override
+  String get authResetInvalidTitle => 'Invalid or expired link';
+
+  @override
+  String get authResetInvalidDefault =>
+      'The password reset link has expired (valid for 2 hours) or has already been used.';
+
+  @override
+  String get authResetRequestNewLink => 'Request a new link';
+
+  @override
+  String get authConfirmHeader => 'ACCOUNT ACTIVATION';
+
+  @override
+  String get authConfirmMissingToken =>
+      'The link does not contain the required activation token or code.';
+
+  @override
+  String get authConfirmExpiredDefault =>
+      'The activation link has expired or has already been used.';
+
+  @override
+  String get authConfirmValidatingTitle => 'Validating your account...';
+
+  @override
+  String get authConfirmValidatingSubtitle =>
+      'We are verifying your activation link on our servers. This will only take a few seconds.';
+
+  @override
+  String get authConfirmProcessing => 'Processing secure confirmation';
+
+  @override
+  String get authConfirmSuccessBadge => 'Account Verified';
+
+  @override
+  String get authConfirmSuccessTitle => 'Your account has been verified!';
+
+  @override
+  String get authConfirmSuccessSubtitle =>
+      'Your email address has been confirmed successfully. You can now sign in with your credentials and access your workouts.';
+
+  @override
+  String get authConfirmErrorBadge => 'Invalid Link';
+
+  @override
+  String get authConfirmErrorDefault24h =>
+      'The activation link has expired (24-hour limit) or has already been used to verify your account.';
+
+  @override
+  String get authConfirmGoToLogin => 'Go to Sign In';
+
+  @override
+  String get authConfirmCreateNewAccount => 'Create a new account';
+
+  @override
+  String get homeTooltipWhatsNew => 'What\'s new in this version';
+
+  @override
+  String get homeTooltipTour => 'View interactive tour';
+
+  @override
+  String get homeMenuProfile => 'My Profile';
+
+  @override
+  String get homeMenuReleaseNotes => 'Release Notes History';
+
+  @override
+  String get dashboardGreeting => 'Hello,';
+
+  @override
+  String get dashboardRestDay => 'Rest Day';
+
+  @override
+  String get dashboardTourStreakTitle => 'Your Streak & Shields';
+
+  @override
+  String get dashboardTourStreakDesc =>
+      'Track your consecutive training days, personal weight record, and use Ice Shields to protect your streak when resting.';
+
+  @override
+  String get dashboardTourRoutineTitle => 'Today\'s Routine';
+
+  @override
+  String get dashboardTourRoutineDesc =>
+      'Tap here to jump directly into today\'s workout, log your reps, and record your personal bests.';
+
+  @override
+  String get dashboardTourActivityTitle => 'Workout History';
+
+  @override
+  String get dashboardTourActivityDesc =>
+      'Review your previously completed sessions and track your consistency in the gym week by week.';
+
+  @override
+  String get dashboardRoutineCompleted => 'Routine completed ✅';
+
+  @override
+  String get dashboardCompleteTodayRoutine => 'Complete Today\'s Routine 💪';
+
+  @override
+  String get dashboardRecentActivity => 'RECENT ACTIVITY';
+
+  @override
+  String get dashboardNoRecentActivity => 'No recent activities yet';
+
+  @override
+  String get dashboardThisWeek => 'THIS WEEK';
+
+  @override
+  String get dashboardPlan => 'Plan';
+
+  @override
+  String get dashboardShieldActivated =>
+      'Ice Shield activated! Your streak is protected against inactivity 🛡️❄️';
+
+  @override
+  String get dashboardShieldError =>
+      'Could not use the ice shield. Please try again.';
+
+  @override
+  String get streakMaxWeight => 'Max Weight';
+
+  @override
+  String get streakIceShieldsTitle => 'Ice Shields 🛡️';
+
+  @override
+  String get streakIceShieldsDialogTitle => 'Ice Shields 🛡️❄️';
+
+  @override
+  String get streakIceShieldsHas => 'Protect your streak against a rest day';
+
+  @override
+  String get streakIceShieldsNone => 'You have no shields available right now';
+
+  @override
+  String streakIceShieldsAvail(int count) {
+    return '$count avail.';
+  }
+
+  @override
+  String streakDaysToNextTier(int days, String label, int percent) {
+    return '$days days to $label · $percent%';
+  }
+
+  @override
+  String streakMaxTier(String label) {
+    return 'Max tier: $label 🔥';
+  }
+
+  @override
+  String get streakTodayFocusPrefix => 'Today\'s focus: ';
+
+  @override
+  String streakTodayExercisesCount(int count) {
+    return ' · $count exercises.';
+  }
+
+  @override
+  String get streakDaysInARow => 'Days in a Row';
+
+  @override
+  String streakCelebrationTitle(int streak) {
+    return 'Streak Increased to $streak days! 🔥';
+  }
+
+  @override
+  String streakCelebrationSubtitle(String name) {
+    return 'You\'re on fire, $name. Keep the flame alive tomorrow too.';
+  }
+
+  @override
+  String get streakCelebrationButton => 'Let\'s go!';
+
+  @override
+  String get streakShieldHavePrefix => 'You have ';
+
+  @override
+  String streakShieldAvailableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shields available',
+      one: '1 shield available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get streakShieldMiddle => '. Activating a shield ensures your ';
+
+  @override
+  String streakShieldDaysCount(int streak) {
+    return '$streak-day';
+  }
+
+  @override
+  String get streakShieldSuffix =>
+      ' streak won\'t break if you can\'t train today or tomorrow.';
+
+  @override
+  String get streakShieldEmptyDesc =>
+      'You have no shields left. Keep training and reaching new streak milestones to unlock more shields.';
+
+  @override
+  String get streakActivateShieldButton => 'Activate Shield 🛡️';
+
+  @override
+  String get coachPanelTag => 'COACH PANEL';
+
+  @override
+  String get coachRadarTitle => 'Dropout Risk Radar';
+
+  @override
+  String get coachRadarSubtitle =>
+      'Spot students at risk of dropping out before losing them.';
+
+  @override
+  String get coachTourLibraryTitle => 'Technical Library & Videos';
+
+  @override
+  String get coachTourLibraryDesc =>
+      'Manage your catalog of exercises, techniques, muscle groups, and demo videos for your students.';
+
+  @override
+  String get coachLibraryTag => 'TECHNICAL LIBRARY';
+
+  @override
+  String get coachLibraryTitle => 'Exercises & Videos';
+
+  @override
+  String get coachLibrarySubtitle =>
+      'Manage techniques, muscle groups, and R2/YouTube videos';
+
+  @override
+  String get coachTourKpisTitle => 'Key Team Metrics';
+
+  @override
+  String get coachTourKpisDesc =>
+      'Monitor your active students, average training streak, and high-risk athletes in real time.';
+
+  @override
+  String get coachKpiStudents => 'STUDENTS';
+
+  @override
+  String get coachKpiStudentsHint => 'tracked';
+
+  @override
+  String get coachKpiAvgStreak => 'AVG. STREAK';
+
+  @override
+  String get coachKpiAvgStreakHint => 'days per student';
+
+  @override
+  String get coachKpiHighRisk => 'HIGH RISK';
+
+  @override
+  String get coachKpiHighRiskHint => 'need contact';
+
+  @override
+  String get coachTourRadarTitle => 'Retention & Risk Radar';
+
+  @override
+  String get coachTourRadarDesc =>
+      'Catch students who are about to lose their streak or have been inactive so you can motivate and retain them.';
+
+  @override
+  String get coachSearchStudentHint => 'Search student...';
+
+  @override
+  String get coachFilterAll => 'All';
+
+  @override
+  String get coachFilterHigh => '🔴 High Risk';
+
+  @override
+  String get coachFilterMedium => '🟡 Medium Risk';
+
+  @override
+  String get coachFilterLow => '🟢 Normal';
+
+  @override
+  String get coachNoSearchResults => 'No results for this search.';
+
+  @override
+  String get coachRiskHighBadge => '🔴 High Risk';
+
+  @override
+  String get coachRiskMediumBadge => '🟡 Medium Risk';
+
+  @override
+  String get coachRiskLowBadge => '🟢 Normal';
+
+  @override
+  String coachStreakDays(int streak) {
+    return '$streak-day streak';
+  }
+
+  @override
+  String get coachInactivity => 'Inactivity';
+
+  @override
+  String get coachContactButton => 'Contact';
+
+  @override
+  String get coachInvalidStudentId => 'Invalid student ID';
+
+  @override
+  String get coachDefaultCoachName => 'Your Coach';
+
+  @override
+  String get coachMotivationSendError =>
+      'Could not send motivational message. Please try again.';
+
+  @override
+  String coachMotivationTransmitError(String error) {
+    return 'Error sending message: $error';
+  }
+
+  @override
+  String coachMotivationDefaultMessage(String firstName, int days) {
+    return 'Hi $firstName! We noticed you haven\'t trained in $days days. Shall we schedule your next session? 💪🔥';
+  }
+
+  @override
+  String get coachMotivationSentTitle => 'Message sent!';
+
+  @override
+  String get coachMotivationSentSubtitle =>
+      'Notification sent to the student successfully.';
+
+  @override
+  String get coachMotivationDialogTitle => 'Motivational message';
+
+  @override
+  String coachMotivationDialogSubtitle(String name, String lastWorkout) {
+    return 'Send to $name · $lastWorkout';
+  }
 }

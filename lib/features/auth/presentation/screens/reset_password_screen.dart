@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_flame_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -40,8 +41,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     super.initState();
     if (_effectiveToken.isEmpty) {
       _isInvalidToken = true;
-      _errorMessage =
-          'El enlace no contiene el token o código de restablecimiento requerido.';
     }
   }
 
@@ -152,8 +151,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'RESTABLECER CONTRASEÑA',
-                    style: TextStyle(
+                    context.l10n.authResetHeader,
+                    style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 3.0,
@@ -187,7 +186,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                   const SizedBox(height: 24),
                   Text(
-                    '© ${DateTime.now().year} PyrosFit. Todos los derechos reservados.',
+                    context.l10n.commonCopyright(DateTime.now().year),
                     style: const TextStyle(
                       fontSize: 11,
                       color: AppTheme.mutedForeground,
@@ -203,14 +202,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   Widget _buildFormState() {
+    final l10n = context.l10n;
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Crea tu nueva contraseña',
-            style: TextStyle(
+          Text(
+            l10n.authResetTitle,
+            style: const TextStyle(
               fontFamily: 'DelaGothicOne',
               fontSize: 20,
               color: AppTheme.foreground,
@@ -218,9 +218,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Ingresa tu nueva clave de acceso para tu cuenta de PyrosFit.',
-            style: TextStyle(
+          Text(
+            l10n.authResetSubtitle,
+            style: const TextStyle(
               fontSize: 13,
               color: AppTheme.mutedForeground,
               height: 1.4,
@@ -254,9 +254,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           ],
 
           // Nueva Contraseña
-          const Text(
-            'NUEVA CONTRASEÑA',
-            style: TextStyle(
+          Text(
+            l10n.authResetNewPasswordLabel,
+            style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.2,
@@ -270,7 +270,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             style: const TextStyle(color: AppTheme.foreground, fontSize: 14),
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-              hintText: 'Mínimo 8 caracteres',
+              hintText: l10n.authResetMinLengthHint,
               hintStyle: const TextStyle(color: Color(0xFF71717A), fontSize: 14),
               prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppTheme.mutedForeground, size: 20),
               suffixIcon: IconButton(
@@ -327,7 +327,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Mínimo 8 caracteres',
+                      l10n.authResetMinLengthHint,
                       style: TextStyle(
                         fontSize: 12,
                         color: _hasMinLength
@@ -359,14 +359,16 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      'Incluye mayúsculas y números (recomendado)',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: (_hasNumber && _hasUppercase)
-                            ? const Color(0xFF10B981)
-                            : AppTheme.mutedForeground,
-                        fontWeight: (_hasNumber && _hasUppercase) ? FontWeight.w600 : FontWeight.normal,
+                    Expanded(
+                      child: Text(
+                        l10n.authResetStrongPasswordHint,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: (_hasNumber && _hasUppercase)
+                              ? const Color(0xFF10B981)
+                              : AppTheme.mutedForeground,
+                          fontWeight: (_hasNumber && _hasUppercase) ? FontWeight.w600 : FontWeight.normal,
+                        ),
                       ),
                     ),
                   ],
@@ -380,9 +382,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'CONFIRMAR CONTRASEÑA',
-                style: TextStyle(
+              Text(
+                l10n.authResetConfirmPasswordLabel,
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 1.2,
@@ -391,12 +393,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               ),
               if (_passwordsMatch)
                 Row(
-                  children: const [
-                    Icon(Icons.check_rounded, color: Color(0xFF10B981), size: 14),
-                    SizedBox(width: 4),
+                  children: [
+                    const Icon(Icons.check_rounded, color: Color(0xFF10B981), size: 14),
+                    const SizedBox(width: 4),
                     Text(
-                      'Coinciden',
-                      style: TextStyle(
+                      l10n.authResetPasswordsMatch,
+                      style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF10B981),
@@ -413,7 +415,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             style: const TextStyle(color: AppTheme.foreground, fontSize: 14),
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-              hintText: 'Repite la contraseña',
+              hintText: l10n.authResetRepeatPasswordHint,
               hintStyle: const TextStyle(color: Color(0xFF71717A), fontSize: 14),
               prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppTheme.mutedForeground, size: 20),
               suffixIcon: IconButton(
@@ -481,8 +483,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   child: _isLoading
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            SizedBox(
+                          children: [
+                            const SizedBox(
                               height: 18,
                               width: 18,
                               child: CircularProgressIndicator(
@@ -490,10 +492,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                               ),
                             ),
-                            SizedBox(width: 10),
+                            const SizedBox(width: 10),
                             Text(
-                              'Actualizando contraseña...',
-                              style: TextStyle(
+                              l10n.authResetUpdating,
+                              style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
@@ -503,12 +505,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(Icons.shield_outlined, color: Colors.white, size: 18),
-                            SizedBox(width: 8),
+                          children: [
+                            const Icon(Icons.shield_outlined, color: Colors.white, size: 18),
+                            const SizedBox(width: 8),
                             Text(
-                              'Restablecer Contraseña',
-                              style: TextStyle(
+                              l10n.authResetButton,
+                              style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
@@ -530,15 +532,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  '¿Recordaste tu clave? ',
-                  style: TextStyle(fontSize: 13, color: AppTheme.mutedForeground),
+                Text(
+                  l10n.authResetRemembered,
+                  style: const TextStyle(fontSize: 13, color: AppTheme.mutedForeground),
                 ),
                 GestureDetector(
                   onTap: () => context.go('/login'),
-                  child: const Text(
-                    'Iniciar Sesión',
-                    style: TextStyle(
+                  child: Text(
+                    l10n.authLoginTitle,
+                    style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFFF97316),
@@ -554,6 +556,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   Widget _buildSuccessState() {
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -591,9 +594,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               color: const Color(0xFF10B981).withOpacity(0.3),
             ),
           ),
-          child: const Text(
-            'CAMBIO CONFIRMADO',
-            style: TextStyle(
+          child: Text(
+            l10n.authResetSuccessBadge,
+            style: const TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
@@ -602,9 +605,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          '¡Contraseña actualizada!',
-          style: TextStyle(
+        Text(
+          l10n.authResetSuccessTitle,
+          style: const TextStyle(
             fontFamily: 'DelaGothicOne',
             fontSize: 20,
             color: AppTheme.foreground,
@@ -612,9 +615,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
-        const Text(
-          'La contraseña de tu cuenta PyrosFit ha sido cambiada exitosamente. Ya puedes iniciar sesión con tu nueva clave de acceso.',
-          style: TextStyle(
+        Text(
+          l10n.authResetSuccessSubtitle,
+          style: const TextStyle(
             fontSize: 13,
             color: AppTheme.mutedForeground,
             height: 1.4,
@@ -651,17 +654,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 alignment: Alignment.center,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Text(
-                      'Iniciar Sesión',
-                      style: TextStyle(
+                      l10n.authLoginTitle,
+                      style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
                     ),
-                    SizedBox(width: 8),
-                    Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
                   ],
                 ),
               ),
@@ -673,6 +676,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   Widget _buildErrorState() {
+    final l10n = context.l10n;
+    final displayError = _errorMessage.isNotEmpty
+        ? _errorMessage
+        : (_effectiveToken.isEmpty
+            ? l10n.authResetMissingToken
+            : l10n.authResetInvalidDefault);
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -710,9 +720,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               color: AppTheme.destructive.withOpacity(0.3),
             ),
           ),
-          child: const Text(
-            'ENLACE NO VÁLIDO',
-            style: TextStyle(
+          child: Text(
+            l10n.authResetInvalidBadge,
+            style: const TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
@@ -721,9 +731,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Enlace no válido o expirado',
-          style: TextStyle(
+        Text(
+          l10n.authResetInvalidTitle,
+          style: const TextStyle(
             fontFamily: 'DelaGothicOne',
             fontSize: 20,
             color: AppTheme.foreground,
@@ -732,9 +742,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          _errorMessage.isNotEmpty
-              ? _errorMessage
-              : 'El enlace para restablecer tu contraseña ha caducado (vigencia de 2 horas) o ya fue utilizado anteriormente.',
+          displayError,
           style: const TextStyle(
             fontSize: 13,
             color: AppTheme.mutedForeground,
@@ -770,9 +778,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               ),
               child: Container(
                 alignment: Alignment.center,
-                child: const Text(
-                  'Solicitar nuevo enlace',
-                  style: TextStyle(
+                child: Text(
+                  l10n.authResetRequestNewLink,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -794,9 +802,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'Volver al Inicio de Sesión',
-              style: TextStyle(
+            child: Text(
+              l10n.authForgotBackToSignIn,
+              style: const TextStyle(
                 fontSize: 13,
                 color: AppTheme.mutedForeground,
               ),

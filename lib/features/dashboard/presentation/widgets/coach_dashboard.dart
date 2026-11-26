@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_pull_to_refresh.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pyrosfitmovil/core/widgets/user_avatar.dart';
@@ -63,7 +64,10 @@ class _CoachDashboardState extends State<CoachDashboard> {
         TutorialService.instance.markTutorialCompleted(TutorialService.coachDashboardTour);
       },
     );
-    initializeDateFormatting('es_US', null).then((_) => _loadData());
+    Future.wait([
+      initializeDateFormatting('es', null),
+      initializeDateFormatting('en', null),
+    ]).then((_) => _loadData());
   }
 
   @override
@@ -209,8 +213,12 @@ class _CoachDashboardState extends State<CoachDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
     final now = DateTime.now();
-    final dateFormatted = DateFormat('EEEE, d \'de\' MMMM', 'es_US').format(now);
+    final dateFormatted = localeCode == 'es'
+        ? DateFormat("EEEE, d 'de' MMMM", 'es').format(now)
+        : DateFormat('EEEE, MMMM d', 'en').format(now);
     final highRiskCountNum = int.tryParse(_kpiHighRiskCount) ?? 0;
 
     return _isLoading
@@ -231,9 +239,9 @@ class _CoachDashboardState extends State<CoachDashboard> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'COACH PANEL',
-                            style: TextStyle(
+                          Text(
+                            l10n.coachPanelTag,
+                            style: const TextStyle(
                               color: AppTheme.primaryGlow,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
@@ -252,9 +260,9 @@ class _CoachDashboardState extends State<CoachDashboard> {
                         ],
                       ),
                       const SizedBox(height: 4),
-                      const Text(
-                        'Radar de Riesgo de Abandono',
-                        style: TextStyle(
+                      Text(
+                        l10n.coachRadarTitle,
+                        style: const TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
@@ -262,9 +270,9 @@ class _CoachDashboardState extends State<CoachDashboard> {
                           letterSpacing: 1.0,
                         ),
                       ),
-                      const Text(
-                        'Detecta alumnos en riesgo de abandono antes de perderlos.',
-                        style: TextStyle(
+                      Text(
+                        l10n.coachRadarSubtitle,
+                        style: const TextStyle(
                           color: Colors.grey,
                           fontSize: 13,
                         ),
@@ -277,8 +285,8 @@ class _CoachDashboardState extends State<CoachDashboard> {
                   PyrosShowcase(
                     scope: 'coach_dashboard_tour',
                     showcaseKey: _libraryBannerKey,
-                    title: 'Biblioteca Técnica y Videos',
-                    description: 'Administra tu catálogo de ejercicios, técnicas, grupos musculares y videos demostrativos para tus alumnos.',
+                    title: l10n.coachTourLibraryTitle,
+                    description: l10n.coachTourLibraryDesc,
                     hasNext: true,
                     child: InkWell(
                       onTap: () => context.push('/exercises'),
@@ -314,32 +322,32 @@ class _CoachDashboardState extends State<CoachDashboard> {
                               child: const Icon(Icons.fitness_center_rounded, color: Colors.white, size: 20),
                             ),
                             const SizedBox(width: 14),
-                            const Expanded(
+                            Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'BIBLIOTECA TÉCNICA',
-                                    style: TextStyle(
+                                    l10n.coachLibraryTag,
+                                    style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 2,
                                       color: AppTheme.primaryGlow,
                                     ),
                                   ),
-                                  SizedBox(height: 2),
+                                  const SizedBox(height: 2),
                                   Text(
-                                    'Ejercicios y Videos',
-                                    style: TextStyle(
+                                    l10n.coachLibraryTitle,
+                                    style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                       color: Colors.white,
                                     ),
                                   ),
-                                  SizedBox(height: 2),
+                                  const SizedBox(height: 2),
                                   Text(
-                                    'Gestiona técnica, grupos musculares y videos R2/YouTube',
-                                    style: TextStyle(fontSize: 11, color: Colors.white60),
+                                    l10n.coachLibrarySubtitle,
+                                    style: const TextStyle(fontSize: 11, color: Colors.white60),
                                   ),
                                 ],
                               ),
@@ -357,35 +365,35 @@ class _CoachDashboardState extends State<CoachDashboard> {
                   PyrosShowcase(
                     scope: 'coach_dashboard_tour',
                     showcaseKey: _kpisKey,
-                    title: 'Métricas Clave del Equipo',
-                    description: 'Monitorea en tiempo real tus alumnos activos en seguimiento, el promedio de racha de días entrenados y los atletas en riesgo alto.',
+                    title: l10n.coachTourKpisTitle,
+                    description: l10n.coachTourKpisDesc,
                     hasNext: true,
                     child: Row(
                       children: [
                         Expanded(
                           child: _CoachKpiCard(
                             icon: Icons.people_outline,
-                            label: 'ALUMNOS',
+                            label: l10n.coachKpiStudents,
                             value: _kpiTotalStudents,
-                            hint: 'en seguimiento',
+                            hint: l10n.coachKpiStudentsHint,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: _CoachKpiCard(
                             icon: Icons.trending_up,
-                            label: 'RACHA PROM.',
+                            label: l10n.coachKpiAvgStreak,
                             value: _kpiAverageStreak,
-                            hint: 'días por alumno',
+                            hint: l10n.coachKpiAvgStreakHint,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: _CoachKpiCard(
                             icon: Icons.warning_amber_rounded,
-                            label: 'RIESGO ALTO',
+                            label: l10n.coachKpiHighRisk,
                             value: _kpiHighRiskCount,
-                            hint: 'requieren contacto',
+                            hint: l10n.coachKpiHighRiskHint,
                             isDanger: highRiskCountNum > 0,
                           ),
                         ),
@@ -398,10 +406,10 @@ class _CoachDashboardState extends State<CoachDashboard> {
                   PyrosShowcase(
                     scope: 'coach_dashboard_tour',
                     showcaseKey: _riskRadarKey,
-                    title: 'Radar de Retención y Riesgo',
-                    description: 'Detecta a tiempo los alumnos que están por perder su racha o llevan días inactivos para motivarlos y retenerlos antes de que abandonen.',
+                    title: l10n.coachTourRadarTitle,
+                    description: l10n.coachTourRadarDesc,
                     hasNext: false,
-                    finishButtonText: 'Entendido',
+                    finishButtonText: l10n.commonUnderstood,
                     child: Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
@@ -425,7 +433,7 @@ class _CoachDashboardState extends State<CoachDashboard> {
                           onChanged: (val) => setState(() => _searchQuery = val),
                           style: const TextStyle(color: Colors.white, fontSize: 14),
                           decoration: InputDecoration(
-                            hintText: 'Buscar alumno...',
+                            hintText: l10n.coachSearchStudentHint,
                             hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
                             prefixIcon: const Icon(Icons.search, color: Colors.grey, size: 20),
                             filled: true,
@@ -452,13 +460,13 @@ class _CoachDashboardState extends State<CoachDashboard> {
                           scrollDirection: Axis.horizontal,
                           child: Row(
                             children: [
-                              _buildFilterChip('all', 'Todos'),
+                              _buildFilterChip('all', l10n.coachFilterAll),
                               const SizedBox(width: 8),
-                              _buildFilterChip('high', '🔴 Alto Riesgo'),
+                              _buildFilterChip('high', l10n.coachFilterHigh),
                               const SizedBox(width: 8),
-                              _buildFilterChip('medium', '🟡 Medio Riesgo'),
+                              _buildFilterChip('medium', l10n.coachFilterMedium),
                               const SizedBox(width: 8),
-                              _buildFilterChip('low', '🟢 Normal'),
+                              _buildFilterChip('low', l10n.coachFilterLow),
                             ],
                           ),
                         ),
@@ -466,12 +474,12 @@ class _CoachDashboardState extends State<CoachDashboard> {
 
                         // Students List
                         if (_filteredStudents.isEmpty)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 36.0),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 36.0),
                             child: Center(
                               child: Text(
-                                'Sin resultados para esta búsqueda.',
-                                style: TextStyle(color: Colors.grey, fontSize: 14),
+                                l10n.coachNoSearchResults,
+                                style: const TextStyle(color: Colors.grey, fontSize: 14),
                               ),
                             ),
                           )
@@ -535,6 +543,7 @@ class _CoachDashboardState extends State<CoachDashboard> {
   }
 
   Widget _buildStudentCard(RiskStudentInfo student) {
+    final l10n = context.l10n;
     Color riskColor;
     Color riskBg;
     String riskLabel;
@@ -543,17 +552,17 @@ class _CoachDashboardState extends State<CoachDashboard> {
       case 'high':
         riskColor = const Color(0xFFEF4444);
         riskBg = const Color(0xFFEF4444).withValues(alpha: 0.12);
-        riskLabel = '🔴 Riesgo Alto';
+        riskLabel = l10n.coachRiskHighBadge;
         break;
       case 'medium':
         riskColor = const Color(0xFFF59E0B);
         riskBg = const Color(0xFFF59E0B).withValues(alpha: 0.12);
-        riskLabel = '🟡 Riesgo Medio';
+        riskLabel = l10n.coachRiskMediumBadge;
         break;
       default:
         riskColor = const Color(0xFF10B981);
         riskBg = const Color(0xFF10B981).withValues(alpha: 0.12);
-        riskLabel = '🟢 Normal';
+        riskLabel = l10n.coachRiskLowBadge;
         break;
     }
 
@@ -595,7 +604,7 @@ class _CoachDashboardState extends State<CoachDashboard> {
                       ),
                       const SizedBox(width: 3),
                       Text(
-                        '${student.streak} días racha',
+                        l10n.coachStreakDays(student.streak),
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
@@ -646,9 +655,9 @@ class _CoachDashboardState extends State<CoachDashboard> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Inactividad',
-                        style: TextStyle(color: Colors.grey, fontSize: 10),
+                      Text(
+                        l10n.coachInactivity,
+                        style: const TextStyle(color: Colors.grey, fontSize: 10),
                       ),
                       Text(
                         '${student.inactivity}d',
@@ -683,7 +692,7 @@ class _CoachDashboardState extends State<CoachDashboard> {
             ElevatedButton.icon(
               onPressed: () => _openMotivationalDialog(student),
               icon: const Icon(Icons.chat_bubble_outline, size: 14),
-              label: const Text('Contactar'),
+              label: Text(l10n.coachContactButton),
               style: ElevatedButton.styleFrom(
                 backgroundColor: student.risk == 'high'
                     ? AppTheme.primary
@@ -807,19 +816,21 @@ class _MotivationalMessageDialog extends StatefulWidget {
 }
 
 class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> {
-  late TextEditingController _textController;
+  final TextEditingController _textController = TextEditingController();
+  bool _initialized = false;
   bool _sent = false;
   bool _isSending = false;
 
   Future<void> _sendMotivation() async {
+    final l10n = context.l10n;
     final message = _textController.text.trim();
     if (message.isEmpty || _isSending) return;
 
     final studentId = int.tryParse(widget.student.studentId);
     if (studentId == null || studentId <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('ID de estudiante no válido'),
+        SnackBar(
+          content: Text(l10n.coachInvalidStudentId),
           backgroundColor: Colors.red,
         ),
       );
@@ -827,7 +838,7 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
     }
 
     final auth = context.read<AuthProvider>();
-    final coachName = auth.user?.firstName?.trim() ?? 'Tu Coach';
+    final coachName = auth.user?.firstName?.trim() ?? l10n.coachDefaultCoachName;
 
     setState(() => _isSending = true);
 
@@ -849,8 +860,8 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
         } else {
           setState(() => _isSending = false);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('No se pudo enviar el mensaje motivacional. Intenta nuevamente.'),
+            SnackBar(
+              content: Text(l10n.coachMotivationSendError),
               backgroundColor: Colors.red,
             ),
           );
@@ -861,7 +872,7 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
         setState(() => _isSending = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error al transmitir el mensaje: $e'),
+            content: Text(l10n.coachMotivationTransmitError(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
@@ -870,13 +881,14 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
   }
 
   @override
-  void initState() {
-    super.initState();
-    final firstName = widget.student.name.split(' ')[0];
-    final days = widget.student.inactivity;
-    _textController = TextEditingController(
-      text: '¡Hola $firstName! Notamos que hace $days días que no entrenás. ¿Coordinamos tu próxima sesión? 💪🔥',
-    );
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      _initialized = true;
+      final firstName = widget.student.name.split(' ')[0];
+      final days = widget.student.inactivity;
+      _textController.text = context.l10n.coachMotivationDefaultMessage(firstName, days);
+    }
   }
 
   @override
@@ -887,6 +899,7 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),
@@ -927,19 +940,19 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    '¡Mensaje enviado!',
-                    style: TextStyle(
+                  Text(
+                    l10n.coachMotivationSentTitle,
+                    style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Notificación enviada al alumno exitosamente.',
+                  Text(
+                    l10n.coachMotivationSentSubtitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 13,
                     ),
@@ -957,7 +970,7 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text('Entendido'),
+                      child: Text(l10n.commonUnderstood),
                     ),
                   ),
                 ],
@@ -966,9 +979,9 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Mensaje de motivación',
-                    style: TextStyle(
+                  Text(
+                    l10n.coachMotivationDialogTitle,
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
@@ -976,7 +989,10 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Enviar a ${widget.student.name} · ${widget.student.lastWorkout.toLowerCase()}',
+                    l10n.coachMotivationDialogSubtitle(
+                      widget.student.name,
+                      widget.student.lastWorkout.toLowerCase(),
+                    ),
                     style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 12,
@@ -1019,7 +1035,7 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          child: const Text('Cancelar'),
+                          child: Text(l10n.commonCancel),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -1037,7 +1053,7 @@ class _MotivationalMessageDialogState extends State<_MotivationalMessageDialog> 
                                 )
                               : const Icon(Icons.send, size: 16),
                           label: Text(
-                            _isSending ? 'Enviando...' : 'Enviar',
+                            _isSending ? l10n.commonSending : l10n.commonSend,
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           style: ElevatedButton.styleFrom(
