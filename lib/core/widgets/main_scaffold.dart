@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/user_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -58,6 +59,7 @@ class MainScaffold extends StatelessWidget {
     final role = authUser?.role;
     final isCoach = role?.name == 'coach';
 
+    final l10n = context.l10n;
     final selectedIndex = _calculateSelectedIndex(context);
     final validIndex = selectedIndex > 3 ? 0 : selectedIndex;
 
@@ -71,20 +73,20 @@ class MainScaffold extends StatelessWidget {
         indicatorColor: const Color(0xFFF97316).withValues(alpha: 0.2),
         destinations: isCoach
             ? [
-                const NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home, color: Color(0xFFF97316)),
-                  label: 'Inicio',
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home, color: Color(0xFFF97316)),
+                  label: l10n.navHome,
                 ),
-                const NavigationDestination(
-                  icon: Icon(Icons.group_outlined),
-                  selectedIcon: Icon(Icons.group, color: Color(0xFFF97316)),
-                  label: 'Clientes',
+                NavigationDestination(
+                  icon: const Icon(Icons.group_outlined),
+                  selectedIcon: const Icon(Icons.group, color: Color(0xFFF97316)),
+                  label: l10n.navClients,
                 ),
-                const NavigationDestination(
-                  icon: Icon(Icons.emoji_events_outlined),
-                  selectedIcon: Icon(Icons.emoji_events, color: Color(0xFFF97316)),
-                  label: 'Podio',
+                NavigationDestination(
+                  icon: const Icon(Icons.emoji_events_outlined),
+                  selectedIcon: const Icon(Icons.emoji_events, color: Color(0xFFF97316)),
+                  label: l10n.navRanking,
                 ),
                 NavigationDestination(
                   icon: UserAvatar(
@@ -102,25 +104,25 @@ class MainScaffold extends StatelessWidget {
                     showBorder: true,
                     borderColor: const Color(0xFFF97316),
                   ),
-                  label: 'Perfil',
+                  label: l10n.navProfile,
                 ),
               ]
             : [
-                const NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home, color: Color(0xFFF97316)),
-                  label: 'Inicio',
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home, color: Color(0xFFF97316)),
+                  label: l10n.navHome,
                 ),
-                const NavigationDestination(
-                  icon: Icon(Icons.fitness_center_outlined),
+                NavigationDestination(
+                  icon: const Icon(Icons.fitness_center_outlined),
                   selectedIcon:
-                      Icon(Icons.fitness_center, color: Color(0xFFF97316)),
-                  label: 'Rutina',
+                      const Icon(Icons.fitness_center, color: Color(0xFFF97316)),
+                  label: l10n.navRoutine,
                 ),
-                const NavigationDestination(
-                  icon: Icon(Icons.emoji_events_outlined),
-                  selectedIcon: Icon(Icons.emoji_events, color: Color(0xFFF97316)),
-                  label: 'Podio',
+                NavigationDestination(
+                  icon: const Icon(Icons.emoji_events_outlined),
+                  selectedIcon: const Icon(Icons.emoji_events, color: Color(0xFFF97316)),
+                  label: l10n.navRanking,
                 ),
                 NavigationDestination(
                   icon: UserAvatar(
@@ -138,7 +140,7 @@ class MainScaffold extends StatelessWidget {
                     showBorder: true,
                     borderColor: const Color(0xFFF97316),
                   ),
-                  label: 'Perfil',
+                  label: l10n.navProfile,
                 ),
               ],
       ),

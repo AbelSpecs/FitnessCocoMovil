@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
+import 'package:pyrosfitmovil/core/providers/locale_provider.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -19,25 +21,28 @@ class SupportWebViewScreen extends StatefulWidget {
 }
 
 class _SupportWebViewScreenState extends State<SupportWebViewScreen> {
+  String get _langCode => context.read<LocaleProvider>().effectiveLanguageCode;
+
   String get _targetUrl {
     switch (widget.mode) {
       case 'payments':
-        return 'https://pyrosfit.com/payments';
+        return 'https://pyrosfit.com/payments?lang=$_langCode';
       case 'delete':
-        return 'https://pyrosfit.com/support?mode=delete';
+        return 'https://pyrosfit.com/support?mode=delete&lang=$_langCode';
       default:
-        return 'https://pyrosfit.com/support?mode=ticket';
+        return 'https://pyrosfit.com/support?mode=ticket&lang=$_langCode';
     }
   }
 
-  String get _screenTitle {
+  String _screenTitle(BuildContext context) {
+    final l10n = context.l10n;
     switch (widget.mode) {
       case 'payments':
-        return 'Pagos';
+        return l10n.supportTitlePayments;
       case 'delete':
-        return 'Dar de baja mi cuenta';
+        return l10n.supportTitleDelete;
       default:
-        return 'Soporte y Reporte de Bugs';
+        return l10n.supportTitleTicket;
     }
   }
 
@@ -79,12 +84,14 @@ class _SupportWebViewScreenState extends State<SupportWebViewScreen> {
               _sessionInjected = true;
               final encodedToken = jsonEncode(jsonEncode(token));
               final encodedUser = jsonEncode(jsonEncode(user.toJson()));
+              final encodedLang = jsonEncode(_langCode);
               final encodedTargetUrl = jsonEncode(_targetUrl);
 
               try {
                 await _controller.runJavaScript('''
                   localStorage.setItem('pyrosfit_token', $encodedToken);
                   localStorage.setItem('pyrosfit_user', $encodedUser);
+                  localStorage.setItem('pyrosfit_lang', $encodedLang);
                   if (window.location.href !== $encodedTargetUrl) {
                     window.location.replace($encodedTargetUrl);
                   } else {
@@ -127,6 +134,7 @@ class _SupportWebViewScreenState extends State<SupportWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: const Color(0xFF09090B),
       appBar: AppBar(
@@ -134,12 +142,12 @@ class _SupportWebViewScreenState extends State<SupportWebViewScreen> {
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text(
-          _screenTitle,
+          _screenTitle(context),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            tooltip: 'Recargar',
+            tooltip: l10n.supportReload,
             icon: const Icon(Icons.refresh_rounded, size: 20),
             onPressed: _reload,
           ),
@@ -160,26 +168,26 @@ class _SupportWebViewScreenState extends State<SupportWebViewScreen> {
                       size: 48,
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'No se pudo cargar el portal de soporte',
+                    Text(
+                      l10n.supportLoadErrorTitle,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Verifica tu conexión a internet e intenta nuevamente.',
+                    Text(
+                      l10n.supportLoadErrorSubtitle,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                      style: const TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                     const SizedBox(height: 20),
                     ElevatedButton.icon(
                       onPressed: _reload,
                       icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: const Text('Reintentar'),
+                      label: Text(l10n.commonRetry),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.primary,
                         foregroundColor: Colors.white,
@@ -197,15 +205,15 @@ class _SupportWebViewScreenState extends State<SupportWebViewScreen> {
           if (_isLoading)
             Container(
               color: const Color(0xFF09090B),
-              child: const Center(
+              child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(color: AppTheme.primary),
-                    SizedBox(height: 16),
+                    const CircularProgressIndicator(color: AppTheme.primary),
+                    const SizedBox(height: 16),
                     Text(
-                      'Abriendo portal de soporte...',
-                      style: TextStyle(color: Colors.white70, fontSize: 13),
+                      l10n.supportLoadingPortal,
+                      style: const TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                   ],
                 ),

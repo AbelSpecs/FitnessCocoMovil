@@ -9,7 +9,9 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/student_clinical_data_model.dart';
+import 'package:pyrosfitmovil/core/providers/locale_provider.dart';
 import 'package:pyrosfitmovil/core/services/tutorial_service.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_showcase.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
@@ -2369,15 +2371,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildCoachAccountCard(BuildContext context, ProfileProvider provider, dynamic authUser) {
-    String roleDisplay = provider.isCoach ? 'Entrenador (Coach)' : 'Alumno';
+    final l10n = context.l10n;
+    final localeProvider = context.watch<LocaleProvider>();
+    String roleDisplay = provider.isCoach ? l10n.profileRoleCoach : l10n.profileRoleStudent;
     final r = authUser?.role?.toString().toLowerCase();
     if (r != null) {
       if (r.contains('coach')) {
-        roleDisplay = 'Entrenador (Coach)';
+        roleDisplay = l10n.profileRoleCoach;
       } else if (r.contains('student') || r.contains('alumno')) {
-        roleDisplay = 'Alumno';
+        roleDisplay = l10n.profileRoleStudent;
       }
     }
+
+    final currentLangLabel = localeProvider.locale == null
+        ? l10n.languageAuto
+        : (localeProvider.locale!.languageCode == 'es'
+            ? l10n.languageSpanish
+            : l10n.languageEnglish);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -2389,45 +2399,52 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.shield_outlined, color: AppTheme.primaryGlow, size: 20),
-              SizedBox(width: 8),
+              const Icon(Icons.shield_outlined, color: AppTheme.primaryGlow, size: 20),
+              const SizedBox(width: 8),
               Text(
-                'Cuenta y Seguridad',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                l10n.profileAccountSecurity,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          _buildAccountInfoRow('Rol de usuario', roleDisplay),
+          _buildAccountInfoRow(l10n.profileUserRole, roleDisplay),
           const SizedBox(height: 16),
           _buildAccountActionTile(
+            icon: Icons.language_rounded,
+            title: l10n.languageTitle,
+            subtitle: currentLangLabel,
+            onTap: () => _showLanguageDialog(context),
+          ),
+          const SizedBox(height: 12),
+          _buildAccountActionTile(
             icon: Icons.workspace_premium_outlined,
-            title: 'Miembro',
-            subtitle: 'Gestiona tu membresía',
+            title: l10n.profileMember,
+            subtitle: l10n.profileMemberSubtitle,
             onTap: () => _showComingSoonDialog(context),
           ),
           const SizedBox(height: 12),
           _buildAccountActionTile(
             icon: Icons.bug_report_outlined,
-            title: 'Soporte y Reportar Bug',
-            subtitle: 'Enviar un reporte de error o sugerencia',
+            title: l10n.profileSupport,
+            subtitle: l10n.profileSupportSubtitle,
             onTap: () => context.push('/support?mode=ticket'),
           ),
           const SizedBox(height: 12),
           _buildAccountActionTile(
             icon: Icons.description_outlined,
-            title: 'Términos & Privacidad',
-            subtitle: 'Condiciones de servicio y política de datos',
+            title: l10n.profileTerms,
+            subtitle: l10n.profileTermsSubtitle,
             onTap: () => context.push('/terms'),
           ),
           const SizedBox(height: 12),
           _buildAccountActionTile(
             icon: Icons.delete_outline_rounded,
             iconColor: Colors.redAccent,
-            title: 'Dar de baja mi cuenta',
-            subtitle: 'Eliminar permanentemente tu cuenta y datos',
+            title: l10n.profileDeleteAccount,
+            subtitle: l10n.profileDeleteAccountSubtitle,
             onTap: () => context.push('/support?mode=delete'),
           ),
           const SizedBox(height: 24),
@@ -2435,7 +2452,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             width: double.infinity,
             child: TextButton.icon(
               icon: const Icon(Icons.logout_rounded, size: 18, color: Colors.redAccent),
-              label: const Text('Cerrar sesión', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+              label: Text(l10n.profileLogout, style: const TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
               onPressed: () async {
                 await context.read<AuthProvider>().logout();
                 if (context.mounted) {
@@ -2457,7 +2474,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  void _showComingSoonDialog(BuildContext context) {
+  void _showLanguageDialog(BuildContext context) {
+    final localeProvider = context.read<LocaleProvider>();
+    final l10n = context.l10n;
+    final currentCode = localeProvider.locale?.languageCode;
+
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
@@ -2466,26 +2487,136 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(18),
           side: BorderSide(color: AppTheme.border.withValues(alpha: 0.8)),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.workspace_premium_outlined, color: AppTheme.primaryGlow, size: 22),
-            SizedBox(width: 8),
+            const Icon(Icons.language_rounded, color: AppTheme.primaryGlow, size: 22),
+            const SizedBox(width: 8),
             Text(
-              'Miembro',
-              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              l10n.languageDialogTitle,
+              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ],
         ),
-        content: const Text(
-          'Próximamente',
-          style: TextStyle(color: Colors.white70, fontSize: 14),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildLanguageOption(
+              title: l10n.languageAuto,
+              subtitle: l10n.languageAutoSubtitle,
+              selected: currentCode == null,
+              onTap: () {
+                localeProvider.setLocale(null);
+                Navigator.pop(dialogCtx);
+              },
+            ),
+            const SizedBox(height: 8),
+            _buildLanguageOption(
+              title: l10n.languageSpanish,
+              selected: currentCode == 'es',
+              onTap: () {
+                localeProvider.setLocale(const Locale('es'));
+                Navigator.pop(dialogCtx);
+              },
+            ),
+            const SizedBox(height: 8),
+            _buildLanguageOption(
+              title: l10n.languageEnglish,
+              selected: currentCode == 'en',
+              onTap: () {
+                localeProvider.setLocale(const Locale('en'));
+                Navigator.pop(dialogCtx);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLanguageOption({
+    required String title,
+    String? subtitle,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: selected
+              ? AppTheme.primary.withValues(alpha: 0.16)
+              : const Color(0xFF27272A).withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected
+                ? AppTheme.primary.withValues(alpha: 0.7)
+                : AppTheme.border.withValues(alpha: 0.6),
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(color: Colors.white54, fontSize: 11),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (selected)
+              const Icon(Icons.check_circle_rounded, color: AppTheme.primaryGlow, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showComingSoonDialog(BuildContext context) {
+    final l10n = context.l10n;
+    showDialog(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        backgroundColor: const Color(0xFF18181B),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: AppTheme.border.withValues(alpha: 0.8)),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.workspace_premium_outlined, color: AppTheme.primaryGlow, size: 22),
+            const SizedBox(width: 8),
+            Text(
+              l10n.profileMember,
+              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        content: Text(
+          l10n.commonComingSoon,
+          style: const TextStyle(color: Colors.white70, fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
-            child: const Text(
-              'Entendido',
-              style: TextStyle(color: AppTheme.primaryGlow, fontWeight: FontWeight.bold),
+            child: Text(
+              l10n.commonUnderstood,
+              style: const TextStyle(color: AppTheme.primaryGlow, fontWeight: FontWeight.bold),
             ),
           ),
         ],
