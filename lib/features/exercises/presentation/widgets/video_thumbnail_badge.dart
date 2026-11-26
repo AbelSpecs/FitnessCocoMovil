@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
 class VideoThumbnailBadge extends StatelessWidget {
@@ -55,7 +56,7 @@ class VideoThumbnailBadge extends StatelessWidget {
               Image.network(
                 'https://img.youtube.com/vi/$ytId/hqdefault.jpg',
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _buildPlaceholder(hasVideo),
+                errorBuilder: (_, __, ___) => _buildPlaceholder(context, hasVideo),
               ),
             ] else if (hasVideo) ...[
               Container(
@@ -79,7 +80,7 @@ class VideoThumbnailBadge extends StatelessWidget {
                 ),
               ),
             ] else ...[
-              _buildPlaceholder(false),
+              _buildPlaceholder(context, false),
             ],
 
             // Dark vignette overlay if has video
@@ -143,7 +144,7 @@ class VideoThumbnailBadge extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        ytId != null ? 'YouTube' : 'Video HD',
+                        ytId != null ? 'YouTube' : context.l10n.exerciseVideoBadgeHd,
                         style: const TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.bold,
@@ -160,7 +161,7 @@ class VideoThumbnailBadge extends StatelessWidget {
     );
   }
 
-  Widget _buildPlaceholder(bool hasVideo) {
+  Widget _buildPlaceholder(BuildContext context, bool hasVideo) {
     return Container(
       color: const Color(0xFF141416),
       child: Center(
@@ -174,7 +175,7 @@ class VideoThumbnailBadge extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Sin video',
+              context.l10n.exerciseVideoBadgeNoVideo,
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w600,

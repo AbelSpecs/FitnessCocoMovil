@@ -613,8 +613,14 @@ class ExperienceMilestoneBar extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           next != null
-              ? context.l10n.streakDaysToNextTier(next.min - streak, next.label, progress.toInt())
-              : context.l10n.streakMaxTier(streakTiers.last.label),
+              ? context.l10n.streakDaysToNextTier(
+                  next.min - streak,
+                  getLocalizedTierLabel(next.min, context.l10n),
+                  progress.toInt(),
+                )
+              : context.l10n.streakMaxTier(
+                  getLocalizedTierLabel(streakTiers.last.min, context.l10n),
+                ),
           style: const TextStyle(
             fontSize: 12,
             color: Colors.grey,
@@ -683,7 +689,7 @@ class PyrosStreakCard extends StatelessWidget {
                   border: Border.all(color: tier.ringColor),
                 ),
                 child: Text(
-                  tier.label.toUpperCase(),
+                  getLocalizedTierLabel(tier.min, context.l10n).toUpperCase(),
                   style: TextStyle(
                     color: tier.textColor,
                     fontSize: 9,

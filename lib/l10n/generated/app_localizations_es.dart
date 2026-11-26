@@ -849,4 +849,462 @@ class AppLocalizationsEs extends AppLocalizations {
   String coachMotivationDialogSubtitle(String name, String lastWorkout) {
     return 'Enviar a $name · $lastWorkout';
   }
+
+  @override
+  String get commonSeeMore => 'Ver más';
+
+  @override
+  String get commonSeeLess => 'Ver menos';
+
+  @override
+  String get commonDays => 'días';
+
+  @override
+  String get commonOptional => '(opcional)';
+
+  @override
+  String get streakTierSpark => 'Chispa de Esparta';
+
+  @override
+  String get streakTierOlympic => 'Llama Olímpica';
+
+  @override
+  String get streakTierHephaestus => 'Forja de Hefesto';
+
+  @override
+  String get streakTierPhoenix => 'Furia del Fénix';
+
+  @override
+  String get streakTierTitans => 'Fuego de los Titanes';
+
+  @override
+  String get exercisesTitle => 'Ejercicios y Videos';
+
+  @override
+  String get exercisesTourTooltip => 'Ver tour de ejercicios';
+
+  @override
+  String get exercisesNewTooltip => 'Nuevo ejercicio';
+
+  @override
+  String get exercisesTourCreateTitle => 'Crear Ejercicio';
+
+  @override
+  String get exercisesTourCreateDesc =>
+      'Toca aquí para registrar nuevos ejercicios personalizados con demostración técnica en video.';
+
+  @override
+  String get exercisesTourKpisTitle => 'Catálogo de Ejercicios';
+
+  @override
+  String get exercisesTourKpisDesc =>
+      'Consulta cuántos ejercicios tienes registrados en total y cuántos cuentan con video demostrativo.';
+
+  @override
+  String get exercisesKpiTotal => 'Total';
+
+  @override
+  String get exercisesKpiWithVideo => 'Con Video';
+
+  @override
+  String get exercisesKpiWithoutVideo => 'Sin Video';
+
+  @override
+  String get exercisesTourSearchTitle => 'Buscador Inteligente';
+
+  @override
+  String get exercisesTourSearchDesc =>
+      'Encuentra cualquier ejercicio al instante buscando por su nombre, técnica o músculo involucrado.';
+
+  @override
+  String get exercisesSearchHint => 'Buscar ejercicio, técnica o músculo...';
+
+  @override
+  String get exercisesTourFiltersTitle => 'Filtros por Músculo';
+
+  @override
+  String get exercisesTourFiltersDesc =>
+      'Aísla ejercicios por grupo muscular (Pecho, Espalda, Pierna...) o activa el toggle para ver solo los que tienen video.';
+
+  @override
+  String get exercisesOnlyVideo => 'Solo con video';
+
+  @override
+  String get exercisesEmptyTitle => 'No se encontraron ejercicios';
+
+  @override
+  String get exercisesEmptySubtitle =>
+      'Prueba cambiando el filtro o registra un nuevo ejercicio técnico.';
+
+  @override
+  String get exercisesCreateNewButton => 'Crear nuevo ejercicio';
+
+  @override
+  String get exercisesDeleteDialogTitle => 'Eliminar ejercicio';
+
+  @override
+  String exercisesDeleteDialogMessage(String name) {
+    return '¿Estás seguro de que deseas eliminar \"$name\"? Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get exercisesDeleteSuccess => 'Ejercicio eliminado correctamente';
+
+  @override
+  String get exercisesDeleteError =>
+      'No se pudo eliminar el ejercicio (puede estar asignado a una rutina activa)';
+
+  @override
+  String get exerciseBadgeCustom => 'Personalizado';
+
+  @override
+  String get exerciseBadgeBaseLibrary => 'Biblioteca base';
+
+  @override
+  String get exerciseNoDescription => 'Sin descripción técnica registrada.';
+
+  @override
+  String get exerciseWatchVideo => 'Ver video';
+
+  @override
+  String get exerciseEditTooltip => 'Editar ejercicio';
+
+  @override
+  String get exerciseDeleteTooltip => 'Eliminar ejercicio';
+
+  @override
+  String get exerciseReadOnly => 'Solo lectura';
+
+  @override
+  String get exerciseFormPickVideoError => 'Error al seleccionar el video';
+
+  @override
+  String get exerciseFormAdminOnlyGeneralError =>
+      'Solo un administrador puede editar ejercicios generales.';
+
+  @override
+  String get exerciseFormUpdatedSuccess => 'Ejercicio actualizado';
+
+  @override
+  String get exerciseFormCreatedSuccess => 'Ejercicio creado con éxito';
+
+  @override
+  String get exerciseFormSaveServerError =>
+      'Error al guardar el ejercicio en el servidor';
+
+  @override
+  String exerciseFormErrorWithDetail(String error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get exerciseFormEditGeneralTitle => 'Editar Ejercicio General';
+
+  @override
+  String get exerciseFormEditTitle => 'Editar Ejercicio';
+
+  @override
+  String get exerciseFormNewTitle => 'Nuevo Ejercicio';
+
+  @override
+  String get exerciseFormEditGeneralSubtitle =>
+      'Actualiza los datos y el video demostrativo de este ejercicio general visible para todos los entrenadores.';
+
+  @override
+  String get exerciseFormDefaultSubtitle =>
+      'Registra el ejercicio y añade un video demostrativo para tus alumnos.';
+
+  @override
+  String get exerciseFormNameLabel => 'Nombre del Ejercicio *';
+
+  @override
+  String get exerciseFormNameRequired => 'El nombre es requerido';
+
+  @override
+  String get exerciseFormMuscleGroupLabel => 'Grupo Muscular';
+
+  @override
+  String get exerciseFormDemoVideoLabel => 'Video Demostrativo';
+
+  @override
+  String get exerciseFormUploadVideoTab => 'Subir Video';
+
+  @override
+  String get exerciseFormKeepCurrentVideo => 'Conservar video actual';
+
+  @override
+  String get exerciseFormPickFromGallery => 'Seleccionar video de la galería';
+
+  @override
+  String get exerciseFormSupportedFormats =>
+      'Formatos soportados: MP4, MOV, WEBM (hasta 50MB)';
+
+  @override
+  String get exerciseFormChangeVideo => 'Cambiar';
+
+  @override
+  String get exerciseFormChooseVideo => 'Elegir';
+
+  @override
+  String get exerciseFormUploadingFallback => 'Subiendo a Cloudflare R2...';
+
+  @override
+  String get exerciseUploadStatusRequesting =>
+      'Solicitando acceso a Cloudflare R2...';
+
+  @override
+  String get exerciseUploadStatusUploading =>
+      'Subiendo video a Cloudflare R2...';
+
+  @override
+  String get exerciseUploadStatusSuccess => '¡Video subido con éxito!';
+
+  @override
+  String get exerciseUploadStatusError => 'Error al subir video';
+
+  @override
+  String get exerciseFormYoutubeLabel => 'Enlace de YouTube';
+
+  @override
+  String get exerciseFormDescLabel => 'Descripción / Técnica recomendada';
+
+  @override
+  String get exerciseFormDescHint =>
+      'Explica la postura, respiración o consejos...';
+
+  @override
+  String get exerciseFormPublishGeneralTitle =>
+      'Publicar como ejercicio general';
+
+  @override
+  String get exerciseFormPublishGeneralSubtitle =>
+      'Visible para todos los entrenadores';
+
+  @override
+  String get exerciseFormSaveChanges => 'Guardar Cambios';
+
+  @override
+  String get exerciseFormCreateButton => 'Crear Ejercicio';
+
+  @override
+  String get exerciseVideoNoSource =>
+      'No hay enlace ni archivo de video disponible para este ejercicio.';
+
+  @override
+  String exerciseVideoYoutubeError(String error) {
+    return 'Error al cargar el reproductor de YouTube: $error';
+  }
+
+  @override
+  String get exerciseVideoPlaybackError =>
+      'No se pudo reproducir el video. Verifica tu conexión a internet o el formato del archivo.';
+
+  @override
+  String get exerciseVideoWatchOnYoutube => 'Ver directamente en YouTube';
+
+  @override
+  String get exerciseVideoTechniqueTitle => 'Técnica y ejecución';
+
+  @override
+  String get exerciseVideoCopyLink => 'Copiar enlace del video';
+
+  @override
+  String get exerciseVideoLinkCopied => 'Enlace copiado al portapapeles';
+
+  @override
+  String get exerciseVideoLoadingPlayer => 'Cargando reproductor de video...';
+
+  @override
+  String get exerciseVideoOpenYoutube => 'Abrir en YouTube';
+
+  @override
+  String get exerciseVideoUnavailable => 'Video no disponible';
+
+  @override
+  String get exerciseVideoBadgeNoVideo => 'Sin video';
+
+  @override
+  String get exerciseVideoBadgeHd => 'Video HD';
+
+  @override
+  String get exerciseVideoSelectorTitle => 'VIDEO DEMOSTRATIVO';
+
+  @override
+  String get exerciseVideoSelectorWebLinkTab => 'Enlace Web';
+
+  @override
+  String get exerciseVideoSelectorUrlHint =>
+      'https://youtube.com/watch?v=... o enlace .mp4';
+
+  @override
+  String get exerciseVideoSelectorYoutubeDetected => 'YouTube Detectado';
+
+  @override
+  String get exerciseVideoSelectorDirectCompatible =>
+      'Video directo compatible (.mp4 / .mov / .webm)';
+
+  @override
+  String get exerciseVideoSelectorTapToSelect =>
+      'Toca para seleccionar video de tu dispositivo';
+
+  @override
+  String get exerciseVideoSelectorSupportedMax =>
+      'Formatos admitidos: MP4, MOV, WEBM (máx. 50MB)';
+
+  @override
+  String get exerciseVideoSelectorReadyR2 => 'Listo para subir a Cloudflare R2';
+
+  @override
+  String get exerciseVideoSelectorRemoveTooltip => 'Quitar video';
+
+  @override
+  String exerciseVideoSelectorUploadingPct(String percent) {
+    return 'Subiendo video: $percent%';
+  }
+
+  @override
+  String get exerciseVideoSelectorTooLarge =>
+      'El archivo supera los 50MB permitidos. Selecciona uno más liviano o usa YouTube.';
+
+  @override
+  String get exerciseVideoSelectorInvalidFormat =>
+      'Formato no admitido (solo .mp4, .mov, .webm).';
+
+  @override
+  String exerciseVideoSelectorPickError(String error) {
+    return 'Error al seleccionar video: $error';
+  }
+
+  @override
+  String get quickExerciseTitle => 'Crear ejercicio rápido';
+
+  @override
+  String get quickExerciseSubtitle =>
+      'Crea un ejercicio nuevo para asignarlo de inmediato a este cliente.';
+
+  @override
+  String get quickExerciseMuscleGroupLabel => 'GRUPO MUSCULAR';
+
+  @override
+  String get quickExerciseNameLabel => 'NOMBRE DEL EJERCICIO';
+
+  @override
+  String get quickExerciseNameHint => 'Ej. Press inclinado con mancuernas';
+
+  @override
+  String get quickExerciseNameRequired => 'Ingresa un nombre para el ejercicio';
+
+  @override
+  String get quickExerciseDescLabel => 'DESCRIPCIÓN (OPCIONAL)';
+
+  @override
+  String get quickExerciseDescHint => 'Instrucciones o notas del ejercicio';
+
+  @override
+  String get quickExerciseSelectMuscleError => 'Selecciona un grupo muscular';
+
+  @override
+  String get quickExerciseCreateError =>
+      'No se pudo crear el ejercicio. Intenta de nuevo.';
+
+  @override
+  String quickExerciseCreateErrorDetail(String error) {
+    return 'Error al crear ejercicio: $error';
+  }
+
+  @override
+  String get quickExerciseSaveButton => 'Guardar ejercicio';
+
+  @override
+  String get rankingTitle => 'PODIO & RANKING';
+
+  @override
+  String get rankingTourTooltip => 'Ver tour de ranking';
+
+  @override
+  String get rankingSubtitleIndependent =>
+      'Escala posiciones en la clasificación global de atletas PyrosFit.';
+
+  @override
+  String get rankingSubtitleTeam =>
+      'Compite con tu equipo y escala en la clasificación global de PyrosFit.';
+
+  @override
+  String get rankingScopeTeam => 'Tu Coach / Equipo';
+
+  @override
+  String get rankingScopeGlobal => 'Global PyrosFit';
+
+  @override
+  String get rankingCoachLabelTeam => 'Tu Equipo';
+
+  @override
+  String get rankingCoachLabelGlobal => 'Global';
+
+  @override
+  String get rankingTourMetricsTitle => 'Métricas de Competición';
+
+  @override
+  String get rankingTourMetricsDesc =>
+      'Compara tu rendimiento por Racha de días activos, Puntos o Récord histórico, y ajusta el período de evaluación.';
+
+  @override
+  String get rankingMetricCurrentStreak => 'Racha actual';
+
+  @override
+  String get rankingMetricPoints => 'Puntos';
+
+  @override
+  String get rankingMetricLongestStreak => 'Récord histórico';
+
+  @override
+  String get rankingPeriodWeek => 'Semana';
+
+  @override
+  String get rankingPeriodMonth => 'Mes';
+
+  @override
+  String get rankingPeriodSeason => 'Temporada';
+
+  @override
+  String get rankingTourPodiumTitle => 'Podio de Atletas';
+
+  @override
+  String get rankingTourPodiumDesc =>
+      'Los 3 atletas más constantes lideran el podio con insignias y coronas de honor.';
+
+  @override
+  String get rankingTourMyPositionTitle => 'Tu Posición Actual';
+
+  @override
+  String get rankingTourMyPositionDesc =>
+      'Aquí ves tu posición exacta en la tabla, tus puntos y la diferencia para escalar al siguiente puesto.';
+
+  @override
+  String get rankingEmptySearch =>
+      'No se encontraron alumnos en esta clasificación.';
+
+  @override
+  String rankingPodiumHeader(String period) {
+    return 'PODIO · $period';
+  }
+
+  @override
+  String get rankingYourRank => 'TU PUESTO';
+
+  @override
+  String rankingGapToReach(String value, String unit, String name) {
+    return '$value $unit para alcanzar a $name';
+  }
+
+  @override
+  String get rankingOnTop => '¡Estás en la cima! Defiende tu puesto.';
+
+  @override
+  String get rankingYouBadge => 'TÚ';
+
+  @override
+  String rankingDefaultStudentName(int id) {
+    return 'Alumno #$id';
+  }
 }

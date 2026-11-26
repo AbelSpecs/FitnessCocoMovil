@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/exercise_model.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
 import 'package:pyrosfitmovil/core/utils/admin_utils.dart';
@@ -86,8 +87,8 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Error al seleccionar el video'),
+          SnackBar(
+            content: Text(context.l10n.exerciseFormPickVideoError),
             backgroundColor: Colors.red,
           ),
         );
@@ -98,6 +99,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final l10n = context.l10n;
     final authUser = context.read<AuthProvider>().user;
     final isAdmin = isAdminUser(authUser);
     final currentUserId = authUser?.id;
@@ -106,8 +108,8 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
 
     if (widget.exercise != null && isGeneralExercise(widget.exercise!) && !isAdmin) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Solo un administrador puede editar ejercicios generales.'),
+        SnackBar(
+          content: Text(l10n.exerciseFormAdminOnlyGeneralError),
           backgroundColor: Colors.red,
         ),
       );
@@ -231,14 +233,18 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(widget.exercise != null ? 'Ejercicio actualizado' : 'Ejercicio creado con éxito'),
+              content: Text(
+                widget.exercise != null
+                    ? l10n.exerciseFormUpdatedSuccess
+                    : l10n.exerciseFormCreatedSuccess,
+              ),
               backgroundColor: const Color(0xFF10B981),
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Error al guardar el ejercicio en el servidor'),
+            SnackBar(
+              content: Text(l10n.exerciseFormSaveServerError),
               backgroundColor: Colors.red,
             ),
           );
@@ -247,7 +253,10 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(
+            content: Text(l10n.exerciseFormErrorWithDetail(e.toString())),
+            backgroundColor: Colors.red,
+          ),
         );
       }
     } finally {
@@ -255,8 +264,25 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
     }
   }
 
+  String _localizedUploadStatus(BuildContext context, VideoUploadStatus status) {
+    final l10n = context.l10n;
+    switch (status) {
+      case VideoUploadStatus.requestingAccess:
+        return l10n.exerciseUploadStatusRequesting;
+      case VideoUploadStatus.uploading:
+        return l10n.exerciseUploadStatusUploading;
+      case VideoUploadStatus.success:
+        return l10n.exerciseUploadStatusSuccess;
+      case VideoUploadStatus.error:
+        return l10n.exerciseUploadStatusError;
+      case VideoUploadStatus.idle:
+        return l10n.exerciseFormUploadingFallback;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final exProvider = context.watch<ExercisesProvider>();
     final muscleGroups = exProvider.muscleGroups;
     final isEditing = widget.exercise != null;
@@ -292,9 +318,9 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
               Text(
                 isEditing
                     ? (isGeneralExercise(widget.exercise!)
-                        ? 'Editar Ejercicio General'
-                        : 'Editar Ejercicio')
-                    : 'Nuevo Ejercicio',
+                        ? l10n.exerciseFormEditGeneralTitle
+                        : l10n.exerciseFormEditTitle)
+                    : l10n.exerciseFormNewTitle,
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -304,8 +330,8 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
               const SizedBox(height: 4),
               Text(
                 isEditing && isGeneralExercise(widget.exercise!)
-                    ? 'Actualiza los datos y el video demostrativo de este ejercicio general visible para todos los entrenadores.'
-                    : 'Registra el ejercicio y añade un video demostrativo para tus alumnos.',
+                    ? l10n.exerciseFormEditGeneralSubtitle
+                    : l10n.exerciseFormDefaultSubtitle,
                 style: const TextStyle(fontSize: 12, color: Colors.white54),
               ),
               const SizedBox(height: 20),
@@ -315,7 +341,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                 controller: _nameController,
                 style: const TextStyle(color: Colors.white, fontSize: 14),
                 decoration: InputDecoration(
-                  labelText: 'Nombre del Ejercicio *',
+                  labelText: l10n.exerciseFormNameLabel,
                   labelStyle: const TextStyle(color: Colors.white70),
                   prefixIcon: const Icon(Icons.fitness_center_rounded, color: AppTheme.primaryGlow, size: 18),
                   filled: true,
@@ -333,12 +359,12 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                     borderSide: const BorderSide(color: AppTheme.primary),
                   ),
                 ),
-                validator: (val) => (val == null || val.trim().isEmpty) ? 'El nombre es requerido' : null,
+                validator: (val) => (val == null || val.trim().isEmpty) ? l10n.exerciseFormNameRequired : null,
               ),
               const SizedBox(height: 16),
 
               // Selector de Grupo Muscular
-              const Text('Grupo Muscular', style: TextStyle(color: Colors.white70, fontSize: 13)),
+              Text(l10n.exerciseFormMuscleGroupLabel, style: const TextStyle(color: Colors.white70, fontSize: 13)),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -371,7 +397,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
               const SizedBox(height: 16),
 
               // Selector de Tipo de Video (Segmented Switch)
-              const Text('Video Demostrativo', style: TextStyle(color: Colors.white70, fontSize: 13)),
+              Text(l10n.exerciseFormDemoVideoLabel, style: const TextStyle(color: Colors.white70, fontSize: 13)),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(3),
@@ -403,7 +429,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                               ),
                               const SizedBox(width: 5),
                               Text(
-                                'Subir Video',
+                                l10n.exerciseFormUploadVideoTab,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: _videoMode == 0 ? FontWeight.bold : FontWeight.normal,
@@ -486,7 +512,9 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                               Text(
                                 _selectedVideo != null
                                     ? _selectedVideo!.name
-                                    : (widget.exercise?.hasVideo == true ? 'Conservar video actual' : 'Seleccionar video de la galería'),
+                                    : (widget.exercise?.hasVideo == true
+                                        ? l10n.exerciseFormKeepCurrentVideo
+                                        : l10n.exerciseFormPickFromGallery),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
@@ -495,7 +523,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                               Text(
                                 _fileSizeBytes > 0
                                     ? '${(_fileSizeBytes / (1024 * 1024)).toStringAsFixed(2)} MB'
-                                    : 'Formatos soportados: MP4, MOV, WEBM (hasta 50MB)',
+                                    : l10n.exerciseFormSupportedFormats,
                                 style: const TextStyle(fontSize: 11, color: Colors.white54),
                               ),
                             ],
@@ -508,7 +536,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                             foregroundColor: AppTheme.primaryGlow,
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                           ),
-                          child: Text(_selectedVideo != null ? 'Cambiar' : 'Elegir'),
+                          child: Text(_selectedVideo != null ? l10n.exerciseFormChangeVideo : l10n.exerciseFormChooseVideo),
                         ),
                       ],
                     ),
@@ -525,7 +553,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            exProvider.uploadStatusText ?? 'Subiendo a Cloudflare R2...',
+                            _localizedUploadStatus(context, exProvider.uploadStatus),
                             style: const TextStyle(fontSize: 11, color: AppTheme.primaryGlow),
                           ),
                           Text(
@@ -550,7 +578,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                   controller: _youtubeController,
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   decoration: InputDecoration(
-                    labelText: 'Enlace de YouTube',
+                    labelText: l10n.exerciseFormYoutubeLabel,
                     labelStyle: const TextStyle(color: Colors.white70),
                     hintText: 'https://www.youtube.com/watch?v=...',
                     hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
@@ -580,9 +608,9 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                 maxLines: 3,
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
-                  labelText: 'Descripción / Técnica recomendada',
+                  labelText: l10n.exerciseFormDescLabel,
                   labelStyle: const TextStyle(color: Colors.white70),
-                  hintText: 'Explica la postura, respiración o consejos...',
+                  hintText: l10n.exerciseFormDescHint,
                   hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
                   filled: true,
                   fillColor: const Color(0xFF141416),
@@ -606,8 +634,8 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
               if (!isEditing && isAdminUser(context.read<AuthProvider>().user))
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Publicar como ejercicio general', style: TextStyle(color: Colors.white, fontSize: 13)),
-                  subtitle: const Text('Visible para todos los entrenadores', style: TextStyle(color: Colors.white54, fontSize: 11)),
+                  title: Text(l10n.exerciseFormPublishGeneralTitle, style: const TextStyle(color: Colors.white, fontSize: 13)),
+                  subtitle: Text(l10n.exerciseFormPublishGeneralSubtitle, style: const TextStyle(color: Colors.white54, fontSize: 11)),
                   value: !_isCustom,
                   activeTrackColor: AppTheme.primary,
                   onChanged: _isSaving ? null : (isGeneral) => setState(() => _isCustom = !isGeneral),
@@ -626,7 +654,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      child: const Text('Cancelar'),
+                      child: Text(l10n.commonCancel),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -645,7 +673,10 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
                               width: 18,
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                             )
-                          : Text(isEditing ? 'Guardar Cambios' : 'Crear Ejercicio', style: const TextStyle(fontWeight: FontWeight.bold)),
+                          : Text(
+                              isEditing ? l10n.exerciseFormSaveChanges : l10n.exerciseFormCreateButton,
+                              style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
                     ),
                   ),
                 ],

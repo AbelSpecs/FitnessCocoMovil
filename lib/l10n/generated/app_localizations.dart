@@ -1609,6 +1609,822 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Enviar a {name} · {lastWorkout}'**
   String coachMotivationDialogSubtitle(String name, String lastWorkout);
+
+  /// No description provided for @commonSeeMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver más'**
+  String get commonSeeMore;
+
+  /// No description provided for @commonSeeLess.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver menos'**
+  String get commonSeeLess;
+
+  /// No description provided for @commonDays.
+  ///
+  /// In es, this message translates to:
+  /// **'días'**
+  String get commonDays;
+
+  /// No description provided for @commonOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'(opcional)'**
+  String get commonOptional;
+
+  /// No description provided for @streakTierSpark.
+  ///
+  /// In es, this message translates to:
+  /// **'Chispa de Esparta'**
+  String get streakTierSpark;
+
+  /// No description provided for @streakTierOlympic.
+  ///
+  /// In es, this message translates to:
+  /// **'Llama Olímpica'**
+  String get streakTierOlympic;
+
+  /// No description provided for @streakTierHephaestus.
+  ///
+  /// In es, this message translates to:
+  /// **'Forja de Hefesto'**
+  String get streakTierHephaestus;
+
+  /// No description provided for @streakTierPhoenix.
+  ///
+  /// In es, this message translates to:
+  /// **'Furia del Fénix'**
+  String get streakTierPhoenix;
+
+  /// No description provided for @streakTierTitans.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuego de los Titanes'**
+  String get streakTierTitans;
+
+  /// No description provided for @exercisesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicios y Videos'**
+  String get exercisesTitle;
+
+  /// No description provided for @exercisesTourTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver tour de ejercicios'**
+  String get exercisesTourTooltip;
+
+  /// No description provided for @exercisesNewTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo ejercicio'**
+  String get exercisesNewTooltip;
+
+  /// No description provided for @exercisesTourCreateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear Ejercicio'**
+  String get exercisesTourCreateTitle;
+
+  /// No description provided for @exercisesTourCreateDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca aquí para registrar nuevos ejercicios personalizados con demostración técnica en video.'**
+  String get exercisesTourCreateDesc;
+
+  /// No description provided for @exercisesTourKpisTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Catálogo de Ejercicios'**
+  String get exercisesTourKpisTitle;
+
+  /// No description provided for @exercisesTourKpisDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta cuántos ejercicios tienes registrados en total y cuántos cuentan con video demostrativo.'**
+  String get exercisesTourKpisDesc;
+
+  /// No description provided for @exercisesKpiTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get exercisesKpiTotal;
+
+  /// No description provided for @exercisesKpiWithVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Con Video'**
+  String get exercisesKpiWithVideo;
+
+  /// No description provided for @exercisesKpiWithoutVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin Video'**
+  String get exercisesKpiWithoutVideo;
+
+  /// No description provided for @exercisesTourSearchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscador Inteligente'**
+  String get exercisesTourSearchTitle;
+
+  /// No description provided for @exercisesTourSearchDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Encuentra cualquier ejercicio al instante buscando por su nombre, técnica o músculo involucrado.'**
+  String get exercisesTourSearchDesc;
+
+  /// No description provided for @exercisesSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar ejercicio, técnica o músculo...'**
+  String get exercisesSearchHint;
+
+  /// No description provided for @exercisesTourFiltersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtros por Músculo'**
+  String get exercisesTourFiltersTitle;
+
+  /// No description provided for @exercisesTourFiltersDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aísla ejercicios por grupo muscular (Pecho, Espalda, Pierna...) o activa el toggle para ver solo los que tienen video.'**
+  String get exercisesTourFiltersDesc;
+
+  /// No description provided for @exercisesOnlyVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo con video'**
+  String get exercisesOnlyVideo;
+
+  /// No description provided for @exercisesEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron ejercicios'**
+  String get exercisesEmptyTitle;
+
+  /// No description provided for @exercisesEmptySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba cambiando el filtro o registra un nuevo ejercicio técnico.'**
+  String get exercisesEmptySubtitle;
+
+  /// No description provided for @exercisesCreateNewButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear nuevo ejercicio'**
+  String get exercisesCreateNewButton;
+
+  /// No description provided for @exercisesDeleteDialogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar ejercicio'**
+  String get exercisesDeleteDialogTitle;
+
+  /// No description provided for @exercisesDeleteDialogMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro de que deseas eliminar \"{name}\"? Esta acción no se puede deshacer.'**
+  String exercisesDeleteDialogMessage(String name);
+
+  /// No description provided for @exercisesDeleteSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio eliminado correctamente'**
+  String get exercisesDeleteSuccess;
+
+  /// No description provided for @exercisesDeleteError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo eliminar el ejercicio (puede estar asignado a una rutina activa)'**
+  String get exercisesDeleteError;
+
+  /// No description provided for @exerciseBadgeCustom.
+  ///
+  /// In es, this message translates to:
+  /// **'Personalizado'**
+  String get exerciseBadgeCustom;
+
+  /// No description provided for @exerciseBadgeBaseLibrary.
+  ///
+  /// In es, this message translates to:
+  /// **'Biblioteca base'**
+  String get exerciseBadgeBaseLibrary;
+
+  /// No description provided for @exerciseNoDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin descripción técnica registrada.'**
+  String get exerciseNoDescription;
+
+  /// No description provided for @exerciseWatchVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver video'**
+  String get exerciseWatchVideo;
+
+  /// No description provided for @exerciseEditTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar ejercicio'**
+  String get exerciseEditTooltip;
+
+  /// No description provided for @exerciseDeleteTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar ejercicio'**
+  String get exerciseDeleteTooltip;
+
+  /// No description provided for @exerciseReadOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo lectura'**
+  String get exerciseReadOnly;
+
+  /// No description provided for @exerciseFormPickVideoError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al seleccionar el video'**
+  String get exerciseFormPickVideoError;
+
+  /// No description provided for @exerciseFormAdminOnlyGeneralError.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo un administrador puede editar ejercicios generales.'**
+  String get exerciseFormAdminOnlyGeneralError;
+
+  /// No description provided for @exerciseFormUpdatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio actualizado'**
+  String get exerciseFormUpdatedSuccess;
+
+  /// No description provided for @exerciseFormCreatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio creado con éxito'**
+  String get exerciseFormCreatedSuccess;
+
+  /// No description provided for @exerciseFormSaveServerError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar el ejercicio en el servidor'**
+  String get exerciseFormSaveServerError;
+
+  /// No description provided for @exerciseFormErrorWithDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Error: {error}'**
+  String exerciseFormErrorWithDetail(String error);
+
+  /// No description provided for @exerciseFormEditGeneralTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Ejercicio General'**
+  String get exerciseFormEditGeneralTitle;
+
+  /// No description provided for @exerciseFormEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Ejercicio'**
+  String get exerciseFormEditTitle;
+
+  /// No description provided for @exerciseFormNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo Ejercicio'**
+  String get exerciseFormNewTitle;
+
+  /// No description provided for @exerciseFormEditGeneralSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualiza los datos y el video demostrativo de este ejercicio general visible para todos los entrenadores.'**
+  String get exerciseFormEditGeneralSubtitle;
+
+  /// No description provided for @exerciseFormDefaultSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra el ejercicio y añade un video demostrativo para tus alumnos.'**
+  String get exerciseFormDefaultSubtitle;
+
+  /// No description provided for @exerciseFormNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del Ejercicio *'**
+  String get exerciseFormNameLabel;
+
+  /// No description provided for @exerciseFormNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El nombre es requerido'**
+  String get exerciseFormNameRequired;
+
+  /// No description provided for @exerciseFormMuscleGroupLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Grupo Muscular'**
+  String get exerciseFormMuscleGroupLabel;
+
+  /// No description provided for @exerciseFormDemoVideoLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Video Demostrativo'**
+  String get exerciseFormDemoVideoLabel;
+
+  /// No description provided for @exerciseFormUploadVideoTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir Video'**
+  String get exerciseFormUploadVideoTab;
+
+  /// No description provided for @exerciseFormKeepCurrentVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Conservar video actual'**
+  String get exerciseFormKeepCurrentVideo;
+
+  /// No description provided for @exerciseFormPickFromGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar video de la galería'**
+  String get exerciseFormPickFromGallery;
+
+  /// No description provided for @exerciseFormSupportedFormats.
+  ///
+  /// In es, this message translates to:
+  /// **'Formatos soportados: MP4, MOV, WEBM (hasta 50MB)'**
+  String get exerciseFormSupportedFormats;
+
+  /// No description provided for @exerciseFormChangeVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get exerciseFormChangeVideo;
+
+  /// No description provided for @exerciseFormChooseVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir'**
+  String get exerciseFormChooseVideo;
+
+  /// No description provided for @exerciseFormUploadingFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Subiendo a Cloudflare R2...'**
+  String get exerciseFormUploadingFallback;
+
+  /// No description provided for @exerciseUploadStatusRequesting.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitando acceso a Cloudflare R2...'**
+  String get exerciseUploadStatusRequesting;
+
+  /// No description provided for @exerciseUploadStatusUploading.
+  ///
+  /// In es, this message translates to:
+  /// **'Subiendo video a Cloudflare R2...'**
+  String get exerciseUploadStatusUploading;
+
+  /// No description provided for @exerciseUploadStatusSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Video subido con éxito!'**
+  String get exerciseUploadStatusSuccess;
+
+  /// No description provided for @exerciseUploadStatusError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al subir video'**
+  String get exerciseUploadStatusError;
+
+  /// No description provided for @exerciseFormYoutubeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace de YouTube'**
+  String get exerciseFormYoutubeLabel;
+
+  /// No description provided for @exerciseFormDescLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción / Técnica recomendada'**
+  String get exerciseFormDescLabel;
+
+  /// No description provided for @exerciseFormDescHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Explica la postura, respiración o consejos...'**
+  String get exerciseFormDescHint;
+
+  /// No description provided for @exerciseFormPublishGeneralTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Publicar como ejercicio general'**
+  String get exerciseFormPublishGeneralTitle;
+
+  /// No description provided for @exerciseFormPublishGeneralSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Visible para todos los entrenadores'**
+  String get exerciseFormPublishGeneralSubtitle;
+
+  /// No description provided for @exerciseFormSaveChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar Cambios'**
+  String get exerciseFormSaveChanges;
+
+  /// No description provided for @exerciseFormCreateButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear Ejercicio'**
+  String get exerciseFormCreateButton;
+
+  /// No description provided for @exerciseVideoNoSource.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay enlace ni archivo de video disponible para este ejercicio.'**
+  String get exerciseVideoNoSource;
+
+  /// No description provided for @exerciseVideoYoutubeError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al cargar el reproductor de YouTube: {error}'**
+  String exerciseVideoYoutubeError(String error);
+
+  /// No description provided for @exerciseVideoPlaybackError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo reproducir el video. Verifica tu conexión a internet o el formato del archivo.'**
+  String get exerciseVideoPlaybackError;
+
+  /// No description provided for @exerciseVideoWatchOnYoutube.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver directamente en YouTube'**
+  String get exerciseVideoWatchOnYoutube;
+
+  /// No description provided for @exerciseVideoTechniqueTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Técnica y ejecución'**
+  String get exerciseVideoTechniqueTitle;
+
+  /// No description provided for @exerciseVideoCopyLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar enlace del video'**
+  String get exerciseVideoCopyLink;
+
+  /// No description provided for @exerciseVideoLinkCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace copiado al portapapeles'**
+  String get exerciseVideoLinkCopied;
+
+  /// No description provided for @exerciseVideoLoadingPlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando reproductor de video...'**
+  String get exerciseVideoLoadingPlayer;
+
+  /// No description provided for @exerciseVideoOpenYoutube.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir en YouTube'**
+  String get exerciseVideoOpenYoutube;
+
+  /// No description provided for @exerciseVideoUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Video no disponible'**
+  String get exerciseVideoUnavailable;
+
+  /// No description provided for @exerciseVideoBadgeNoVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin video'**
+  String get exerciseVideoBadgeNoVideo;
+
+  /// No description provided for @exerciseVideoBadgeHd.
+  ///
+  /// In es, this message translates to:
+  /// **'Video HD'**
+  String get exerciseVideoBadgeHd;
+
+  /// No description provided for @exerciseVideoSelectorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'VIDEO DEMOSTRATIVO'**
+  String get exerciseVideoSelectorTitle;
+
+  /// No description provided for @exerciseVideoSelectorWebLinkTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace Web'**
+  String get exerciseVideoSelectorWebLinkTab;
+
+  /// No description provided for @exerciseVideoSelectorUrlHint.
+  ///
+  /// In es, this message translates to:
+  /// **'https://youtube.com/watch?v=... o enlace .mp4'**
+  String get exerciseVideoSelectorUrlHint;
+
+  /// No description provided for @exerciseVideoSelectorYoutubeDetected.
+  ///
+  /// In es, this message translates to:
+  /// **'YouTube Detectado'**
+  String get exerciseVideoSelectorYoutubeDetected;
+
+  /// No description provided for @exerciseVideoSelectorDirectCompatible.
+  ///
+  /// In es, this message translates to:
+  /// **'Video directo compatible (.mp4 / .mov / .webm)'**
+  String get exerciseVideoSelectorDirectCompatible;
+
+  /// No description provided for @exerciseVideoSelectorTapToSelect.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para seleccionar video de tu dispositivo'**
+  String get exerciseVideoSelectorTapToSelect;
+
+  /// No description provided for @exerciseVideoSelectorSupportedMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Formatos admitidos: MP4, MOV, WEBM (máx. 50MB)'**
+  String get exerciseVideoSelectorSupportedMax;
+
+  /// No description provided for @exerciseVideoSelectorReadyR2.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo para subir a Cloudflare R2'**
+  String get exerciseVideoSelectorReadyR2;
+
+  /// No description provided for @exerciseVideoSelectorRemoveTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar video'**
+  String get exerciseVideoSelectorRemoveTooltip;
+
+  /// No description provided for @exerciseVideoSelectorUploadingPct.
+  ///
+  /// In es, this message translates to:
+  /// **'Subiendo video: {percent}%'**
+  String exerciseVideoSelectorUploadingPct(String percent);
+
+  /// No description provided for @exerciseVideoSelectorTooLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'El archivo supera los 50MB permitidos. Selecciona uno más liviano o usa YouTube.'**
+  String get exerciseVideoSelectorTooLarge;
+
+  /// No description provided for @exerciseVideoSelectorInvalidFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato no admitido (solo .mp4, .mov, .webm).'**
+  String get exerciseVideoSelectorInvalidFormat;
+
+  /// No description provided for @exerciseVideoSelectorPickError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al seleccionar video: {error}'**
+  String exerciseVideoSelectorPickError(String error);
+
+  /// No description provided for @quickExerciseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear ejercicio rápido'**
+  String get quickExerciseTitle;
+
+  /// No description provided for @quickExerciseSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea un ejercicio nuevo para asignarlo de inmediato a este cliente.'**
+  String get quickExerciseSubtitle;
+
+  /// No description provided for @quickExerciseMuscleGroupLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'GRUPO MUSCULAR'**
+  String get quickExerciseMuscleGroupLabel;
+
+  /// No description provided for @quickExerciseNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'NOMBRE DEL EJERCICIO'**
+  String get quickExerciseNameLabel;
+
+  /// No description provided for @quickExerciseNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Press inclinado con mancuernas'**
+  String get quickExerciseNameHint;
+
+  /// No description provided for @quickExerciseNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un nombre para el ejercicio'**
+  String get quickExerciseNameRequired;
+
+  /// No description provided for @quickExerciseDescLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCRIPCIÓN (OPCIONAL)'**
+  String get quickExerciseDescLabel;
+
+  /// No description provided for @quickExerciseDescHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrucciones o notas del ejercicio'**
+  String get quickExerciseDescHint;
+
+  /// No description provided for @quickExerciseSelectMuscleError.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un grupo muscular'**
+  String get quickExerciseSelectMuscleError;
+
+  /// No description provided for @quickExerciseCreateError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear el ejercicio. Intenta de nuevo.'**
+  String get quickExerciseCreateError;
+
+  /// No description provided for @quickExerciseCreateErrorDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al crear ejercicio: {error}'**
+  String quickExerciseCreateErrorDetail(String error);
+
+  /// No description provided for @quickExerciseSaveButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar ejercicio'**
+  String get quickExerciseSaveButton;
+
+  /// No description provided for @rankingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PODIO & RANKING'**
+  String get rankingTitle;
+
+  /// No description provided for @rankingTourTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver tour de ranking'**
+  String get rankingTourTooltip;
+
+  /// No description provided for @rankingSubtitleIndependent.
+  ///
+  /// In es, this message translates to:
+  /// **'Escala posiciones en la clasificación global de atletas PyrosFit.'**
+  String get rankingSubtitleIndependent;
+
+  /// No description provided for @rankingSubtitleTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Compite con tu equipo y escala en la clasificación global de PyrosFit.'**
+  String get rankingSubtitleTeam;
+
+  /// No description provided for @rankingScopeTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Coach / Equipo'**
+  String get rankingScopeTeam;
+
+  /// No description provided for @rankingScopeGlobal.
+  ///
+  /// In es, this message translates to:
+  /// **'Global PyrosFit'**
+  String get rankingScopeGlobal;
+
+  /// No description provided for @rankingCoachLabelTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Equipo'**
+  String get rankingCoachLabelTeam;
+
+  /// No description provided for @rankingCoachLabelGlobal.
+  ///
+  /// In es, this message translates to:
+  /// **'Global'**
+  String get rankingCoachLabelGlobal;
+
+  /// No description provided for @rankingTourMetricsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas de Competición'**
+  String get rankingTourMetricsTitle;
+
+  /// No description provided for @rankingTourMetricsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Compara tu rendimiento por Racha de días activos, Puntos o Récord histórico, y ajusta el período de evaluación.'**
+  String get rankingTourMetricsDesc;
+
+  /// No description provided for @rankingMetricCurrentStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha actual'**
+  String get rankingMetricCurrentStreak;
+
+  /// No description provided for @rankingMetricPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos'**
+  String get rankingMetricPoints;
+
+  /// No description provided for @rankingMetricLongestStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord histórico'**
+  String get rankingMetricLongestStreak;
+
+  /// No description provided for @rankingPeriodWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get rankingPeriodWeek;
+
+  /// No description provided for @rankingPeriodMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get rankingPeriodMonth;
+
+  /// No description provided for @rankingPeriodSeason.
+  ///
+  /// In es, this message translates to:
+  /// **'Temporada'**
+  String get rankingPeriodSeason;
+
+  /// No description provided for @rankingTourPodiumTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Podio de Atletas'**
+  String get rankingTourPodiumTitle;
+
+  /// No description provided for @rankingTourPodiumDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Los 3 atletas más constantes lideran el podio con insignias y coronas de honor.'**
+  String get rankingTourPodiumDesc;
+
+  /// No description provided for @rankingTourMyPositionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Posición Actual'**
+  String get rankingTourMyPositionTitle;
+
+  /// No description provided for @rankingTourMyPositionDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí ves tu posición exacta en la tabla, tus puntos y la diferencia para escalar al siguiente puesto.'**
+  String get rankingTourMyPositionDesc;
+
+  /// No description provided for @rankingEmptySearch.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron alumnos en esta clasificación.'**
+  String get rankingEmptySearch;
+
+  /// No description provided for @rankingPodiumHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'PODIO · {period}'**
+  String rankingPodiumHeader(String period);
+
+  /// No description provided for @rankingYourRank.
+  ///
+  /// In es, this message translates to:
+  /// **'TU PUESTO'**
+  String get rankingYourRank;
+
+  /// No description provided for @rankingGapToReach.
+  ///
+  /// In es, this message translates to:
+  /// **'{value} {unit} para alcanzar a {name}'**
+  String rankingGapToReach(String value, String unit, String name);
+
+  /// No description provided for @rankingOnTop.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Estás en la cima! Defiende tu puesto.'**
+  String get rankingOnTop;
+
+  /// No description provided for @rankingYouBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'TÚ'**
+  String get rankingYouBadge;
+
+  /// No description provided for @rankingDefaultStudentName.
+  ///
+  /// In es, this message translates to:
+  /// **'Alumno #{id}'**
+  String rankingDefaultStudentName(int id);
 }
 
 class _AppLocalizationsDelegate

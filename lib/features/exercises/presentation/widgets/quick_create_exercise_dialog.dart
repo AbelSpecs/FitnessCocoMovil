@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/services/routine_service.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
@@ -85,8 +86,9 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
   Future<void> _handleSave() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final l10n = context.l10n;
     if (_selectedMuscleGroupId == null) {
-      setState(() => _errorMessage = 'Selecciona un grupo muscular');
+      setState(() => _errorMessage = l10n.quickExerciseSelectMuscleError);
       return;
     }
 
@@ -194,14 +196,14 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
           Navigator.of(context).pop(created);
         } else {
           setState(() {
-            _errorMessage = 'No se pudo crear el ejercicio. Intenta de nuevo.';
+            _errorMessage = l10n.quickExerciseCreateError;
           });
         }
       }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'Error al crear ejercicio: $e';
+          _errorMessage = l10n.quickExerciseCreateErrorDetail(e.toString());
         });
       }
     } finally {
@@ -216,6 +218,7 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final routinesProv = context.watch<RoutinesProvider>();
     final muscleGroups = routinesProv.muscleGroups;
 
@@ -244,10 +247,10 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Crear ejercicio rápido',
-                          style: TextStyle(
+                          l10n.quickExerciseTitle,
+                          style: const TextStyle(
                             fontFamily: 'BebasNeue',
                             fontSize: 24,
                             color: Colors.white,
@@ -266,16 +269,16 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  const Text(
-                    'Crea un ejercicio nuevo para asignarlo de inmediato a este cliente.',
-                    style: TextStyle(fontSize: 12, color: Colors.white54),
+                  Text(
+                    l10n.quickExerciseSubtitle,
+                    style: const TextStyle(fontSize: 12, color: Colors.white54),
                   ),
                   const SizedBox(height: 18),
 
                   // 1. Selector de Grupo Muscular
-                  const Text(
-                    'GRUPO MUSCULAR',
-                    style: TextStyle(
+                  Text(
+                    l10n.quickExerciseMuscleGroupLabel,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
@@ -325,9 +328,9 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                   const SizedBox(height: 14),
 
                   // 2. Nombre del Ejercicio
-                  const Text(
-                    'NOMBRE DEL EJERCICIO',
-                    style: TextStyle(
+                  Text(
+                    l10n.quickExerciseNameLabel,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
@@ -341,7 +344,7 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                     style: const TextStyle(color: Colors.white, fontSize: 13),
                     maxLength: 80,
                     decoration: InputDecoration(
-                      hintText: 'Ej. Press inclinado con mancuernas',
+                      hintText: l10n.quickExerciseNameHint,
                       hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
                       counterText: '',
                       contentPadding:
@@ -363,7 +366,7 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                     ),
                     validator: (val) {
                       if (val == null || val.trim().isEmpty) {
-                        return 'Ingresa un nombre para el ejercicio';
+                        return l10n.quickExerciseNameRequired;
                       }
                       return null;
                     },
@@ -371,9 +374,9 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                   const SizedBox(height: 14),
 
                   // 2.5 Descripción (Opcional)
-                  const Text(
-                    'DESCRIPCIÓN (OPCIONAL)',
-                    style: TextStyle(
+                  Text(
+                    l10n.quickExerciseDescLabel,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
@@ -387,7 +390,7 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                     style: const TextStyle(color: Colors.white, fontSize: 13),
                     maxLength: 150,
                     decoration: InputDecoration(
-                      hintText: 'Instrucciones o notas del ejercicio',
+                      hintText: l10n.quickExerciseDescHint,
                       hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
                       counterText: '',
                       contentPadding:
@@ -463,7 +466,7 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                           foregroundColor: Colors.white70,
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         ),
-                        child: const Text('Cancelar'),
+                        child: Text(l10n.commonCancel),
                       ),
                       const SizedBox(width: 8),
                       ElevatedButton(
@@ -485,9 +488,9 @@ class _QuickCreateExerciseDialogState extends State<QuickCreateExerciseDialog> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text(
-                                'Guardar ejercicio',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                            : Text(
+                                l10n.quickExerciseSaveButton,
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                               ),
                       ),
                     ],

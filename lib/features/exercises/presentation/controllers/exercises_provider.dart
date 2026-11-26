@@ -6,6 +6,14 @@ import 'package:pyrosfitmovil/core/services/routine_service.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
 import 'package:pyrosfitmovil/core/utils/logger.dart';
 
+enum VideoUploadStatus {
+  idle,
+  requestingAccess,
+  uploading,
+  success,
+  error,
+}
+
 class ExercisesProvider extends ChangeNotifier {
   List<ExerciseModel> _exercises = [];
   List<MuscleGroup> _muscleGroups = [];
@@ -18,12 +26,14 @@ class ExercisesProvider extends ChangeNotifier {
   bool _isUploadingVideo = false;
   double _uploadProgress = 0.0;
   String? _uploadStatusText;
+  VideoUploadStatus _uploadStatus = VideoUploadStatus.idle;
 
   // Getters
   bool get isLoading => _isLoading;
   bool get isUploadingVideo => _isUploadingVideo;
   double get uploadProgress => _uploadProgress;
   String? get uploadStatusText => _uploadStatusText;
+  VideoUploadStatus get uploadStatus => _uploadStatus;
   String get searchQuery => _searchQuery;
   String get selectedMuscleGroup => _selectedMuscleGroup;
   bool get onlyVideo => _onlyVideo;
@@ -118,6 +128,7 @@ class ExercisesProvider extends ChangeNotifier {
   }) async {
     _isUploadingVideo = true;
     _uploadProgress = 0.0;
+    _uploadStatus = VideoUploadStatus.requestingAccess;
     _uploadStatusText = 'Solicitando acceso a Cloudflare R2...';
     notifyListeners();
 
@@ -135,6 +146,7 @@ class ExercisesProvider extends ChangeNotifier {
       final uploadUrl = presign['uploadUrl'] as String;
       final videoKey = presign['key'] as String;
 
+      _uploadStatus = VideoUploadStatus.uploading;
       _uploadStatusText = 'Subiendo video a Cloudflare R2...';
       notifyListeners();
 
@@ -152,6 +164,7 @@ class ExercisesProvider extends ChangeNotifier {
 
       StorageService.invalidateDownloadUrlCache(videoKey);
 
+      _uploadStatus = VideoUploadStatus.success;
       _uploadStatusText = '¡Video subido con éxito!';
       _uploadProgress = 1.0;
       notifyListeners();
@@ -159,6 +172,7 @@ class ExercisesProvider extends ChangeNotifier {
       return videoKey;
     } catch (e) {
       logError('Error subiendo video de ejercicio: $e');
+      _uploadStatus = VideoUploadStatus.error;
       _uploadStatusText = 'Error al subir video';
       return null;
     } finally {

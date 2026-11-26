@@ -2,6 +2,7 @@ import 'package:pyrosfitmovil/core/widgets/pyros_pull_to_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/exercise_model.dart';
 import 'package:pyrosfitmovil/core/services/tutorial_service.dart';
 import 'package:pyrosfitmovil/core/utils/admin_utils.dart';
@@ -119,6 +120,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   }
 
   void _confirmDelete(BuildContext context, ExerciseModel exercise) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
@@ -127,21 +129,26 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppTheme.border),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: Colors.redAccent, size: 22),
-            SizedBox(width: 8),
-            Text('Eliminar ejercicio', style: TextStyle(color: Colors.white, fontSize: 18)),
+            const Icon(Icons.warning_amber_rounded, color: Colors.redAccent, size: 22),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.exercisesDeleteDialogTitle,
+                style: const TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ),
           ],
         ),
         content: Text(
-          '¿Estás seguro de que deseas eliminar "${exercise.name}"? Esta acción no se puede deshacer.',
+          l10n.exercisesDeleteDialogMessage(exercise.name),
           style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
-            child: const Text('Cancelar', style: TextStyle(color: Colors.white60)),
+            child: Text(l10n.commonCancel, style: const TextStyle(color: Colors.white60)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -155,15 +162,15 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               if (context.mounted) {
                 if (success) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Ejercicio eliminado correctamente'),
-                      backgroundColor: Color(0xFF10B981),
+                    SnackBar(
+                      content: Text(context.l10n.exercisesDeleteSuccess),
+                      backgroundColor: const Color(0xFF10B981),
                     ),
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('No se pudo eliminar el ejercicio (puede estar asignado a una rutina activa)'),
+                    SnackBar(
+                      content: Text(context.l10n.exercisesDeleteError),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -175,7 +182,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('Eliminar'),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
@@ -184,6 +191,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final provider = context.watch<ExercisesProvider>();
     final items = provider.filteredExercises;
     final muscleGroups = provider.muscleGroups;
@@ -201,20 +209,20 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 18),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.fitness_center_rounded, color: AppTheme.primaryGlow, size: 20),
-            SizedBox(width: 8),
+            const Icon(Icons.fitness_center_rounded, color: AppTheme.primaryGlow, size: 20),
+            const SizedBox(width: 8),
             Text(
-              'Ejercicios y Videos',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+              l10n.exercisesTitle,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
             ),
           ],
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.help_outline_rounded, color: AppTheme.primaryGlow, size: 20),
-            tooltip: 'Ver tour de ejercicios',
+            tooltip: l10n.exercisesTourTooltip,
             onPressed: () {
               _startExercisesTour();
             },
@@ -230,7 +238,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               child: const Icon(Icons.add_rounded, color: AppTheme.primaryGlow, size: 18),
             ),
             onPressed: () => ExerciseFormSheet.show(context),
-            tooltip: 'Nuevo ejercicio',
+            tooltip: l10n.exercisesNewTooltip,
           ),
           const SizedBox(width: 8),
         ],
@@ -238,15 +246,15 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
       floatingActionButton: PyrosShowcase(
         scope: 'exercises_tour',
         showcaseKey: _newExerciseTourKey,
-        title: 'Crear Ejercicio',
-        description: 'Toca aquí para registrar nuevos ejercicios personalizados con demostración técnica en video.',
+        title: l10n.exercisesTourCreateTitle,
+        description: l10n.exercisesTourCreateDesc,
         hasNext: false,
-        finishButtonText: 'Entendido',
+        finishButtonText: l10n.commonUnderstood,
         child: FloatingActionButton.extended(
           onPressed: () => ExerciseFormSheet.show(context),
           backgroundColor: AppTheme.primary,
           icon: const Icon(Icons.add_rounded, color: Colors.white),
-          label: const Text('Nuevo ejercicio', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+          label: Text(l10n.exercisesNewTooltip, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
           elevation: 4,
         ),
       ),
@@ -266,8 +274,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 child: PyrosShowcase(
                   scope: 'exercises_tour',
                   showcaseKey: _kpisTourKey,
-                  title: 'Catálogo de Ejercicios',
-                  description: 'Consulta cuántos ejercicios tienes registrados en total y cuántos cuentan con video demostrativo.',
+                  title: l10n.exercisesTourKpisTitle,
+                  description: l10n.exercisesTourKpisDesc,
                   hasNext: true,
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
@@ -279,11 +287,11 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildKpiItem(Icons.fitness_center_rounded, 'Total', '${provider.totalCount}', AppTheme.primaryGlow),
+                        _buildKpiItem(Icons.fitness_center_rounded, l10n.exercisesKpiTotal, '${provider.totalCount}', AppTheme.primaryGlow),
                         _buildKpiDivider(),
-                        _buildKpiItem(Icons.videocam_rounded, 'Con Video', '${provider.withVideoCount}', const Color(0xFF10B981)),
+                        _buildKpiItem(Icons.videocam_rounded, l10n.exercisesKpiWithVideo, '${provider.withVideoCount}', const Color(0xFF10B981)),
                         _buildKpiDivider(),
-                        _buildKpiItem(Icons.videocam_off_rounded, 'Sin Video', '${provider.withoutVideoCount}', Colors.white54),
+                        _buildKpiItem(Icons.videocam_off_rounded, l10n.exercisesKpiWithoutVideo, '${provider.withoutVideoCount}', Colors.white54),
                       ],
                     ),
                   ),
@@ -298,15 +306,15 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 child: PyrosShowcase(
                   scope: 'exercises_tour',
                   showcaseKey: _searchTourKey,
-                  title: 'Buscador Inteligente',
-                  description: 'Encuentra cualquier ejercicio al instante buscando por su nombre, técnica o músculo involucrado.',
+                  title: l10n.exercisesTourSearchTitle,
+                  description: l10n.exercisesTourSearchDesc,
                   hasNext: true,
                   child: TextField(
                     controller: _searchController,
                     style: const TextStyle(color: Colors.white, fontSize: 13),
                     onChanged: (val) => provider.setSearchQuery(val),
                     decoration: InputDecoration(
-                      hintText: 'Buscar ejercicio, técnica o músculo...',
+                      hintText: l10n.exercisesSearchHint,
                       hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
                       prefixIcon: const Icon(Icons.search_rounded, color: Colors.white54, size: 18),
                       suffixIcon: _searchController.text.isNotEmpty
@@ -344,8 +352,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               child: PyrosShowcase(
                 scope: 'exercises_tour',
                 showcaseKey: _filtersTourKey,
-                title: 'Filtros por Músculo',
-                description: 'Aísla ejercicios por grupo muscular (Pecho, Espalda, Pierna...) o activa el toggle para ver solo los que tienen video.',
+                title: l10n.exercisesTourFiltersTitle,
+                description: l10n.exercisesTourFiltersDesc,
                 hasNext: true,
                 child: Container(
                   margin: const EdgeInsets.only(top: 10, bottom: 12),
@@ -376,7 +384,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              'Solo con video',
+                              l10n.exercisesOnlyVideo,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: provider.onlyVideo ? FontWeight.bold : FontWeight.normal,
@@ -388,8 +396,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       ),
                     ),
 
-                    // Chip "Todos"
-                    _buildFilterChip('Todos', provider.selectedMuscleGroup == 'Todos', () {
+                    // Chip "Todos" (sentinel interno 'Todos' para compatibilidad con ExercisesProvider)
+                    _buildFilterChip(l10n.coachFilterAll, provider.selectedMuscleGroup == 'Todos', () {
                       provider.setSelectedMuscleGroup('Todos');
                     }),
 
@@ -431,21 +439,21 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                           child: const Icon(Icons.fitness_center_outlined, size: 42, color: AppTheme.primaryGlow),
                         ),
                         const SizedBox(height: 16),
-                        const Text(
-                          'No se encontraron ejercicios',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                        Text(
+                          l10n.exercisesEmptyTitle,
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                         const SizedBox(height: 6),
-                        const Text(
-                          'Prueba cambiando el filtro o registra un nuevo ejercicio técnico.',
+                        Text(
+                          l10n.exercisesEmptySubtitle,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 13, color: Colors.white54, height: 1.3),
+                          style: const TextStyle(fontSize: 13, color: Colors.white54, height: 1.3),
                         ),
                         const SizedBox(height: 20),
                         ElevatedButton.icon(
                           onPressed: () => ExerciseFormSheet.show(context),
                           icon: const Icon(Icons.add_rounded, size: 18),
-                          label: const Text('Crear nuevo ejercicio'),
+                          label: Text(l10n.exercisesCreateNewButton),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.primary,
                             foregroundColor: Colors.white,

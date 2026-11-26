@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/utils/exercise_filter.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
-/// Widget de texto expandible para mvil:
-/// - Emplea elipsis si el texto supera el nmero de lneas permitidas.
-/// - Botn interactivo 'Ver ms' / 'Ver menos' que despliega el texto restante hacia abajo.
+/// Widget de texto expandible para móvil:
+/// - Emplea elipsis si el texto supera el número de líneas permitidas.
+/// - Botón interactivo 'Ver más' / 'Ver menos' que despliega el texto restante hacia abajo.
 /// - Evita desbordamientos y solapamientos de elementos.
-/// - Garantiza separacin adecuada entre palabras (wordSpacing).
+/// - Garantiza separación adecuada entre palabras (wordSpacing).
 class ExpandableText extends StatefulWidget {
   final String text;
   final int maxLines;
   final TextStyle? style;
   final Color? buttonColor;
-  final String moreLabel;
-  final String lessLabel;
+  final String? moreLabel;
+  final String? lessLabel;
   final bool cleanFormatting;
 
   const ExpandableText({
@@ -22,8 +23,8 @@ class ExpandableText extends StatefulWidget {
     this.maxLines = 2,
     this.style,
     this.buttonColor,
-    this.moreLabel = 'Ver más',
-    this.lessLabel = 'Ver menos',
+    this.moreLabel,
+    this.lessLabel,
     this.cleanFormatting = true,
   });
 
@@ -97,7 +98,9 @@ class _ExpandableTextState extends State<ExpandableText> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      _isExpanded ? widget.lessLabel : widget.moreLabel,
+                      _isExpanded
+                          ? (widget.lessLabel ?? context.l10n.commonSeeLess)
+                          : (widget.moreLabel ?? context.l10n.commonSeeMore),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

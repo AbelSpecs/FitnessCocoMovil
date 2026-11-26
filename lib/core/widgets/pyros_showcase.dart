@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
 /// Componente visual reutilizable para los pasos de tutoriales interactivos en PyrosFit.
@@ -33,18 +34,19 @@ class PyrosShowcase extends StatelessWidget {
     this.targetPadding,
     this.onTargetClick,
     this.hasNext = true,
-    this.nextButtonText = 'Siguiente',
-    this.finishButtonText = 'Entendido',
+    this.nextButtonText,
+    this.finishButtonText,
     this.onNext,
     this.scope,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final actionButton = hasNext
         ? TooltipActionButton(
             type: TooltipDefaultActionType.next,
-            name: nextButtonText ?? 'Siguiente',
+            name: nextButtonText ?? l10n.commonNext,
             backgroundColor: AppTheme.primary,
             textStyle: const TextStyle(
               fontSize: 12,
@@ -61,7 +63,7 @@ class PyrosShowcase extends StatelessWidget {
           )
         : TooltipActionButton(
             type: TooltipDefaultActionType.next,
-            name: finishButtonText ?? 'Entendido',
+            name: finishButtonText ?? l10n.commonUnderstood,
             backgroundColor: const Color(0xFF10B981),
             textStyle: const TextStyle(
               fontSize: 12,
