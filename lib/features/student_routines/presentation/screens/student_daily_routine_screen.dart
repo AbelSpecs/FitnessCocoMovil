@@ -1,5 +1,6 @@
 import 'package:pyrosfitmovil/core/widgets/pyros_pull_to_refresh.dart';
 import 'package:pyrosfitmovil/core/widgets/expandable_text.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/utils/exercise_filter.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
 import 'package:pyrosfitmovil/features/student_routines/presentation/widgets/add_student_daily_exercise_sheet.dart';
@@ -73,14 +74,14 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Row(
+          content: Row(
             children: [
-              Icon(Icons.timer_off_outlined, color: Colors.white, size: 20),
-              SizedBox(width: 8),
+              const Icon(Icons.timer_off_outlined, color: Colors.white, size: 20),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '¡Descanso completado! Listo para continuar con tu siguiente serie 🔥',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  context.l10n.dailyRoutineRestFinished,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ),
             ],
@@ -120,6 +121,8 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
     final provider = context.watch<StudentRoutinesProvider>();
     final auth = context.watch<AuthProvider>();
     final isIndependent = isUserIndependent(auth.user);
@@ -129,8 +132,8 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
     // Calcular info del día
     final isRest = exercises.isEmpty;
     final date = DateTime.tryParse(widget.dayId) ?? DateTime.now();
-    final dayName = DateFormat('EEEE', 'es_US').format(date);
-    final muscleGroup = isRest ? 'Descanso' : getMuscleGroupsTitle(exercises);
+    final dayName = DateFormat('EEEE', localeCode).format(date);
+    final muscleGroup = isRest ? l10n.dashboardRestDay : getMuscleGroupsTitle(exercises);
 
     return context.pyrosStyles.buildMeshBackground(
       child: Scaffold(
@@ -143,7 +146,7 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
             onPressed: () => context.go('/rutina/${widget.studentId}'),
           ),
           title:
-              const Text('Volver a la semana', style: TextStyle(fontSize: 14)),
+              Text(l10n.dailyRoutineBackToWeek, style: const TextStyle(fontSize: 14)),
         ),
         body: provider.isLoading
             ? const Center(child: CircularProgressIndicator())
@@ -213,7 +216,7 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Text(
-                                    '${exercises.length} ejercicios',
+                                    l10n.dailyRoutineExercisesCount(exercises.length),
                                     style: const TextStyle(
                                         fontSize: 12, fontWeight: FontWeight.bold),
                                   ),
@@ -236,7 +239,7 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                   ),
                                   icon: const Icon(Icons.add, size: 16),
-                                  label: const Text('Agregar ejercicio', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                                  label: Text(l10n.dailyRoutineAddExercise, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                                 ),
                               ],
                             ],
@@ -259,16 +262,16 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                           children: [
                             const Text('🌿', style: TextStyle(fontSize: 72)),
                             const SizedBox(height: 16),
-                            const Text(
-                              'Descanso',
-                              style: TextStyle(
+                            Text(
+                              l10n.dashboardRestDay,
+                              style: const TextStyle(
                                   fontFamily: 'BebasNeue', fontSize: 26, wordSpacing: 1.5),
                             ),
                             const SizedBox(height: 8),
-                            const Text(
-                              'Recuperarse es parte del entrenamiento. Hidrátate, duerme bien y mueve el cuerpo con calma.',
+                            Text(
+                              l10n.dailyRoutineRestMessage,
                               textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.grey),
+                              style: const TextStyle(color: Colors.grey),
                             ),
                             if (isIndependent) ...[
                               const SizedBox(height: 20),
@@ -288,9 +291,9 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
                                 icon: const Icon(Icons.add, size: 18),
-                                label: const Text(
-                                  'Agregar ejercicio a este día',
-                                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                                label: Text(
+                                  l10n.dailyRoutineAddExerciseToday,
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ],
@@ -327,7 +330,7 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'SERIE COMBINADA #${ex.superSetTag!.trim().toUpperCase()}',
+                                          l10n.dailyRoutineSupersetHeader(ex.superSetTag!.trim().toUpperCase()),
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.bold,
@@ -337,7 +340,7 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                                         ),
                                         const SizedBox(height: 1),
                                         Text(
-                                          'Realiza 1 set de cada ejercicio antes de descansar',
+                                          l10n.dailyRoutineSupersetSubtitle,
                                           style: TextStyle(
                                             fontSize: 11,
                                             color: Colors.white.withValues(alpha: 0.7),
@@ -353,9 +356,9 @@ class _StudentDailyRoutineScreenState extends State<StudentDailyRoutineScreen> {
                                       borderRadius: BorderRadius.circular(6),
                                       border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.3)),
                                     ),
-                                    child: const Text(
-                                      'Descanso único al final',
-                                      style: TextStyle(
+                                    child: Text(
+                                      l10n.dailyRoutineSupersetSingleRest,
+                                      style: const TextStyle(
                                         fontSize: 9,
                                         fontWeight: FontWeight.bold,
                                         color: Color(0xFFF59E0B),
@@ -538,14 +541,14 @@ class _ExerciseRowState extends State<_ExerciseRow> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Row(
+                content: Row(
                   children: [
-                    Icon(Icons.local_fire_department, color: Colors.white, size: 20),
-                    SizedBox(width: 8),
+                    const Icon(Icons.local_fire_department, color: Colors.white, size: 20),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '¡Rutina completada! Has completado todos los ejercicios del día. Racha y progreso actualizados 🔥',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        context.l10n.dailyRoutineAllCompleted,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -563,14 +566,14 @@ class _ExerciseRowState extends State<_ExerciseRow> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Row(
+                content: Row(
                   children: [
-                    Icon(Icons.check_circle, color: Colors.white, size: 20),
-                    SizedBox(width: 8),
+                    const Icon(Icons.check_circle, color: Colors.white, size: 20),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '¡Ejercicio completado! Progreso guardado 💪',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        context.l10n.dailyRoutineExerciseCompleted,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -589,14 +592,14 @@ class _ExerciseRowState extends State<_ExerciseRow> {
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Row(
+              content: Row(
                 children: [
-                  Icon(Icons.error_outline, color: Colors.white, size: 20),
-                  SizedBox(width: 8),
+                  const Icon(Icons.error_outline, color: Colors.white, size: 20),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Error al terminar ejercicio',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      context.l10n.dailyRoutineExerciseCompleteError,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
@@ -616,6 +619,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isDone = _isDone;
 
     return Card(
@@ -695,7 +699,11 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                     const Icon(Icons.link_rounded, size: 12, color: Color(0xFFF59E0B)),
                                     const SizedBox(width: 4),
                                     Text(
-                                      'Serie Combinada #${widget.exercise.superSetTag} • Ejercicio ${widget.exercise.superSetOrder ?? 1} de ${_superSetGroup.length}',
+                                      l10n.dailyRoutineSupersetBadge(
+                                        widget.exercise.superSetTag ?? '',
+                                        widget.exercise.superSetOrder ?? 1,
+                                        _superSetGroup.length,
+                                      ),
                                       style: const TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
@@ -713,9 +721,9 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                     borderRadius: BorderRadius.circular(4),
                                     border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.3)),
                                   ),
-                                  child: const Text(
-                                    '1° en la combinación',
-                                    style: TextStyle(fontSize: 9, color: Color(0xFFFDE68A)),
+                                  child: Text(
+                                    l10n.dailyRoutineSupersetFirst,
+                                    style: const TextStyle(fontSize: 9, color: Color(0xFFFDE68A)),
                                   ),
                                 ),
                               if (_isLastInSuperSet)
@@ -726,9 +734,9 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                     borderRadius: BorderRadius.circular(4),
                                     border: Border.all(color: Colors.tealAccent.withValues(alpha: 0.4)),
                                   ),
-                                  child: const Text(
-                                    'Cierre de ronda (Activa descanso)',
-                                    style: TextStyle(fontSize: 9, color: Colors.tealAccent, fontWeight: FontWeight.bold),
+                                  child: Text(
+                                    l10n.dailyRoutineSupersetLast,
+                                    style: const TextStyle(fontSize: 9, color: Colors.tealAccent, fontWeight: FontWeight.bold),
                                   ),
                                 ),
                             ],
@@ -767,7 +775,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                           )
                         else
                           Text(
-                            '${widget.exercise.dailyExerciseSets.length} series',
+                            l10n.dailyRoutineSetsCount(widget.exercise.dailyExerciseSets.length),
                             style: const TextStyle(
                                 color: Colors.grey, fontSize: 12),
                           ),
@@ -889,7 +897,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                     const SizedBox(width: 6),
                                     Expanded(
                                       child: Text(
-                                        'Ver técnica de ${widget.exercise.exerciseName}',
+                                        l10n.dailyRoutineWatchTechnique(widget.exercise.exerciseName),
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 12,
@@ -905,9 +913,9 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                         color: AppTheme.primary,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
-                                      child: const Text(
-                                        'Reproducir',
-                                        style: TextStyle(
+                                      child: Text(
+                                        l10n.commonPlay,
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 10,
                                           fontWeight: FontWeight.bold,
@@ -973,7 +981,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                       final prevSetsInCurrent = _setsCompleted.sublist(0, idx);
                       if (!prevSetsInCurrent.every((achieved) => achieved)) {
                         isLocked = true;
-                        lockReason = 'Completa tu serie anterior en este ejercicio';
+                        lockReason = l10n.dailyRoutineLockPrevSet;
                       }
 
                       // Regla 2: Los ejercicios anteriores de la combinación deben haber completado esta misma serie
@@ -987,7 +995,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                             final targetPriorSet = priorSorted[idx];
                             if (!targetPriorSet.isAchieved) {
                               isLocked = true;
-                              lockReason = 'Completa primero el Set #${idx + 1} de ${priorEx.exerciseName}';
+                              lockReason = l10n.dailyRoutineLockPriorExercise(idx + 1, priorEx.exerciseName);
                               break;
                             }
                           }
@@ -1005,7 +1013,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                             final targetPrevSet = laterSorted[idx - 1];
                             if (!targetPrevSet.isAchieved) {
                               isLocked = true;
-                              lockReason = 'Completa la ronda anterior en ${laterEx.exerciseName} antes de iniciar el Set #${idx + 1}';
+                              lockReason = l10n.dailyRoutineLockPrevRound(laterEx.exerciseName, idx + 1);
                               break;
                             }
                           }
@@ -1016,7 +1024,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                       isLocked = idx > 0 &&
                           !_setsCompleted.sublist(0, idx).every((achieved) => achieved);
                       if (isLocked) {
-                        lockReason = 'Completa la serie anterior antes de continuar';
+                        lockReason = l10n.dailyRoutineLockStandard;
                       }
                     }
 
@@ -1035,8 +1043,8 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                       onStartTimer: () {
                         final effectiveRest = _isSuperSet ? _combinedRestTime : set.restTime;
                         final timerLabel = _isSuperSet
-                            ? 'Descanso Combinado • Ronda #${idx + 1}'
-                            : '${widget.exercise.exerciseName} • Serie #${idx + 1}';
+                            ? l10n.dailyRoutineTimerCombinedLabel('${idx + 1}')
+                            : l10n.dailyRoutineTimerSetLabel(widget.exercise.exerciseName, '${idx + 1}');
                         widget.onStartTimer?.call(effectiveRest, timerLabel);
                       },
                       onToggle: (val, actualReps, actualWeight) async {
@@ -1065,8 +1073,13 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                       Expanded(
                                         child: Text(
                                           _nextExerciseInSuperSet != null
-                                              ? '¡Set completado! Pasa directo a ${_nextExerciseInSuperSet!.exerciseName} (${_nextExerciseInSuperSet!.superSetOrder != null ? "Ejercicio #${_nextExerciseInSuperSet!.superSetOrder}" : "siguiente"}) sin descanso ⚡'
-                                              : '¡Set completado! Pasa directo al siguiente ejercicio de la combinación ⚡',
+                                              ? l10n.dailyRoutineSupersetNextNamed(
+                                                  _nextExerciseInSuperSet!.exerciseName,
+                                                  _nextExerciseInSuperSet!.superSetOrder != null
+                                                      ? l10n.dailyRoutineSupersetExerciseOrder(_nextExerciseInSuperSet!.superSetOrder!)
+                                                      : l10n.dailyRoutineSupersetNextWord,
+                                                )
+                                              : l10n.dailyRoutineSupersetNextGeneric,
                                           style: const TextStyle(fontWeight: FontWeight.bold),
                                         ),
                                       ),
@@ -1084,8 +1097,8 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                             final restSec = parseRestTimeToSeconds(effectiveRest);
                             if (restSec > 0) {
                               final timerLabel = _isSuperSet
-                                  ? 'Descanso Combinado • Ronda #${set.setNumber}'
-                                  : '${widget.exercise.exerciseName} • Serie #${set.setNumber}';
+                                  ? l10n.dailyRoutineTimerCombinedLabel(set.setNumber)
+                                  : l10n.dailyRoutineTimerSetLabel(widget.exercise.exerciseName, set.setNumber);
                               widget.onStartTimer?.call(effectiveRest, timerLabel);
                               if (_isSuperSet && mounted) {
                                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -1097,7 +1110,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                         const SizedBox(width: 8),
                                         Expanded(
                                           child: Text(
-                                            '¡Ronda combinada completada! Iniciando descanso de ${restSec}s 🔥',
+                                            l10n.dailyRoutineSupersetRoundDone(restSec),
                                             style: const TextStyle(fontWeight: FontWeight.bold),
                                           ),
                                         ),
@@ -1123,7 +1136,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                             });
                             if (!context.mounted) return;
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Error al actualizar la serie')),
+                              SnackBar(content: Text(context.l10n.dailyRoutineSetUpdateError)),
                             );
                           }
                         }
@@ -1134,8 +1147,8 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                   const SizedBox(height: 16),
 
                   // Notas del estudiante
-                  const Text('NOTAS (Opcional)',
-                      style: TextStyle(
+                  Text(l10n.dailyRoutineNotesHeader,
+                      style: const TextStyle(
                           fontSize: 10,
                           color: Colors.grey,
                           fontWeight: FontWeight.bold,
@@ -1145,7 +1158,7 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                     controller: _notesController,
                     maxLines: 2,
                     decoration: InputDecoration(
-                      hintText: '¿Cómo se sintió el peso?',
+                      hintText: l10n.dailyRoutineNotesHint,
                       filled: true,
                       fillColor: Colors.black26,
                       border: OutlineInputBorder(
@@ -1191,8 +1204,8 @@ class _ExerciseRowState extends State<_ExerciseRow> {
                                   color: Colors.white, strokeWidth: 2))
                           : Text(
                               (!isDone && widget.isRestTimerRunning)
-                                  ? 'Descanso en curso...'
-                                  : (isDone ? 'Completado' : 'Terminar Ejercicio'),
+                                  ? l10n.dailyRoutineRestInProgress
+                                  : (isDone ? l10n.commonCompleted : l10n.dailyRoutineFinishExercise),
                               style: const TextStyle(fontWeight: FontWeight.bold),
                             ),
                     ),
@@ -1296,6 +1309,7 @@ class _SetRowState extends State<_SetRow> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final checked = widget.isChecked;
     final isLocked = widget.isLocked;
 
@@ -1323,7 +1337,7 @@ class _SetRowState extends State<_SetRow> {
             Row(
               children: [
                 Text(
-                  'Serie #${widget.index + 1}',
+                  l10n.dailyRoutineSetNumber(widget.index + 1),
                   style: const TextStyle(
                       fontWeight: FontWeight.bold, fontSize: 14),
                 ),
@@ -1332,7 +1346,7 @@ class _SetRowState extends State<_SetRow> {
                   Tooltip(
                     message: widget.lockReason.isNotEmpty
                         ? widget.lockReason
-                        : 'Bloqueada hasta completar la serie anterior',
+                        : l10n.dailyRoutineSetLockedTooltip,
                     child: const Icon(Icons.lock_outline,
                         size: 14, color: Colors.white54),
                   ),
@@ -1346,14 +1360,14 @@ class _SetRowState extends State<_SetRow> {
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.4)),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.bolt, size: 11, color: Color(0xFFF59E0B)),
-                        SizedBox(width: 3),
+                        const Icon(Icons.bolt, size: 11, color: Color(0xFFF59E0B)),
+                        const SizedBox(width: 3),
                         Text(
-                          'Directo',
-                          style: TextStyle(
+                          l10n.dailyRoutineSetDirect,
+                          style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFFF59E0B),
@@ -1393,7 +1407,7 @@ class _SetRowState extends State<_SetRow> {
                                       : Colors.tealAccent),
                               const SizedBox(width: 3),
                               Text(
-                                'Único: ${restSec}s',
+                                l10n.dailyRoutineSetSingleRest(restSec),
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
@@ -1479,7 +1493,7 @@ class _SetRowState extends State<_SetRow> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Objetivo:',
+                    l10n.dailyRoutineSetTarget,
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -1509,7 +1523,7 @@ class _SetRowState extends State<_SetRow> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Reps logradas',
+                      Text(l10n.dailyRoutineSetRepsAchieved,
                           style: TextStyle(
                               fontSize: 10,
                               color: Colors.white.withValues(alpha: 0.5))),
@@ -1546,7 +1560,7 @@ class _SetRowState extends State<_SetRow> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Peso logrado (kg)',
+                      Text(l10n.dailyRoutineSetWeightAchieved,
                           style: TextStyle(
                               fontSize: 10,
                               color: Colors.white.withValues(alpha: 0.5))),
@@ -1581,7 +1595,7 @@ class _SetRowState extends State<_SetRow> {
                 const SizedBox(width: 16),
                 Column(
                   children: [
-                    Text('Hecho',
+                    Text(l10n.commonDone,
                         style: TextStyle(
                             fontSize: 10,
                             color: Colors.white.withValues(alpha: 0.5))),
@@ -1599,7 +1613,7 @@ class _SetRowState extends State<_SetRow> {
                                     content: Text(
                                       widget.lockReason.isNotEmpty
                                           ? widget.lockReason
-                                          : 'Debes completar la serie anterior antes de continuar',
+                                          : l10n.dailyRoutineSetMustCompletePrev,
                                     ),
                                     duration: const Duration(seconds: 2),
                                     behavior: SnackBarBehavior.floating,
@@ -1612,11 +1626,11 @@ class _SetRowState extends State<_SetRow> {
                                 ScaffoldMessenger.of(context)
                                     .hideCurrentSnackBar();
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text(
-                                      'Descanso en curso. Espera a que el cronómetro termine o ciérralo.',
+                                      l10n.dailyRoutineSetRestRunningToast,
                                     ),
-                                    duration: Duration(seconds: 2),
+                                    duration: const Duration(seconds: 2),
                                     behavior: SnackBarBehavior.floating,
                                   ),
                                 );

@@ -2425,6 +2425,1393 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Alumno #{id}'**
   String rankingDefaultStudentName(int id);
+
+  /// No description provided for @commonGenericRetryError.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocurrió un error, por favor intenta de nuevo.'**
+  String get commonGenericRetryError;
+
+  /// No description provided for @commonTodayUpper.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY'**
+  String get commonTodayUpper;
+
+  /// No description provided for @commonDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho'**
+  String get commonDone;
+
+  /// No description provided for @commonCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Completado'**
+  String get commonCompleted;
+
+  /// No description provided for @commonCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar'**
+  String get commonCopy;
+
+  /// No description provided for @commonDuplicate.
+  ///
+  /// In es, this message translates to:
+  /// **'Duplicar'**
+  String get commonDuplicate;
+
+  /// No description provided for @commonPlay.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir'**
+  String get commonPlay;
+
+  /// No description provided for @restTimerReady.
+  ///
+  /// In es, this message translates to:
+  /// **'¡LISTO!'**
+  String get restTimerReady;
+
+  /// No description provided for @restTimerPaused.
+  ///
+  /// In es, this message translates to:
+  /// **'PAUSADO'**
+  String get restTimerPaused;
+
+  /// No description provided for @restTimerRest.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSO'**
+  String get restTimerRest;
+
+  /// No description provided for @restInputDefaultLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso'**
+  String get restInputDefaultLabel;
+
+  /// No description provided for @restInputFixedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso (Fijo)'**
+  String get restInputFixedLabel;
+
+  /// No description provided for @restInputPresetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempos de descanso sugeridos'**
+  String get restInputPresetsTitle;
+
+  /// No description provided for @restInputHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. 90s, 1:30'**
+  String get restInputHint;
+
+  /// No description provided for @restInputPresetsTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencias de descanso'**
+  String get restInputPresetsTooltip;
+
+  /// No description provided for @inputEquivalentTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Equivale a: {value}'**
+  String inputEquivalentTo(String value);
+
+  /// No description provided for @weightInputDefaultLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get weightInputDefaultLabel;
+
+  /// No description provided for @weightInputPresetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pesos comunes sugeridos'**
+  String get weightInputPresetsTitle;
+
+  /// No description provided for @weightInputPresetsTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Pesos sugeridos'**
+  String get weightInputPresetsTooltip;
+
+  /// No description provided for @weightInputHintLbs.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. 45'**
+  String get weightInputHintLbs;
+
+  /// No description provided for @weightInputHintKg.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. 20'**
+  String get weightInputHintKg;
+
+  /// No description provided for @weeklyRoutineTourNavTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Navegación Semanal'**
+  String get weeklyRoutineTourNavTitle;
+
+  /// No description provided for @weeklyRoutineTourNavDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa las flechas para explorar tus rutinas de semanas anteriores o consultar la planificación de las próximas semanas.'**
+  String get weeklyRoutineTourNavDesc;
+
+  /// No description provided for @weeklyRoutineThisWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta Semana'**
+  String get weeklyRoutineThisWeek;
+
+  /// No description provided for @weeklyRoutineWeekOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana del {date}'**
+  String weeklyRoutineWeekOf(String date);
+
+  /// No description provided for @weeklyRoutineTourTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver tour de rutina semanal'**
+  String get weeklyRoutineTourTooltip;
+
+  /// No description provided for @weeklyRoutineTourProgramTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Plan de Entrenamiento'**
+  String get weeklyRoutineTourProgramTitle;
+
+  /// No description provided for @weeklyRoutineTourProgramDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí se organiza tu rutina dividida por días. Puedes tocar cualquier día para registrar tus ejercicios.'**
+  String get weeklyRoutineTourProgramDesc;
+
+  /// No description provided for @weeklyRoutineProgramTag.
+  ///
+  /// In es, this message translates to:
+  /// **'TU PROGRAMA'**
+  String get weeklyRoutineProgramTag;
+
+  /// No description provided for @weeklyRoutineTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina semanal'**
+  String get weeklyRoutineTitle;
+
+  /// No description provided for @weeklyRoutineSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pulsa cualquier día para ver los ejercicios, registrar tu sesión y consultar el historial.'**
+  String get weeklyRoutineSubtitle;
+
+  /// No description provided for @weeklyRoutineTourGridTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Días de Rutina y Músculos'**
+  String get weeklyRoutineTourGridTitle;
+
+  /// No description provided for @weeklyRoutineTourGridDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada tarjeta indica el grupo muscular trabajado (ej. Pecho, Pierna o Descanso) y el check verde cuando completas la sesión.'**
+  String get weeklyRoutineTourGridDesc;
+
+  /// No description provided for @weeklyRoutineExercisesShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} ej.'**
+  String weeklyRoutineExercisesShort(int count);
+
+  /// No description provided for @dailyRoutineBackToWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a la semana'**
+  String get dailyRoutineBackToWeek;
+
+  /// No description provided for @dailyRoutineRestFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Descanso completado! Listo para continuar con tu siguiente serie 🔥'**
+  String get dailyRoutineRestFinished;
+
+  /// No description provided for @dailyRoutineExercisesCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ejercicio} other{{count} ejercicios}}'**
+  String dailyRoutineExercisesCount(int count);
+
+  /// No description provided for @dailyRoutineAddExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar ejercicio'**
+  String get dailyRoutineAddExercise;
+
+  /// No description provided for @dailyRoutineAddExerciseToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar ejercicio a este día'**
+  String get dailyRoutineAddExerciseToday;
+
+  /// No description provided for @dailyRoutineRestMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperarse es parte del entrenamiento. Hidrátate, duerme bien y mueve el cuerpo con calma.'**
+  String get dailyRoutineRestMessage;
+
+  /// No description provided for @dailyRoutineSupersetHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIE COMBINADA #{tag}'**
+  String dailyRoutineSupersetHeader(String tag);
+
+  /// No description provided for @dailyRoutineSupersetSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Realiza 1 set de cada ejercicio antes de descansar'**
+  String get dailyRoutineSupersetSubtitle;
+
+  /// No description provided for @dailyRoutineSupersetSingleRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso único al final'**
+  String get dailyRoutineSupersetSingleRest;
+
+  /// No description provided for @dailyRoutineAllCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Rutina completada! Has completado todos los ejercicios del día. Racha y progreso actualizados 🔥'**
+  String get dailyRoutineAllCompleted;
+
+  /// No description provided for @dailyRoutineExerciseCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Ejercicio completado! Progreso guardado 💪'**
+  String get dailyRoutineExerciseCompleted;
+
+  /// No description provided for @dailyRoutineExerciseCompleteError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al terminar ejercicio'**
+  String get dailyRoutineExerciseCompleteError;
+
+  /// No description provided for @dailyRoutineSupersetBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie Combinada #{tag} • Ejercicio {order} de {total}'**
+  String dailyRoutineSupersetBadge(String tag, int order, int total);
+
+  /// No description provided for @dailyRoutineSupersetFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'1° en la combinación'**
+  String get dailyRoutineSupersetFirst;
+
+  /// No description provided for @dailyRoutineSupersetLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Cierre de ronda (Activa descanso)'**
+  String get dailyRoutineSupersetLast;
+
+  /// No description provided for @dailyRoutineSetsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 serie} other{{count} series}}'**
+  String dailyRoutineSetsCount(int count);
+
+  /// No description provided for @dailyRoutineWatchTechnique.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver técnica de {name}'**
+  String dailyRoutineWatchTechnique(String name);
+
+  /// No description provided for @dailyRoutineLockPrevSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa tu serie anterior en este ejercicio'**
+  String get dailyRoutineLockPrevSet;
+
+  /// No description provided for @dailyRoutineLockPriorExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa primero el Set #{setNumber} de {exerciseName}'**
+  String dailyRoutineLockPriorExercise(int setNumber, String exerciseName);
+
+  /// No description provided for @dailyRoutineLockPrevRound.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa la ronda anterior en {exerciseName} antes de iniciar el Set #{setNumber}'**
+  String dailyRoutineLockPrevRound(String exerciseName, int setNumber);
+
+  /// No description provided for @dailyRoutineLockStandard.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa la serie anterior antes de continuar'**
+  String get dailyRoutineLockStandard;
+
+  /// No description provided for @dailyRoutineTimerCombinedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso Combinado • Ronda #{round}'**
+  String dailyRoutineTimerCombinedLabel(String round);
+
+  /// No description provided for @dailyRoutineTimerSetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} • Serie #{setNumber}'**
+  String dailyRoutineTimerSetLabel(String name, String setNumber);
+
+  /// No description provided for @dailyRoutineSupersetNextNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Set completado! Pasa directo a {name} ({orderLabel}) sin descanso ⚡'**
+  String dailyRoutineSupersetNextNamed(String name, String orderLabel);
+
+  /// No description provided for @dailyRoutineSupersetExerciseOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio #{order}'**
+  String dailyRoutineSupersetExerciseOrder(int order);
+
+  /// No description provided for @dailyRoutineSupersetNextWord.
+  ///
+  /// In es, this message translates to:
+  /// **'siguiente'**
+  String get dailyRoutineSupersetNextWord;
+
+  /// No description provided for @dailyRoutineSupersetNextGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Set completado! Pasa directo al siguiente ejercicio de la combinación ⚡'**
+  String get dailyRoutineSupersetNextGeneric;
+
+  /// No description provided for @dailyRoutineSupersetRoundDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Ronda combinada completada! Iniciando descanso de {seconds}s 🔥'**
+  String dailyRoutineSupersetRoundDone(int seconds);
+
+  /// No description provided for @dailyRoutineSetUpdateError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar la serie'**
+  String get dailyRoutineSetUpdateError;
+
+  /// No description provided for @dailyRoutineNotesHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'NOTAS (Opcional)'**
+  String get dailyRoutineNotesHeader;
+
+  /// No description provided for @dailyRoutineNotesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo se sintió el peso?'**
+  String get dailyRoutineNotesHint;
+
+  /// No description provided for @dailyRoutineRestInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso en curso...'**
+  String get dailyRoutineRestInProgress;
+
+  /// No description provided for @dailyRoutineFinishExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar Ejercicio'**
+  String get dailyRoutineFinishExercise;
+
+  /// No description provided for @dailyRoutineSetNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie #{number}'**
+  String dailyRoutineSetNumber(int number);
+
+  /// No description provided for @dailyRoutineSetLockedTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueada hasta completar la serie anterior'**
+  String get dailyRoutineSetLockedTooltip;
+
+  /// No description provided for @dailyRoutineSetDirect.
+  ///
+  /// In es, this message translates to:
+  /// **'Directo'**
+  String get dailyRoutineSetDirect;
+
+  /// No description provided for @dailyRoutineSetSingleRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Único: {seconds}s'**
+  String dailyRoutineSetSingleRest(int seconds);
+
+  /// No description provided for @dailyRoutineSetTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo:'**
+  String get dailyRoutineSetTarget;
+
+  /// No description provided for @dailyRoutineSetRepsAchieved.
+  ///
+  /// In es, this message translates to:
+  /// **'Reps logradas'**
+  String get dailyRoutineSetRepsAchieved;
+
+  /// No description provided for @dailyRoutineSetWeightAchieved.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso logrado (kg)'**
+  String get dailyRoutineSetWeightAchieved;
+
+  /// No description provided for @dailyRoutineSetMustCompletePrev.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes completar la serie anterior antes de continuar'**
+  String get dailyRoutineSetMustCompletePrev;
+
+  /// No description provided for @dailyRoutineSetRestRunningToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso en curso. Espera a que el cronómetro termine o ciérralo.'**
+  String get dailyRoutineSetRestRunningToast;
+
+  /// No description provided for @routineDraftCleared.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrador limpiado: Se han restablecido los campos del ejercicio'**
+  String get routineDraftCleared;
+
+  /// No description provided for @routineSetCopiedToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie copiada: {reps} reps • {weight}'**
+  String routineSetCopiedToast(String reps, String weight);
+
+  /// No description provided for @routineSetDuplicatedToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie duplicada: Se añadió una copia arriba'**
+  String get routineSetDuplicatedToast;
+
+  /// No description provided for @routineSetPastedToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie pegada: Se añadió la serie copiada arriba'**
+  String get routineSetPastedToast;
+
+  /// No description provided for @routineSelectExerciseError.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un ejercicio para agregar'**
+  String get routineSelectExerciseError;
+
+  /// No description provided for @routineAddExerciseError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo agregar el ejercicio a la rutina.'**
+  String get routineAddExerciseError;
+
+  /// No description provided for @routineAddExerciseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'AGREGAR EJERCICIO'**
+  String get routineAddExerciseTitle;
+
+  /// No description provided for @routineExerciseLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'EJERCICIO'**
+  String get routineExerciseLabel;
+
+  /// No description provided for @routineSelectExerciseHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un ejercicio'**
+  String get routineSelectExerciseHint;
+
+  /// No description provided for @routineCreateExerciseLink.
+  ///
+  /// In es, this message translates to:
+  /// **'¿No encuentras el ejercicio? Crear nuevo'**
+  String get routineCreateExerciseLink;
+
+  /// No description provided for @routineSupersetQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Es una Serie Combinada (Superserie)?'**
+  String get routineSupersetQuestion;
+
+  /// No description provided for @routineSupersetDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejecuta este ejercicio junto a otros en la misma ronda sin descanso intermedio.'**
+  String get routineSupersetDesc;
+
+  /// No description provided for @routineSupersetSelectBlock.
+  ///
+  /// In es, this message translates to:
+  /// **'SELECCIONA EL BLOQUE COMBINADO'**
+  String get routineSupersetSelectBlock;
+
+  /// No description provided for @routineSupersetChip.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie #{tag} ({count} ejerc.)'**
+  String routineSupersetChip(String tag, int count);
+
+  /// No description provided for @routineSupersetNewChip.
+  ///
+  /// In es, this message translates to:
+  /// **'+ Nueva Serie (#{tag})'**
+  String routineSupersetNewChip(String tag);
+
+  /// No description provided for @routineSupersetOrderBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'#{tag} • Ejercicio #{order}'**
+  String routineSupersetOrderBadge(String tag, int order);
+
+  /// No description provided for @routineSupersetLinkedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vinculado a Serie #{tag} existente'**
+  String routineSupersetLinkedTitle(String tag);
+
+  /// No description provided for @routineSupersetLinkedDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso sincronizado con el 1er ejercicio ({name}): {rest}s'**
+  String routineSupersetLinkedDesc(String name, String rest);
+
+  /// No description provided for @routineSupersetFirstExFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio #1'**
+  String get routineSupersetFirstExFallback;
+
+  /// No description provided for @routineSupersetSingleRestTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso Único para Serie #{tag}'**
+  String routineSupersetSingleRestTitle(String tag);
+
+  /// No description provided for @routineSupersetCombinedRestLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso único de la ronda combinada'**
+  String get routineSupersetCombinedRestLabel;
+
+  /// No description provided for @routineSetsHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIES ({count})'**
+  String routineSetsHeader(int count);
+
+  /// No description provided for @routineAddSetTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar serie (arriba)'**
+  String get routineAddSetTop;
+
+  /// No description provided for @routinePasteSetButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Pegar serie ({reps} reps • {weight})'**
+  String routinePasteSetButton(String reps, String weight);
+
+  /// No description provided for @routineDeleteSetTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar serie'**
+  String get routineDeleteSetTooltip;
+
+  /// No description provided for @routineNotesInstructionsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas / Instrucciones (opcional)'**
+  String get routineNotesInstructionsLabel;
+
+  /// No description provided for @routineNotesInstructionsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Controlar la bajada en 3 segundos'**
+  String get routineNotesInstructionsHint;
+
+  /// No description provided for @routineClearFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar campos'**
+  String get routineClearFields;
+
+  /// No description provided for @routineSavingExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando ejercicio...'**
+  String get routineSavingExercise;
+
+  /// No description provided for @routineAddExerciseSubmit.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar Ejercicio a Rutina'**
+  String get routineAddExerciseSubmit;
+
+  /// No description provided for @clinicalNotRecorded.
+  ///
+  /// In es, this message translates to:
+  /// **'No registrado'**
+  String get clinicalNotRecorded;
+
+  /// No description provided for @clinicalNotRecordedFem.
+  ///
+  /// In es, this message translates to:
+  /// **'No registrada'**
+  String get clinicalNotRecordedFem;
+
+  /// No description provided for @clinicalNotSpecified.
+  ///
+  /// In es, this message translates to:
+  /// **'No especificado'**
+  String get clinicalNotSpecified;
+
+  /// No description provided for @clinicalNotSpecifiedFem.
+  ///
+  /// In es, this message translates to:
+  /// **'No especificada'**
+  String get clinicalNotSpecifiedFem;
+
+  /// No description provided for @clinicalAgeYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{age} años'**
+  String clinicalAgeYears(int age);
+
+  /// No description provided for @bmiUnderweight.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajo peso'**
+  String get bmiUnderweight;
+
+  /// No description provided for @bmiNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get bmiNormal;
+
+  /// No description provided for @bmiOverweight.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobrepeso'**
+  String get bmiOverweight;
+
+  /// No description provided for @bmiObesity.
+  ///
+  /// In es, this message translates to:
+  /// **'Obesidad'**
+  String get bmiObesity;
+
+  /// No description provided for @activitySedentary.
+  ///
+  /// In es, this message translates to:
+  /// **'Sedentario (Poco o ningún ejercicio)'**
+  String get activitySedentary;
+
+  /// No description provided for @activityLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Ligero (1-3 días/semana)'**
+  String get activityLight;
+
+  /// No description provided for @activityModerate.
+  ///
+  /// In es, this message translates to:
+  /// **'Moderado (3-5 días/semana)'**
+  String get activityModerate;
+
+  /// No description provided for @activityVeryActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy Activo (6-7 días/semana)'**
+  String get activityVeryActive;
+
+  /// No description provided for @activityExtraActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Atleta / Intenso (Doble sesión)'**
+  String get activityExtraActive;
+
+  /// No description provided for @expWithExperience.
+  ///
+  /// In es, this message translates to:
+  /// **'Con experiencia previa'**
+  String get expWithExperience;
+
+  /// No description provided for @expBeginner.
+  ///
+  /// In es, this message translates to:
+  /// **'Principiante'**
+  String get expBeginner;
+
+  /// No description provided for @expBeginnerDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Principiante (< 6 meses)'**
+  String get expBeginnerDetail;
+
+  /// No description provided for @expNoviceDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Novato (6m - 1 año)'**
+  String get expNoviceDetail;
+
+  /// No description provided for @expIntermediateDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Intermedio (1 - 3 años)'**
+  String get expIntermediateDetail;
+
+  /// No description provided for @expAdvancedDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Avanzado (> 3 años)'**
+  String get expAdvancedDetail;
+
+  /// No description provided for @clinicalLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando ficha clínica y antropométrica…'**
+  String get clinicalLoading;
+
+  /// No description provided for @clinicalCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'FICHA CLÍNICA & ANTROPOMETRÍA'**
+  String get clinicalCardTitle;
+
+  /// No description provided for @clinicalHealthAlert.
+  ///
+  /// In es, this message translates to:
+  /// **'ALERTA DE SALUD'**
+  String get clinicalHealthAlert;
+
+  /// No description provided for @clinicalQuickStats.
+  ///
+  /// In es, this message translates to:
+  /// **'{weight} · {height} · IMC {bmi} ({category})'**
+  String clinicalQuickStats(
+      String weight, String height, String bmi, String category);
+
+  /// No description provided for @clinicalMetricsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MÉTRICAS ANTROPOMÉTRICAS'**
+  String get clinicalMetricsTitle;
+
+  /// No description provided for @clinicalMetricWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'PESO'**
+  String get clinicalMetricWeight;
+
+  /// No description provided for @clinicalMetricHeight.
+  ///
+  /// In es, this message translates to:
+  /// **'ALTURA'**
+  String get clinicalMetricHeight;
+
+  /// No description provided for @clinicalMetricBodyFat.
+  ///
+  /// In es, this message translates to:
+  /// **'% GRASA'**
+  String get clinicalMetricBodyFat;
+
+  /// No description provided for @clinicalMetricBmiWho.
+  ///
+  /// In es, this message translates to:
+  /// **'IMC (OMS)'**
+  String get clinicalMetricBmiWho;
+
+  /// No description provided for @clinicalMetricLeanMass.
+  ///
+  /// In es, this message translates to:
+  /// **'MASA MAGRA'**
+  String get clinicalMetricLeanMass;
+
+  /// No description provided for @clinicalMetricFatMass.
+  ///
+  /// In es, this message translates to:
+  /// **'MASA GRASA'**
+  String get clinicalMetricFatMass;
+
+  /// No description provided for @clinicalMetricBmr.
+  ///
+  /// In es, this message translates to:
+  /// **'METABOLISMO BASAL'**
+  String get clinicalMetricBmr;
+
+  /// No description provided for @clinicalMetricTdee.
+  ///
+  /// In es, this message translates to:
+  /// **'GASTO DIARIO (TDEE)'**
+  String get clinicalMetricTdee;
+
+  /// No description provided for @clinicalSportsProfileTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PERFIL DEPORTIVO'**
+  String get clinicalSportsProfileTitle;
+
+  /// No description provided for @clinicalMainGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo Principal:'**
+  String get clinicalMainGoal;
+
+  /// No description provided for @clinicalActivityLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel de Actividad:'**
+  String get clinicalActivityLevel;
+
+  /// No description provided for @clinicalFitnessExperience.
+  ///
+  /// In es, this message translates to:
+  /// **'Experiencia Fitness:'**
+  String get clinicalFitnessExperience;
+
+  /// No description provided for @clinicalMedicalSectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CONDICIONES MÉDICAS & SEGURIDAD'**
+  String get clinicalMedicalSectionTitle;
+
+  /// No description provided for @clinicalDiagnosedCondition.
+  ///
+  /// In es, this message translates to:
+  /// **'Condición Médica Diagnosticada:'**
+  String get clinicalDiagnosedCondition;
+
+  /// No description provided for @clinicalRegisteredAllergies.
+  ///
+  /// In es, this message translates to:
+  /// **'Alergias Registradas:'**
+  String get clinicalRegisteredAllergies;
+
+  /// No description provided for @clinicalStudentNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas Generales del Alumno:'**
+  String get clinicalStudentNotes;
+
+  /// No description provided for @clientsLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocurrió un error al cargar la lista de clientes.'**
+  String get clientsLoadError;
+
+  /// No description provided for @clientsCreateExerciseError.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocurrió un error al crear el ejercicio.'**
+  String get clientsCreateExerciseError;
+
+  /// No description provided for @clientsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca un cliente y entra a su rutina para revisarla o ajustarla.'**
+  String get clientsSubtitle;
+
+  /// No description provided for @clientsTourSearchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscador de Alumnos'**
+  String get clientsTourSearchTitle;
+
+  /// No description provided for @clientsTourSearchDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtra rápidamente a tus alumnos por nombre, condición física u objetivo para consultar sus fichas.'**
+  String get clientsTourSearchDesc;
+
+  /// No description provided for @clientsSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre u objetivo...'**
+  String get clientsSearchHint;
+
+  /// No description provided for @clientsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron clientes.'**
+  String get clientsEmpty;
+
+  /// No description provided for @clientsTourListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestión y Agendas'**
+  String get clientsTourListTitle;
+
+  /// No description provided for @clientsTourListDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona a un alumno para acceder a su agenda diaria de ejercicios, historial clínico y personalización de rutinas.'**
+  String get clientsTourListDesc;
+
+  /// No description provided for @clientsGoalUndefined.
+  ///
+  /// In es, this message translates to:
+  /// **'OBJETIVO NO DEFINIDO'**
+  String get clientsGoalUndefined;
+
+  /// No description provided for @clientRoutinesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Agenda del Cliente'**
+  String get clientRoutinesTitle;
+
+  /// No description provided for @clientRoutinesTourHeaderTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ficha del Alumno'**
+  String get clientRoutinesTourHeaderTitle;
+
+  /// No description provided for @clientRoutinesTourHeaderDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta los datos del alumno y accede a sus ajustes de métricas corporales y objetivos.'**
+  String get clientRoutinesTourHeaderDesc;
+
+  /// No description provided for @clientRoutinesStudentTag.
+  ///
+  /// In es, this message translates to:
+  /// **'ALUMNO'**
+  String get clientRoutinesStudentTag;
+
+  /// No description provided for @clientRoutinesAdjustTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar cliente y métricas del alumno'**
+  String get clientRoutinesAdjustTooltip;
+
+  /// No description provided for @clientRoutinesTourClinicalTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial Clínico'**
+  String get clientRoutinesTourClinicalTitle;
+
+  /// No description provided for @clientRoutinesTourClinicalDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa patologías, lesiones y alertas de salud antes de prescribir cargas de trabajo.'**
+  String get clientRoutinesTourClinicalDesc;
+
+  /// No description provided for @clientRoutinesTourControlsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificación y Calendario'**
+  String get clientRoutinesTourControlsTitle;
+
+  /// No description provided for @clientRoutinesTourControlsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona la fecha en el calendario y crea nuevas rutinas personalizadas para este alumno.'**
+  String get clientRoutinesTourControlsDesc;
+
+  /// No description provided for @clientRoutinesNewButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva Rutina'**
+  String get clientRoutinesNewButton;
+
+  /// No description provided for @clientRoutinesTourListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicios Programados'**
+  String get clientRoutinesTourListTitle;
+
+  /// No description provided for @clientRoutinesTourListDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Visualiza la lista de ejercicios asignados para el día. Podrás editar repeticiones, series o eliminarlos si cambias el plan.'**
+  String get clientRoutinesTourListDesc;
+
+  /// No description provided for @clientRoutinesEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin rutinas programadas'**
+  String get clientRoutinesEmptyTitle;
+
+  /// No description provided for @clientRoutinesEmptySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ejercicios para el día seleccionado.'**
+  String get clientRoutinesEmptySubtitle;
+
+  /// No description provided for @clientRoutinesCreatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina creada exitosamente'**
+  String get clientRoutinesCreatedSuccess;
+
+  /// No description provided for @clientEditReasonRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes ingresar el motivo o justificación del ajuste.'**
+  String get clientEditReasonRequired;
+
+  /// No description provided for @clientEditSavedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Se guardaron los cambios de {name}'**
+  String clientEditSavedSuccess(String name);
+
+  /// No description provided for @clientEditSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar el ajuste de racha. Intenta nuevamente.'**
+  String get clientEditSaveError;
+
+  /// No description provided for @clientEditDefaultGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento personalizado'**
+  String get clientEditDefaultGoal;
+
+  /// No description provided for @clientEditBackToRoutines.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a rutinas'**
+  String get clientEditBackToRoutines;
+
+  /// No description provided for @clientEditPanelTag.
+  ///
+  /// In es, this message translates to:
+  /// **'PANEL DE EDICIÓN'**
+  String get clientEditPanelTag;
+
+  /// No description provided for @clientEditActivePlanBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'PLAN ACTIVO'**
+  String get clientEditActivePlanBadge;
+
+  /// No description provided for @clientEditMetricsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas del alumno'**
+  String get clientEditMetricsTitle;
+
+  /// No description provided for @clientEditMetricsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajusta rachas y escudos para gamificación.'**
+  String get clientEditMetricsSubtitle;
+
+  /// No description provided for @clientEditCurrentStreakLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA ACTUAL'**
+  String get clientEditCurrentStreakLabel;
+
+  /// No description provided for @clientEditCurrentStreakHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Días activos'**
+  String get clientEditCurrentStreakHint;
+
+  /// No description provided for @clientEditLongestStreakLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA MÁXIMA'**
+  String get clientEditLongestStreakLabel;
+
+  /// No description provided for @clientEditLongestStreakHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord hist.'**
+  String get clientEditLongestStreakHint;
+
+  /// No description provided for @clientEditShieldsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'ESCUDOS'**
+  String get clientEditShieldsLabel;
+
+  /// No description provided for @clientEditShieldsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponibles'**
+  String get clientEditShieldsHint;
+
+  /// No description provided for @clientEditReasonLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'RAZÓN DE AJUSTE '**
+  String get clientEditReasonLabel;
+
+  /// No description provided for @clientEditReasonHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el motivo o justificación del ajuste...'**
+  String get clientEditReasonHint;
+
+  /// No description provided for @clientEditReasonHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatorio. Quedará registrado en la auditoría de cambios del alumno.'**
+  String get clientEditReasonHelper;
+
+  /// No description provided for @clientEditSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando...'**
+  String get clientEditSaving;
+
+  /// No description provided for @clientEditPreviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'VISTA PREVIA'**
+  String get clientEditPreviewTitle;
+
+  /// No description provided for @clientEditRegisteredReason.
+  ///
+  /// In es, this message translates to:
+  /// **'RAZÓN REGISTRADA'**
+  String get clientEditRegisteredReason;
+
+  /// No description provided for @routineCardCompletedBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPLETADO'**
+  String get routineCardCompletedBadge;
+
+  /// No description provided for @routineCardSupersetBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie Combinada #{tag} • {order} de {total}'**
+  String routineCardSupersetBadge(String tag, int order, int total);
+
+  /// No description provided for @routineCardClientComment.
+  ///
+  /// In es, this message translates to:
+  /// **'Comentario del cliente:'**
+  String get routineCardClientComment;
+
+  /// No description provided for @routineCardSetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Series ({count})'**
+  String routineCardSetsTitle(int count);
+
+  /// No description provided for @routineCardSetsProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{completed} de {total} completadas'**
+  String routineCardSetsProgress(int completed, int total);
+
+  /// No description provided for @routineCardSupersetPartners.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicios en esta combinación:'**
+  String get routineCardSupersetPartners;
+
+  /// No description provided for @routineCardTargetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo'**
+  String get routineCardTargetLabel;
+
+  /// No description provided for @routineCardSetDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecha'**
+  String get routineCardSetDone;
+
+  /// No description provided for @routineCardSetPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get routineCardSetPending;
+
+  /// No description provided for @routineCardClientDid.
+  ///
+  /// In es, this message translates to:
+  /// **'Cliente realizó: {reps} reps • {weight}'**
+  String routineCardClientDid(String reps, String weight);
+
+  /// No description provided for @routineCardDeleteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar rutina'**
+  String get routineCardDeleteTitle;
+
+  /// No description provided for @routineCardDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Seguro que deseas eliminar \"{name}\"?'**
+  String routineCardDeleteConfirm(String name);
+
+  /// No description provided for @routineFormUpdateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar Rutina'**
+  String get routineFormUpdateTitle;
+
+  /// No description provided for @routineFormSelectMuscleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar grupo muscular'**
+  String get routineFormSelectMuscleHint;
+
+  /// No description provided for @routineFormExerciseCreatedSelected.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio \"{name}\" creado y seleccionado'**
+  String routineFormExerciseCreatedSelected(String name);
+
+  /// No description provided for @routineFormSelectExerciseHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar ejercicio'**
+  String get routineFormSelectExerciseHint;
+
+  /// No description provided for @routineFormAssignedDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'FECHA ASIGNADA'**
+  String get routineFormAssignedDateLabel;
+
+  /// No description provided for @routineFormSupersetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie Combinada (Superserie)'**
+  String get routineFormSupersetTitle;
+
+  /// No description provided for @routineFormSupersetShortDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Combina ejercicios sin descanso entre ellos.'**
+  String get routineFormSupersetShortDesc;
+
+  /// No description provided for @routineFormSupersetIdLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'COMBINACIÓN (IDENTIFICADOR)'**
+  String get routineFormSupersetIdLabel;
+
+  /// No description provided for @routineFormSupersetJoinOption.
+  ///
+  /// In es, this message translates to:
+  /// **'Unir a Serie #{tag} ({count, plural, =1{1 ejercicio} other{{count} ejercicios}})'**
+  String routineFormSupersetJoinOption(String tag, int count);
+
+  /// No description provided for @routineFormSupersetNewOption.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva Serie Combinada #{tag}'**
+  String routineFormSupersetNewOption(String tag);
+
+  /// No description provided for @routineFormSupersetRestInherited.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSO DE LA COMBINACIÓN (Heredado de la serie existente)'**
+  String get routineFormSupersetRestInherited;
+
+  /// No description provided for @routineFormSupersetRestEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSO AL TERMINAR LA COMBINACIÓN COMPLETA'**
+  String get routineFormSupersetRestEnd;
+
+  /// No description provided for @routineFormSupersetRoundRestLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso de ronda'**
+  String get routineFormSupersetRoundRestLabel;
+
+  /// No description provided for @routineFormSupersetJoinInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Este ejercicio se añadirá como #{order} de la combinación #{tag}. El descanso será de {rest}s al completar toda la ronda.'**
+  String routineFormSupersetJoinInfo(int order, String tag, String rest);
+
+  /// No description provided for @routineFormSupersetNewInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Los ejercicios combinados se realizan seguidos sin descanso. El cronómetro de descanso se activará solo al completar el último ejercicio de la ronda.'**
+  String get routineFormSupersetNewInfo;
+
+  /// No description provided for @routineFormCoachNotesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'NOTAS DEL ENTRENADOR'**
+  String get routineFormCoachNotesLabel;
+
+  /// No description provided for @routineFormCoachNotesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrucciones o recomendaciones...'**
+  String get routineFormCoachNotesHint;
+
+  /// No description provided for @routineFormSetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIES'**
+  String get routineFormSetsTitle;
+
+  /// No description provided for @routineFormSetPastedTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva serie pegada arriba'**
+  String get routineFormSetPastedTop;
+
+  /// No description provided for @routineFormPasteNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Pegar nueva'**
+  String get routineFormPasteNew;
+
+  /// No description provided for @routineFormAddSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir Serie'**
+  String get routineFormAddSet;
+
+  /// No description provided for @routineFormSetIndex.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie {number}'**
+  String routineFormSetIndex(int number);
+
+  /// No description provided for @routineFormCreateButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear Rutina'**
+  String get routineFormCreateButton;
+
+  /// No description provided for @routineFormSelectBothError.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona grupo muscular y ejercicio'**
+  String get routineFormSelectBothError;
+
+  /// No description provided for @routineFormIncompleteSetsError.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa todos los campos de las series'**
+  String get routineFormIncompleteSetsError;
+
+  /// No description provided for @routineFormUpdatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina actualizada exitosamente'**
+  String get routineFormUpdatedSuccess;
 }
 
 class _AppLocalizationsDelegate

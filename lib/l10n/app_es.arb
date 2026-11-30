@@ -516,5 +516,417 @@
   "rankingDefaultStudentName": "Alumno #{id}",
   "@rankingDefaultStudentName": {
     "placeholders": { "id": { "type": "int" } }
-  }
+  },
+
+  "commonGenericRetryError": "Ocurrió un error, por favor intenta de nuevo.",
+  "commonTodayUpper": "HOY",
+  "commonDone": "Hecho",
+  "commonCompleted": "Completado",
+  "commonCopy": "Copiar",
+  "commonDuplicate": "Duplicar",
+  "commonPlay": "Reproducir",
+
+  "restTimerReady": "¡LISTO!",
+  "restTimerPaused": "PAUSADO",
+  "restTimerRest": "DESCANSO",
+  "restInputDefaultLabel": "Descanso",
+  "restInputFixedLabel": "Descanso (Fijo)",
+  "restInputPresetsTitle": "Tiempos de descanso sugeridos",
+  "restInputHint": "Ej. 90s, 1:30",
+  "restInputPresetsTooltip": "Sugerencias de descanso",
+  "inputEquivalentTo": "Equivale a: {value}",
+  "@inputEquivalentTo": {
+    "placeholders": { "value": { "type": "String" } }
+  },
+  "weightInputDefaultLabel": "Peso",
+  "weightInputPresetsTitle": "Pesos comunes sugeridos",
+  "weightInputPresetsTooltip": "Pesos sugeridos",
+  "weightInputHintLbs": "Ej. 45",
+  "weightInputHintKg": "Ej. 20",
+
+  "weeklyRoutineTourNavTitle": "Navegación Semanal",
+  "weeklyRoutineTourNavDesc": "Usa las flechas para explorar tus rutinas de semanas anteriores o consultar la planificación de las próximas semanas.",
+  "weeklyRoutineThisWeek": "Esta Semana",
+  "weeklyRoutineWeekOf": "Semana del {date}",
+  "@weeklyRoutineWeekOf": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "weeklyRoutineTourTooltip": "Ver tour de rutina semanal",
+  "weeklyRoutineTourProgramTitle": "Tu Plan de Entrenamiento",
+  "weeklyRoutineTourProgramDesc": "Aquí se organiza tu rutina dividida por días. Puedes tocar cualquier día para registrar tus ejercicios.",
+  "weeklyRoutineProgramTag": "TU PROGRAMA",
+  "weeklyRoutineTitle": "Rutina semanal",
+  "weeklyRoutineSubtitle": "Pulsa cualquier día para ver los ejercicios, registrar tu sesión y consultar el historial.",
+  "weeklyRoutineTourGridTitle": "Días de Rutina y Músculos",
+  "weeklyRoutineTourGridDesc": "Cada tarjeta indica el grupo muscular trabajado (ej. Pecho, Pierna o Descanso) y el check verde cuando completas la sesión.",
+  "weeklyRoutineExercisesShort": "{count} ej.",
+  "@weeklyRoutineExercisesShort": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "dailyRoutineBackToWeek": "Volver a la semana",
+  "dailyRoutineRestFinished": "¡Descanso completado! Listo para continuar con tu siguiente serie 🔥",
+  "dailyRoutineExercisesCount": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}}",
+  "@dailyRoutineExercisesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dailyRoutineAddExercise": "Agregar ejercicio",
+  "dailyRoutineAddExerciseToday": "Agregar ejercicio a este día",
+  "dailyRoutineRestMessage": "Recuperarse es parte del entrenamiento. Hidrátate, duerme bien y mueve el cuerpo con calma.",
+  "dailyRoutineSupersetHeader": "SERIE COMBINADA #{tag}",
+  "@dailyRoutineSupersetHeader": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "dailyRoutineSupersetSubtitle": "Realiza 1 set de cada ejercicio antes de descansar",
+  "dailyRoutineSupersetSingleRest": "Descanso único al final",
+  "dailyRoutineAllCompleted": "¡Rutina completada! Has completado todos los ejercicios del día. Racha y progreso actualizados 🔥",
+  "dailyRoutineExerciseCompleted": "¡Ejercicio completado! Progreso guardado 💪",
+  "dailyRoutineExerciseCompleteError": "Error al terminar ejercicio",
+  "dailyRoutineSupersetBadge": "Serie Combinada #{tag} • Ejercicio {order} de {total}",
+  "@dailyRoutineSupersetBadge": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "order": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "dailyRoutineSupersetFirst": "1° en la combinación",
+  "dailyRoutineSupersetLast": "Cierre de ronda (Activa descanso)",
+  "dailyRoutineSetsCount": "{count, plural, =1{1 serie} other{{count} series}}",
+  "@dailyRoutineSetsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dailyRoutineWatchTechnique": "Ver técnica de {name}",
+  "@dailyRoutineWatchTechnique": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "dailyRoutineLockPrevSet": "Completa tu serie anterior en este ejercicio",
+  "dailyRoutineLockPriorExercise": "Completa primero el Set #{setNumber} de {exerciseName}",
+  "@dailyRoutineLockPriorExercise": {
+    "placeholders": {
+      "setNumber": { "type": "int" },
+      "exerciseName": { "type": "String" }
+    }
+  },
+  "dailyRoutineLockPrevRound": "Completa la ronda anterior en {exerciseName} antes de iniciar el Set #{setNumber}",
+  "@dailyRoutineLockPrevRound": {
+    "placeholders": {
+      "exerciseName": { "type": "String" },
+      "setNumber": { "type": "int" }
+    }
+  },
+  "dailyRoutineLockStandard": "Completa la serie anterior antes de continuar",
+  "dailyRoutineTimerCombinedLabel": "Descanso Combinado • Ronda #{round}",
+  "@dailyRoutineTimerCombinedLabel": {
+    "placeholders": { "round": { "type": "String" } }
+  },
+  "dailyRoutineTimerSetLabel": "{name} • Serie #{setNumber}",
+  "@dailyRoutineTimerSetLabel": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "setNumber": { "type": "String" }
+    }
+  },
+  "dailyRoutineSupersetNextNamed": "¡Set completado! Pasa directo a {name} ({orderLabel}) sin descanso ⚡",
+  "@dailyRoutineSupersetNextNamed": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "orderLabel": { "type": "String" }
+    }
+  },
+  "dailyRoutineSupersetExerciseOrder": "Ejercicio #{order}",
+  "@dailyRoutineSupersetExerciseOrder": {
+    "placeholders": { "order": { "type": "int" } }
+  },
+  "dailyRoutineSupersetNextWord": "siguiente",
+  "dailyRoutineSupersetNextGeneric": "¡Set completado! Pasa directo al siguiente ejercicio de la combinación ⚡",
+  "dailyRoutineSupersetRoundDone": "¡Ronda combinada completada! Iniciando descanso de {seconds}s 🔥",
+  "@dailyRoutineSupersetRoundDone": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "dailyRoutineSetUpdateError": "Error al actualizar la serie",
+  "dailyRoutineNotesHeader": "NOTAS (Opcional)",
+  "dailyRoutineNotesHint": "¿Cómo se sintió el peso?",
+  "dailyRoutineRestInProgress": "Descanso en curso...",
+  "dailyRoutineFinishExercise": "Terminar Ejercicio",
+  "dailyRoutineSetNumber": "Serie #{number}",
+  "@dailyRoutineSetNumber": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "dailyRoutineSetLockedTooltip": "Bloqueada hasta completar la serie anterior",
+  "dailyRoutineSetDirect": "Directo",
+  "dailyRoutineSetSingleRest": "Único: {seconds}s",
+  "@dailyRoutineSetSingleRest": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "dailyRoutineSetTarget": "Objetivo:",
+  "dailyRoutineSetRepsAchieved": "Reps logradas",
+  "dailyRoutineSetWeightAchieved": "Peso logrado (kg)",
+  "dailyRoutineSetMustCompletePrev": "Debes completar la serie anterior antes de continuar",
+  "dailyRoutineSetRestRunningToast": "Descanso en curso. Espera a que el cronómetro termine o ciérralo.",
+
+  "routineDraftCleared": "Borrador limpiado: Se han restablecido los campos del ejercicio",
+  "routineSetCopiedToast": "Serie copiada: {reps} reps • {weight}",
+  "@routineSetCopiedToast": {
+    "placeholders": {
+      "reps": { "type": "String" },
+      "weight": { "type": "String" }
+    }
+  },
+  "routineSetDuplicatedToast": "Serie duplicada: Se añadió una copia arriba",
+  "routineSetPastedToast": "Serie pegada: Se añadió la serie copiada arriba",
+  "routineSelectExerciseError": "Selecciona un ejercicio para agregar",
+  "routineAddExerciseError": "No se pudo agregar el ejercicio a la rutina.",
+  "routineAddExerciseTitle": "AGREGAR EJERCICIO",
+  "routineExerciseLabel": "EJERCICIO",
+  "routineSelectExerciseHint": "Selecciona un ejercicio",
+  "routineCreateExerciseLink": "¿No encuentras el ejercicio? Crear nuevo",
+  "routineSupersetQuestion": "¿Es una Serie Combinada (Superserie)?",
+  "routineSupersetDesc": "Ejecuta este ejercicio junto a otros en la misma ronda sin descanso intermedio.",
+  "routineSupersetSelectBlock": "SELECCIONA EL BLOQUE COMBINADO",
+  "routineSupersetChip": "Serie #{tag} ({count} ejerc.)",
+  "@routineSupersetChip": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "routineSupersetNewChip": "+ Nueva Serie (#{tag})",
+  "@routineSupersetNewChip": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineSupersetOrderBadge": "#{tag} • Ejercicio #{order}",
+  "@routineSupersetOrderBadge": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "order": { "type": "int" }
+    }
+  },
+  "routineSupersetLinkedTitle": "Vinculado a Serie #{tag} existente",
+  "@routineSupersetLinkedTitle": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineSupersetLinkedDesc": "Descanso sincronizado con el 1er ejercicio ({name}): {rest}s",
+  "@routineSupersetLinkedDesc": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "rest": { "type": "String" }
+    }
+  },
+  "routineSupersetFirstExFallback": "Ejercicio #1",
+  "routineSupersetSingleRestTitle": "Descanso Único para Serie #{tag}",
+  "@routineSupersetSingleRestTitle": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineSupersetCombinedRestLabel": "Descanso único de la ronda combinada",
+  "routineSetsHeader": "SERIES ({count})",
+  "@routineSetsHeader": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "routineAddSetTop": "Agregar serie (arriba)",
+  "routinePasteSetButton": "Pegar serie ({reps} reps • {weight})",
+  "@routinePasteSetButton": {
+    "placeholders": {
+      "reps": { "type": "String" },
+      "weight": { "type": "String" }
+    }
+  },
+  "routineDeleteSetTooltip": "Eliminar serie",
+  "routineNotesInstructionsLabel": "Notas / Instrucciones (opcional)",
+  "routineNotesInstructionsHint": "Ej. Controlar la bajada en 3 segundos",
+  "routineClearFields": "Limpiar campos",
+  "routineSavingExercise": "Guardando ejercicio...",
+  "routineAddExerciseSubmit": "Agregar Ejercicio a Rutina",
+
+  "clinicalNotRecorded": "No registrado",
+  "clinicalNotRecordedFem": "No registrada",
+  "clinicalNotSpecified": "No especificado",
+  "clinicalNotSpecifiedFem": "No especificada",
+  "clinicalAgeYears": "{age} años",
+  "@clinicalAgeYears": {
+    "placeholders": { "age": { "type": "int" } }
+  },
+  "bmiUnderweight": "Bajo peso",
+  "bmiNormal": "Normal",
+  "bmiOverweight": "Sobrepeso",
+  "bmiObesity": "Obesidad",
+  "activitySedentary": "Sedentario (Poco o ningún ejercicio)",
+  "activityLight": "Ligero (1-3 días/semana)",
+  "activityModerate": "Moderado (3-5 días/semana)",
+  "activityVeryActive": "Muy Activo (6-7 días/semana)",
+  "activityExtraActive": "Atleta / Intenso (Doble sesión)",
+  "expWithExperience": "Con experiencia previa",
+  "expBeginner": "Principiante",
+  "expBeginnerDetail": "Principiante (< 6 meses)",
+  "expNoviceDetail": "Novato (6m - 1 año)",
+  "expIntermediateDetail": "Intermedio (1 - 3 años)",
+  "expAdvancedDetail": "Avanzado (> 3 años)",
+  "clinicalLoading": "Cargando ficha clínica y antropométrica…",
+  "clinicalCardTitle": "FICHA CLÍNICA & ANTROPOMETRÍA",
+  "clinicalHealthAlert": "ALERTA DE SALUD",
+  "clinicalQuickStats": "{weight} · {height} · IMC {bmi} ({category})",
+  "@clinicalQuickStats": {
+    "placeholders": {
+      "weight": { "type": "String" },
+      "height": { "type": "String" },
+      "bmi": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "clinicalMetricsTitle": "MÉTRICAS ANTROPOMÉTRICAS",
+  "clinicalMetricWeight": "PESO",
+  "clinicalMetricHeight": "ALTURA",
+  "clinicalMetricBodyFat": "% GRASA",
+  "clinicalMetricBmiWho": "IMC (OMS)",
+  "clinicalMetricLeanMass": "MASA MAGRA",
+  "clinicalMetricFatMass": "MASA GRASA",
+  "clinicalMetricBmr": "METABOLISMO BASAL",
+  "clinicalMetricTdee": "GASTO DIARIO (TDEE)",
+  "clinicalSportsProfileTitle": "PERFIL DEPORTIVO",
+  "clinicalMainGoal": "Objetivo Principal:",
+  "clinicalActivityLevel": "Nivel de Actividad:",
+  "clinicalFitnessExperience": "Experiencia Fitness:",
+  "clinicalMedicalSectionTitle": "CONDICIONES MÉDICAS & SEGURIDAD",
+  "clinicalDiagnosedCondition": "Condición Médica Diagnosticada:",
+  "clinicalRegisteredAllergies": "Alergias Registradas:",
+  "clinicalStudentNotes": "Notas Generales del Alumno:",
+
+  "clientsLoadError": "Ocurrió un error al cargar la lista de clientes.",
+  "clientsCreateExerciseError": "Ocurrió un error al crear el ejercicio.",
+  "clientsSubtitle": "Busca un cliente y entra a su rutina para revisarla o ajustarla.",
+  "clientsTourSearchTitle": "Buscador de Alumnos",
+  "clientsTourSearchDesc": "Filtra rápidamente a tus alumnos por nombre, condición física u objetivo para consultar sus fichas.",
+  "clientsSearchHint": "Buscar por nombre u objetivo...",
+  "clientsEmpty": "No se encontraron clientes.",
+  "clientsTourListTitle": "Gestión y Agendas",
+  "clientsTourListDesc": "Selecciona a un alumno para acceder a su agenda diaria de ejercicios, historial clínico y personalización de rutinas.",
+  "clientsGoalUndefined": "OBJETIVO NO DEFINIDO",
+
+  "clientRoutinesTitle": "Agenda del Cliente",
+  "clientRoutinesTourHeaderTitle": "Ficha del Alumno",
+  "clientRoutinesTourHeaderDesc": "Consulta los datos del alumno y accede a sus ajustes de métricas corporales y objetivos.",
+  "clientRoutinesStudentTag": "ALUMNO",
+  "clientRoutinesAdjustTooltip": "Ajustar cliente y métricas del alumno",
+  "clientRoutinesTourClinicalTitle": "Historial Clínico",
+  "clientRoutinesTourClinicalDesc": "Revisa patologías, lesiones y alertas de salud antes de prescribir cargas de trabajo.",
+  "clientRoutinesTourControlsTitle": "Planificación y Calendario",
+  "clientRoutinesTourControlsDesc": "Selecciona la fecha en el calendario y crea nuevas rutinas personalizadas para este alumno.",
+  "clientRoutinesNewButton": "Nueva Rutina",
+  "clientRoutinesTourListTitle": "Ejercicios Programados",
+  "clientRoutinesTourListDesc": "Visualiza la lista de ejercicios asignados para el día. Podrás editar repeticiones, series o eliminarlos si cambias el plan.",
+  "clientRoutinesEmptyTitle": "Sin rutinas programadas",
+  "clientRoutinesEmptySubtitle": "No hay ejercicios para el día seleccionado.",
+  "clientRoutinesCreatedSuccess": "Rutina creada exitosamente",
+
+  "clientEditReasonRequired": "Debes ingresar el motivo o justificación del ajuste.",
+  "clientEditSavedSuccess": "Se guardaron los cambios de {name}",
+  "@clientEditSavedSuccess": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "clientEditSaveError": "No se pudo guardar el ajuste de racha. Intenta nuevamente.",
+  "clientEditDefaultGoal": "Entrenamiento personalizado",
+  "clientEditBackToRoutines": "Volver a rutinas",
+  "clientEditPanelTag": "PANEL DE EDICIÓN",
+  "clientEditActivePlanBadge": "PLAN ACTIVO",
+  "clientEditMetricsTitle": "Métricas del alumno",
+  "clientEditMetricsSubtitle": "Ajusta rachas y escudos para gamificación.",
+  "clientEditCurrentStreakLabel": "RACHA ACTUAL",
+  "clientEditCurrentStreakHint": "Días activos",
+  "clientEditLongestStreakLabel": "RACHA MÁXIMA",
+  "clientEditLongestStreakHint": "Récord hist.",
+  "clientEditShieldsLabel": "ESCUDOS",
+  "clientEditShieldsHint": "Disponibles",
+  "clientEditReasonLabel": "RAZÓN DE AJUSTE ",
+  "clientEditReasonHint": "Escribe el motivo o justificación del ajuste...",
+  "clientEditReasonHelper": "Obligatorio. Quedará registrado en la auditoría de cambios del alumno.",
+  "clientEditSaving": "Guardando...",
+  "clientEditPreviewTitle": "VISTA PREVIA",
+  "clientEditRegisteredReason": "RAZÓN REGISTRADA",
+
+  "routineCardCompletedBadge": "COMPLETADO",
+  "routineCardSupersetBadge": "Serie Combinada #{tag} • {order} de {total}",
+  "@routineCardSupersetBadge": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "order": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "routineCardClientComment": "Comentario del cliente:",
+  "routineCardSetsTitle": "Series ({count})",
+  "@routineCardSetsTitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "routineCardSetsProgress": "{completed} de {total} completadas",
+  "@routineCardSetsProgress": {
+    "placeholders": {
+      "completed": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "routineCardSupersetPartners": "Ejercicios en esta combinación:",
+  "routineCardTargetLabel": "Objetivo",
+  "routineCardSetDone": "Hecha",
+  "routineCardSetPending": "Pendiente",
+  "routineCardClientDid": "Cliente realizó: {reps} reps • {weight}",
+  "@routineCardClientDid": {
+    "placeholders": {
+      "reps": { "type": "String" },
+      "weight": { "type": "String" }
+    }
+  },
+  "routineCardDeleteTitle": "Eliminar rutina",
+  "routineCardDeleteConfirm": "¿Seguro que deseas eliminar \"{name}\"?",
+  "@routineCardDeleteConfirm": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+
+  "routineFormUpdateTitle": "Actualizar Rutina",
+  "routineFormSelectMuscleHint": "Seleccionar grupo muscular",
+  "routineFormExerciseCreatedSelected": "Ejercicio \"{name}\" creado y seleccionado",
+  "@routineFormExerciseCreatedSelected": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "routineFormSelectExerciseHint": "Seleccionar ejercicio",
+  "routineFormAssignedDateLabel": "FECHA ASIGNADA",
+  "routineFormSupersetTitle": "Serie Combinada (Superserie)",
+  "routineFormSupersetShortDesc": "Combina ejercicios sin descanso entre ellos.",
+  "routineFormSupersetIdLabel": "COMBINACIÓN (IDENTIFICADOR)",
+  "routineFormSupersetJoinOption": "Unir a Serie #{tag} ({count, plural, =1{1 ejercicio} other{{count} ejercicios}})",
+  "@routineFormSupersetJoinOption": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "routineFormSupersetNewOption": "Nueva Serie Combinada #{tag}",
+  "@routineFormSupersetNewOption": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineFormSupersetRestInherited": "DESCANSO DE LA COMBINACIÓN (Heredado de la serie existente)",
+  "routineFormSupersetRestEnd": "DESCANSO AL TERMINAR LA COMBINACIÓN COMPLETA",
+  "routineFormSupersetRoundRestLabel": "Descanso de ronda",
+  "routineFormSupersetJoinInfo": "Este ejercicio se añadirá como #{order} de la combinación #{tag}. El descanso será de {rest}s al completar toda la ronda.",
+  "@routineFormSupersetJoinInfo": {
+    "placeholders": {
+      "order": { "type": "int" },
+      "tag": { "type": "String" },
+      "rest": { "type": "String" }
+    }
+  },
+  "routineFormSupersetNewInfo": "Los ejercicios combinados se realizan seguidos sin descanso. El cronómetro de descanso se activará solo al completar el último ejercicio de la ronda.",
+  "routineFormCoachNotesLabel": "NOTAS DEL ENTRENADOR",
+  "routineFormCoachNotesHint": "Instrucciones o recomendaciones...",
+  "routineFormSetsTitle": "SERIES",
+  "routineFormSetPastedTop": "Nueva serie pegada arriba",
+  "routineFormPasteNew": "Pegar nueva",
+  "routineFormAddSet": "Añadir Serie",
+  "routineFormSetIndex": "Serie {number}",
+  "@routineFormSetIndex": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "routineFormCreateButton": "Crear Rutina",
+  "routineFormSelectBothError": "Selecciona grupo muscular y ejercicio",
+  "routineFormIncompleteSetsError": "Completa todos los campos de las series",
+  "routineFormUpdatedSuccess": "Rutina actualizada exitosamente"
 }

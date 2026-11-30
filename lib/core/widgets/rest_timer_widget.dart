@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 import 'package:pyrosfitmovil/core/utils/time_utils.dart';
 
@@ -267,8 +268,10 @@ class _RestTimerWidgetState extends State<RestTimerWidget>
                       const SizedBox(height: 2),
                       Text(
                         isFinished
-                            ? '¡LISTO!'
-                            : (_isPaused ? 'PAUSADO' : 'DESCANSO'),
+                            ? context.l10n.restTimerReady
+                            : (_isPaused
+                                ? context.l10n.restTimerPaused
+                                : context.l10n.restTimerRest),
                         style: TextStyle(
                           fontSize: 8,
                           fontWeight: FontWeight.bold,

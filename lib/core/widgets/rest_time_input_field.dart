@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/utils/time_utils.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
 class RestTimeInputField extends StatefulWidget {
   final String initialValue;
   final ValueChanged<String> onChanged;
-  final String label;
+  final String? label;
   final bool enabled;
 
   const RestTimeInputField({
     super.key,
     required this.initialValue,
     required this.onChanged,
-    this.label = 'Descanso',
+    this.label,
     this.enabled = true,
   });
 
@@ -71,9 +72,9 @@ class _RestTimeInputFieldState extends State<RestTimeInputField> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Tiempos de descanso sugeridos',
-                      style: TextStyle(
+                    Text(
+                      ctx.l10n.restInputPresetsTitle,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -121,6 +122,7 @@ class _RestTimeInputFieldState extends State<RestTimeInputField> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final rawText = _controller.text.trim();
     final totalSec = parseRestTimeToSeconds(rawText);
     final equivalentText = totalSec > 0 ? formatRestTimeDisplay(rawText) : null;
@@ -140,15 +142,15 @@ class _RestTimeInputFieldState extends State<RestTimeInputField> {
                   fontSize: 13,
                 ),
                 decoration: InputDecoration(
-                  labelText: widget.label,
+                  labelText: widget.label ?? l10n.restInputDefaultLabel,
                   isDense: true,
-                  hintText: 'Ej. 90s, 1:30',
+                  hintText: l10n.restInputHint,
                   hintStyle: const TextStyle(color: Colors.grey, fontSize: 11),
                   suffixIcon: widget.enabled
                       ? IconButton(
                           icon: const Icon(Icons.timer_outlined, color: AppTheme.primary, size: 18),
                           onPressed: () => _showPresetsModal(context),
-                          tooltip: 'Sugerencias de descanso',
+                          tooltip: l10n.restInputPresetsTooltip,
                         )
                       : null,
                 ),
@@ -163,7 +165,7 @@ class _RestTimeInputFieldState extends State<RestTimeInputField> {
         if (equivalentText != null && equivalentText != rawText) ...[
           const SizedBox(height: 3),
           Text(
-            'Equivale a: $equivalentText',
+            l10n.inputEquivalentTo(equivalentText),
             style: const TextStyle(color: AppTheme.primaryGlow, fontSize: 10, fontWeight: FontWeight.w500),
           ),
         ],

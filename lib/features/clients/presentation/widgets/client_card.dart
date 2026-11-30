@@ -1,5 +1,6 @@
 import 'package:pyrosfitmovil/core/widgets/user_avatar.dart';
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/student_info_model.dart';
 
 class ClientCard extends StatelessWidget {
@@ -63,7 +64,7 @@ class ClientCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        _getGoalLabel(client.fitnessGoal),
+                        _getGoalLabel(context, client.fitnessGoal),
                         style: theme.textTheme.labelSmall?.copyWith(
                           // color: theme.colorScheme.secondary,
                           fontWeight: FontWeight.bold,
@@ -86,14 +87,15 @@ class ClientCard extends StatelessWidget {
     );
   }
 
-  String _getGoalLabel(String goalKey) {
+  String _getGoalLabel(BuildContext context, String goalKey) {
+    final l10n = context.l10n;
     final Map<String, String> labels = {
-      'muscle': "Ganancia muscular",
-      'fat-loss': "Perder grasa",
-      'strength': "Ganar fuerza",
-      'endurance': "Ganar resistencia",
+      'muscle': l10n.goalMuscle,
+      'fat-loss': l10n.goalFatLoss,
+      'strength': l10n.goalStrength,
+      'endurance': l10n.goalEndurance,
     };
     return labels[goalKey] ??
-        (goalKey.isNotEmpty ? goalKey.toUpperCase() : 'OBJETIVO NO DEFINIDO');
+        (goalKey.isNotEmpty ? goalKey.toUpperCase() : l10n.clientsGoalUndefined);
   }
 }

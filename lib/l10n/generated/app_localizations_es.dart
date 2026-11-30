@@ -1307,4 +1307,842 @@ class AppLocalizationsEs extends AppLocalizations {
   String rankingDefaultStudentName(int id) {
     return 'Alumno #$id';
   }
+
+  @override
+  String get commonGenericRetryError =>
+      'Ocurrió un error, por favor intenta de nuevo.';
+
+  @override
+  String get commonTodayUpper => 'HOY';
+
+  @override
+  String get commonDone => 'Hecho';
+
+  @override
+  String get commonCompleted => 'Completado';
+
+  @override
+  String get commonCopy => 'Copiar';
+
+  @override
+  String get commonDuplicate => 'Duplicar';
+
+  @override
+  String get commonPlay => 'Reproducir';
+
+  @override
+  String get restTimerReady => '¡LISTO!';
+
+  @override
+  String get restTimerPaused => 'PAUSADO';
+
+  @override
+  String get restTimerRest => 'DESCANSO';
+
+  @override
+  String get restInputDefaultLabel => 'Descanso';
+
+  @override
+  String get restInputFixedLabel => 'Descanso (Fijo)';
+
+  @override
+  String get restInputPresetsTitle => 'Tiempos de descanso sugeridos';
+
+  @override
+  String get restInputHint => 'Ej. 90s, 1:30';
+
+  @override
+  String get restInputPresetsTooltip => 'Sugerencias de descanso';
+
+  @override
+  String inputEquivalentTo(String value) {
+    return 'Equivale a: $value';
+  }
+
+  @override
+  String get weightInputDefaultLabel => 'Peso';
+
+  @override
+  String get weightInputPresetsTitle => 'Pesos comunes sugeridos';
+
+  @override
+  String get weightInputPresetsTooltip => 'Pesos sugeridos';
+
+  @override
+  String get weightInputHintLbs => 'Ej. 45';
+
+  @override
+  String get weightInputHintKg => 'Ej. 20';
+
+  @override
+  String get weeklyRoutineTourNavTitle => 'Navegación Semanal';
+
+  @override
+  String get weeklyRoutineTourNavDesc =>
+      'Usa las flechas para explorar tus rutinas de semanas anteriores o consultar la planificación de las próximas semanas.';
+
+  @override
+  String get weeklyRoutineThisWeek => 'Esta Semana';
+
+  @override
+  String weeklyRoutineWeekOf(String date) {
+    return 'Semana del $date';
+  }
+
+  @override
+  String get weeklyRoutineTourTooltip => 'Ver tour de rutina semanal';
+
+  @override
+  String get weeklyRoutineTourProgramTitle => 'Tu Plan de Entrenamiento';
+
+  @override
+  String get weeklyRoutineTourProgramDesc =>
+      'Aquí se organiza tu rutina dividida por días. Puedes tocar cualquier día para registrar tus ejercicios.';
+
+  @override
+  String get weeklyRoutineProgramTag => 'TU PROGRAMA';
+
+  @override
+  String get weeklyRoutineTitle => 'Rutina semanal';
+
+  @override
+  String get weeklyRoutineSubtitle =>
+      'Pulsa cualquier día para ver los ejercicios, registrar tu sesión y consultar el historial.';
+
+  @override
+  String get weeklyRoutineTourGridTitle => 'Días de Rutina y Músculos';
+
+  @override
+  String get weeklyRoutineTourGridDesc =>
+      'Cada tarjeta indica el grupo muscular trabajado (ej. Pecho, Pierna o Descanso) y el check verde cuando completas la sesión.';
+
+  @override
+  String weeklyRoutineExercisesShort(int count) {
+    return '$count ej.';
+  }
+
+  @override
+  String get dailyRoutineBackToWeek => 'Volver a la semana';
+
+  @override
+  String get dailyRoutineRestFinished =>
+      '¡Descanso completado! Listo para continuar con tu siguiente serie 🔥';
+
+  @override
+  String dailyRoutineExercisesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ejercicios',
+      one: '1 ejercicio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dailyRoutineAddExercise => 'Agregar ejercicio';
+
+  @override
+  String get dailyRoutineAddExerciseToday => 'Agregar ejercicio a este día';
+
+  @override
+  String get dailyRoutineRestMessage =>
+      'Recuperarse es parte del entrenamiento. Hidrátate, duerme bien y mueve el cuerpo con calma.';
+
+  @override
+  String dailyRoutineSupersetHeader(String tag) {
+    return 'SERIE COMBINADA #$tag';
+  }
+
+  @override
+  String get dailyRoutineSupersetSubtitle =>
+      'Realiza 1 set de cada ejercicio antes de descansar';
+
+  @override
+  String get dailyRoutineSupersetSingleRest => 'Descanso único al final';
+
+  @override
+  String get dailyRoutineAllCompleted =>
+      '¡Rutina completada! Has completado todos los ejercicios del día. Racha y progreso actualizados 🔥';
+
+  @override
+  String get dailyRoutineExerciseCompleted =>
+      '¡Ejercicio completado! Progreso guardado 💪';
+
+  @override
+  String get dailyRoutineExerciseCompleteError => 'Error al terminar ejercicio';
+
+  @override
+  String dailyRoutineSupersetBadge(String tag, int order, int total) {
+    return 'Serie Combinada #$tag • Ejercicio $order de $total';
+  }
+
+  @override
+  String get dailyRoutineSupersetFirst => '1° en la combinación';
+
+  @override
+  String get dailyRoutineSupersetLast => 'Cierre de ronda (Activa descanso)';
+
+  @override
+  String dailyRoutineSetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series',
+      one: '1 serie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyRoutineWatchTechnique(String name) {
+    return 'Ver técnica de $name';
+  }
+
+  @override
+  String get dailyRoutineLockPrevSet =>
+      'Completa tu serie anterior en este ejercicio';
+
+  @override
+  String dailyRoutineLockPriorExercise(int setNumber, String exerciseName) {
+    return 'Completa primero el Set #$setNumber de $exerciseName';
+  }
+
+  @override
+  String dailyRoutineLockPrevRound(String exerciseName, int setNumber) {
+    return 'Completa la ronda anterior en $exerciseName antes de iniciar el Set #$setNumber';
+  }
+
+  @override
+  String get dailyRoutineLockStandard =>
+      'Completa la serie anterior antes de continuar';
+
+  @override
+  String dailyRoutineTimerCombinedLabel(String round) {
+    return 'Descanso Combinado • Ronda #$round';
+  }
+
+  @override
+  String dailyRoutineTimerSetLabel(String name, String setNumber) {
+    return '$name • Serie #$setNumber';
+  }
+
+  @override
+  String dailyRoutineSupersetNextNamed(String name, String orderLabel) {
+    return '¡Set completado! Pasa directo a $name ($orderLabel) sin descanso ⚡';
+  }
+
+  @override
+  String dailyRoutineSupersetExerciseOrder(int order) {
+    return 'Ejercicio #$order';
+  }
+
+  @override
+  String get dailyRoutineSupersetNextWord => 'siguiente';
+
+  @override
+  String get dailyRoutineSupersetNextGeneric =>
+      '¡Set completado! Pasa directo al siguiente ejercicio de la combinación ⚡';
+
+  @override
+  String dailyRoutineSupersetRoundDone(int seconds) {
+    return '¡Ronda combinada completada! Iniciando descanso de ${seconds}s 🔥';
+  }
+
+  @override
+  String get dailyRoutineSetUpdateError => 'Error al actualizar la serie';
+
+  @override
+  String get dailyRoutineNotesHeader => 'NOTAS (Opcional)';
+
+  @override
+  String get dailyRoutineNotesHint => '¿Cómo se sintió el peso?';
+
+  @override
+  String get dailyRoutineRestInProgress => 'Descanso en curso...';
+
+  @override
+  String get dailyRoutineFinishExercise => 'Terminar Ejercicio';
+
+  @override
+  String dailyRoutineSetNumber(int number) {
+    return 'Serie #$number';
+  }
+
+  @override
+  String get dailyRoutineSetLockedTooltip =>
+      'Bloqueada hasta completar la serie anterior';
+
+  @override
+  String get dailyRoutineSetDirect => 'Directo';
+
+  @override
+  String dailyRoutineSetSingleRest(int seconds) {
+    return 'Único: ${seconds}s';
+  }
+
+  @override
+  String get dailyRoutineSetTarget => 'Objetivo:';
+
+  @override
+  String get dailyRoutineSetRepsAchieved => 'Reps logradas';
+
+  @override
+  String get dailyRoutineSetWeightAchieved => 'Peso logrado (kg)';
+
+  @override
+  String get dailyRoutineSetMustCompletePrev =>
+      'Debes completar la serie anterior antes de continuar';
+
+  @override
+  String get dailyRoutineSetRestRunningToast =>
+      'Descanso en curso. Espera a que el cronómetro termine o ciérralo.';
+
+  @override
+  String get routineDraftCleared =>
+      'Borrador limpiado: Se han restablecido los campos del ejercicio';
+
+  @override
+  String routineSetCopiedToast(String reps, String weight) {
+    return 'Serie copiada: $reps reps • $weight';
+  }
+
+  @override
+  String get routineSetDuplicatedToast =>
+      'Serie duplicada: Se añadió una copia arriba';
+
+  @override
+  String get routineSetPastedToast =>
+      'Serie pegada: Se añadió la serie copiada arriba';
+
+  @override
+  String get routineSelectExerciseError =>
+      'Selecciona un ejercicio para agregar';
+
+  @override
+  String get routineAddExerciseError =>
+      'No se pudo agregar el ejercicio a la rutina.';
+
+  @override
+  String get routineAddExerciseTitle => 'AGREGAR EJERCICIO';
+
+  @override
+  String get routineExerciseLabel => 'EJERCICIO';
+
+  @override
+  String get routineSelectExerciseHint => 'Selecciona un ejercicio';
+
+  @override
+  String get routineCreateExerciseLink =>
+      '¿No encuentras el ejercicio? Crear nuevo';
+
+  @override
+  String get routineSupersetQuestion => '¿Es una Serie Combinada (Superserie)?';
+
+  @override
+  String get routineSupersetDesc =>
+      'Ejecuta este ejercicio junto a otros en la misma ronda sin descanso intermedio.';
+
+  @override
+  String get routineSupersetSelectBlock => 'SELECCIONA EL BLOQUE COMBINADO';
+
+  @override
+  String routineSupersetChip(String tag, int count) {
+    return 'Serie #$tag ($count ejerc.)';
+  }
+
+  @override
+  String routineSupersetNewChip(String tag) {
+    return '+ Nueva Serie (#$tag)';
+  }
+
+  @override
+  String routineSupersetOrderBadge(String tag, int order) {
+    return '#$tag • Ejercicio #$order';
+  }
+
+  @override
+  String routineSupersetLinkedTitle(String tag) {
+    return 'Vinculado a Serie #$tag existente';
+  }
+
+  @override
+  String routineSupersetLinkedDesc(String name, String rest) {
+    return 'Descanso sincronizado con el 1er ejercicio ($name): ${rest}s';
+  }
+
+  @override
+  String get routineSupersetFirstExFallback => 'Ejercicio #1';
+
+  @override
+  String routineSupersetSingleRestTitle(String tag) {
+    return 'Descanso Único para Serie #$tag';
+  }
+
+  @override
+  String get routineSupersetCombinedRestLabel =>
+      'Descanso único de la ronda combinada';
+
+  @override
+  String routineSetsHeader(int count) {
+    return 'SERIES ($count)';
+  }
+
+  @override
+  String get routineAddSetTop => 'Agregar serie (arriba)';
+
+  @override
+  String routinePasteSetButton(String reps, String weight) {
+    return 'Pegar serie ($reps reps • $weight)';
+  }
+
+  @override
+  String get routineDeleteSetTooltip => 'Eliminar serie';
+
+  @override
+  String get routineNotesInstructionsLabel =>
+      'Notas / Instrucciones (opcional)';
+
+  @override
+  String get routineNotesInstructionsHint =>
+      'Ej. Controlar la bajada en 3 segundos';
+
+  @override
+  String get routineClearFields => 'Limpiar campos';
+
+  @override
+  String get routineSavingExercise => 'Guardando ejercicio...';
+
+  @override
+  String get routineAddExerciseSubmit => 'Agregar Ejercicio a Rutina';
+
+  @override
+  String get clinicalNotRecorded => 'No registrado';
+
+  @override
+  String get clinicalNotRecordedFem => 'No registrada';
+
+  @override
+  String get clinicalNotSpecified => 'No especificado';
+
+  @override
+  String get clinicalNotSpecifiedFem => 'No especificada';
+
+  @override
+  String clinicalAgeYears(int age) {
+    return '$age años';
+  }
+
+  @override
+  String get bmiUnderweight => 'Bajo peso';
+
+  @override
+  String get bmiNormal => 'Normal';
+
+  @override
+  String get bmiOverweight => 'Sobrepeso';
+
+  @override
+  String get bmiObesity => 'Obesidad';
+
+  @override
+  String get activitySedentary => 'Sedentario (Poco o ningún ejercicio)';
+
+  @override
+  String get activityLight => 'Ligero (1-3 días/semana)';
+
+  @override
+  String get activityModerate => 'Moderado (3-5 días/semana)';
+
+  @override
+  String get activityVeryActive => 'Muy Activo (6-7 días/semana)';
+
+  @override
+  String get activityExtraActive => 'Atleta / Intenso (Doble sesión)';
+
+  @override
+  String get expWithExperience => 'Con experiencia previa';
+
+  @override
+  String get expBeginner => 'Principiante';
+
+  @override
+  String get expBeginnerDetail => 'Principiante (< 6 meses)';
+
+  @override
+  String get expNoviceDetail => 'Novato (6m - 1 año)';
+
+  @override
+  String get expIntermediateDetail => 'Intermedio (1 - 3 años)';
+
+  @override
+  String get expAdvancedDetail => 'Avanzado (> 3 años)';
+
+  @override
+  String get clinicalLoading => 'Cargando ficha clínica y antropométrica…';
+
+  @override
+  String get clinicalCardTitle => 'FICHA CLÍNICA & ANTROPOMETRÍA';
+
+  @override
+  String get clinicalHealthAlert => 'ALERTA DE SALUD';
+
+  @override
+  String clinicalQuickStats(
+      String weight, String height, String bmi, String category) {
+    return '$weight · $height · IMC $bmi ($category)';
+  }
+
+  @override
+  String get clinicalMetricsTitle => 'MÉTRICAS ANTROPOMÉTRICAS';
+
+  @override
+  String get clinicalMetricWeight => 'PESO';
+
+  @override
+  String get clinicalMetricHeight => 'ALTURA';
+
+  @override
+  String get clinicalMetricBodyFat => '% GRASA';
+
+  @override
+  String get clinicalMetricBmiWho => 'IMC (OMS)';
+
+  @override
+  String get clinicalMetricLeanMass => 'MASA MAGRA';
+
+  @override
+  String get clinicalMetricFatMass => 'MASA GRASA';
+
+  @override
+  String get clinicalMetricBmr => 'METABOLISMO BASAL';
+
+  @override
+  String get clinicalMetricTdee => 'GASTO DIARIO (TDEE)';
+
+  @override
+  String get clinicalSportsProfileTitle => 'PERFIL DEPORTIVO';
+
+  @override
+  String get clinicalMainGoal => 'Objetivo Principal:';
+
+  @override
+  String get clinicalActivityLevel => 'Nivel de Actividad:';
+
+  @override
+  String get clinicalFitnessExperience => 'Experiencia Fitness:';
+
+  @override
+  String get clinicalMedicalSectionTitle => 'CONDICIONES MÉDICAS & SEGURIDAD';
+
+  @override
+  String get clinicalDiagnosedCondition => 'Condición Médica Diagnosticada:';
+
+  @override
+  String get clinicalRegisteredAllergies => 'Alergias Registradas:';
+
+  @override
+  String get clinicalStudentNotes => 'Notas Generales del Alumno:';
+
+  @override
+  String get clientsLoadError =>
+      'Ocurrió un error al cargar la lista de clientes.';
+
+  @override
+  String get clientsCreateExerciseError =>
+      'Ocurrió un error al crear el ejercicio.';
+
+  @override
+  String get clientsSubtitle =>
+      'Busca un cliente y entra a su rutina para revisarla o ajustarla.';
+
+  @override
+  String get clientsTourSearchTitle => 'Buscador de Alumnos';
+
+  @override
+  String get clientsTourSearchDesc =>
+      'Filtra rápidamente a tus alumnos por nombre, condición física u objetivo para consultar sus fichas.';
+
+  @override
+  String get clientsSearchHint => 'Buscar por nombre u objetivo...';
+
+  @override
+  String get clientsEmpty => 'No se encontraron clientes.';
+
+  @override
+  String get clientsTourListTitle => 'Gestión y Agendas';
+
+  @override
+  String get clientsTourListDesc =>
+      'Selecciona a un alumno para acceder a su agenda diaria de ejercicios, historial clínico y personalización de rutinas.';
+
+  @override
+  String get clientsGoalUndefined => 'OBJETIVO NO DEFINIDO';
+
+  @override
+  String get clientRoutinesTitle => 'Agenda del Cliente';
+
+  @override
+  String get clientRoutinesTourHeaderTitle => 'Ficha del Alumno';
+
+  @override
+  String get clientRoutinesTourHeaderDesc =>
+      'Consulta los datos del alumno y accede a sus ajustes de métricas corporales y objetivos.';
+
+  @override
+  String get clientRoutinesStudentTag => 'ALUMNO';
+
+  @override
+  String get clientRoutinesAdjustTooltip =>
+      'Ajustar cliente y métricas del alumno';
+
+  @override
+  String get clientRoutinesTourClinicalTitle => 'Historial Clínico';
+
+  @override
+  String get clientRoutinesTourClinicalDesc =>
+      'Revisa patologías, lesiones y alertas de salud antes de prescribir cargas de trabajo.';
+
+  @override
+  String get clientRoutinesTourControlsTitle => 'Planificación y Calendario';
+
+  @override
+  String get clientRoutinesTourControlsDesc =>
+      'Selecciona la fecha en el calendario y crea nuevas rutinas personalizadas para este alumno.';
+
+  @override
+  String get clientRoutinesNewButton => 'Nueva Rutina';
+
+  @override
+  String get clientRoutinesTourListTitle => 'Ejercicios Programados';
+
+  @override
+  String get clientRoutinesTourListDesc =>
+      'Visualiza la lista de ejercicios asignados para el día. Podrás editar repeticiones, series o eliminarlos si cambias el plan.';
+
+  @override
+  String get clientRoutinesEmptyTitle => 'Sin rutinas programadas';
+
+  @override
+  String get clientRoutinesEmptySubtitle =>
+      'No hay ejercicios para el día seleccionado.';
+
+  @override
+  String get clientRoutinesCreatedSuccess => 'Rutina creada exitosamente';
+
+  @override
+  String get clientEditReasonRequired =>
+      'Debes ingresar el motivo o justificación del ajuste.';
+
+  @override
+  String clientEditSavedSuccess(String name) {
+    return 'Se guardaron los cambios de $name';
+  }
+
+  @override
+  String get clientEditSaveError =>
+      'No se pudo guardar el ajuste de racha. Intenta nuevamente.';
+
+  @override
+  String get clientEditDefaultGoal => 'Entrenamiento personalizado';
+
+  @override
+  String get clientEditBackToRoutines => 'Volver a rutinas';
+
+  @override
+  String get clientEditPanelTag => 'PANEL DE EDICIÓN';
+
+  @override
+  String get clientEditActivePlanBadge => 'PLAN ACTIVO';
+
+  @override
+  String get clientEditMetricsTitle => 'Métricas del alumno';
+
+  @override
+  String get clientEditMetricsSubtitle =>
+      'Ajusta rachas y escudos para gamificación.';
+
+  @override
+  String get clientEditCurrentStreakLabel => 'RACHA ACTUAL';
+
+  @override
+  String get clientEditCurrentStreakHint => 'Días activos';
+
+  @override
+  String get clientEditLongestStreakLabel => 'RACHA MÁXIMA';
+
+  @override
+  String get clientEditLongestStreakHint => 'Récord hist.';
+
+  @override
+  String get clientEditShieldsLabel => 'ESCUDOS';
+
+  @override
+  String get clientEditShieldsHint => 'Disponibles';
+
+  @override
+  String get clientEditReasonLabel => 'RAZÓN DE AJUSTE ';
+
+  @override
+  String get clientEditReasonHint =>
+      'Escribe el motivo o justificación del ajuste...';
+
+  @override
+  String get clientEditReasonHelper =>
+      'Obligatorio. Quedará registrado en la auditoría de cambios del alumno.';
+
+  @override
+  String get clientEditSaving => 'Guardando...';
+
+  @override
+  String get clientEditPreviewTitle => 'VISTA PREVIA';
+
+  @override
+  String get clientEditRegisteredReason => 'RAZÓN REGISTRADA';
+
+  @override
+  String get routineCardCompletedBadge => 'COMPLETADO';
+
+  @override
+  String routineCardSupersetBadge(String tag, int order, int total) {
+    return 'Serie Combinada #$tag • $order de $total';
+  }
+
+  @override
+  String get routineCardClientComment => 'Comentario del cliente:';
+
+  @override
+  String routineCardSetsTitle(int count) {
+    return 'Series ($count)';
+  }
+
+  @override
+  String routineCardSetsProgress(int completed, int total) {
+    return '$completed de $total completadas';
+  }
+
+  @override
+  String get routineCardSupersetPartners => 'Ejercicios en esta combinación:';
+
+  @override
+  String get routineCardTargetLabel => 'Objetivo';
+
+  @override
+  String get routineCardSetDone => 'Hecha';
+
+  @override
+  String get routineCardSetPending => 'Pendiente';
+
+  @override
+  String routineCardClientDid(String reps, String weight) {
+    return 'Cliente realizó: $reps reps • $weight';
+  }
+
+  @override
+  String get routineCardDeleteTitle => 'Eliminar rutina';
+
+  @override
+  String routineCardDeleteConfirm(String name) {
+    return '¿Seguro que deseas eliminar \"$name\"?';
+  }
+
+  @override
+  String get routineFormUpdateTitle => 'Actualizar Rutina';
+
+  @override
+  String get routineFormSelectMuscleHint => 'Seleccionar grupo muscular';
+
+  @override
+  String routineFormExerciseCreatedSelected(String name) {
+    return 'Ejercicio \"$name\" creado y seleccionado';
+  }
+
+  @override
+  String get routineFormSelectExerciseHint => 'Seleccionar ejercicio';
+
+  @override
+  String get routineFormAssignedDateLabel => 'FECHA ASIGNADA';
+
+  @override
+  String get routineFormSupersetTitle => 'Serie Combinada (Superserie)';
+
+  @override
+  String get routineFormSupersetShortDesc =>
+      'Combina ejercicios sin descanso entre ellos.';
+
+  @override
+  String get routineFormSupersetIdLabel => 'COMBINACIÓN (IDENTIFICADOR)';
+
+  @override
+  String routineFormSupersetJoinOption(String tag, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ejercicios',
+      one: '1 ejercicio',
+    );
+    return 'Unir a Serie #$tag ($_temp0)';
+  }
+
+  @override
+  String routineFormSupersetNewOption(String tag) {
+    return 'Nueva Serie Combinada #$tag';
+  }
+
+  @override
+  String get routineFormSupersetRestInherited =>
+      'DESCANSO DE LA COMBINACIÓN (Heredado de la serie existente)';
+
+  @override
+  String get routineFormSupersetRestEnd =>
+      'DESCANSO AL TERMINAR LA COMBINACIÓN COMPLETA';
+
+  @override
+  String get routineFormSupersetRoundRestLabel => 'Descanso de ronda';
+
+  @override
+  String routineFormSupersetJoinInfo(int order, String tag, String rest) {
+    return 'Este ejercicio se añadirá como #$order de la combinación #$tag. El descanso será de ${rest}s al completar toda la ronda.';
+  }
+
+  @override
+  String get routineFormSupersetNewInfo =>
+      'Los ejercicios combinados se realizan seguidos sin descanso. El cronómetro de descanso se activará solo al completar el último ejercicio de la ronda.';
+
+  @override
+  String get routineFormCoachNotesLabel => 'NOTAS DEL ENTRENADOR';
+
+  @override
+  String get routineFormCoachNotesHint => 'Instrucciones o recomendaciones...';
+
+  @override
+  String get routineFormSetsTitle => 'SERIES';
+
+  @override
+  String get routineFormSetPastedTop => 'Nueva serie pegada arriba';
+
+  @override
+  String get routineFormPasteNew => 'Pegar nueva';
+
+  @override
+  String get routineFormAddSet => 'Añadir Serie';
+
+  @override
+  String routineFormSetIndex(int number) {
+    return 'Serie $number';
+  }
+
+  @override
+  String get routineFormCreateButton => 'Crear Rutina';
+
+  @override
+  String get routineFormSelectBothError =>
+      'Selecciona grupo muscular y ejercicio';
+
+  @override
+  String get routineFormIncompleteSetsError =>
+      'Completa todos los campos de las series';
+
+  @override
+  String get routineFormUpdatedSuccess => 'Rutina actualizada exitosamente';
 }
