@@ -149,3 +149,118 @@ const List<LegalSection> privacyPolicySections = [
         "Si tienes preguntas, dudas o inquietudes sobre nuestros Términos y Condiciones o sobre esta Política de Privacidad, puedes ponerte en contacto con nosotros en cualquier momento a través de nuestro correo oficial de soporte: soporte@pyrosfit.com",
   ),
 ];
+
+const List<LegalSection> termsOfUseSectionsEn = [
+  LegalSection(
+    id: "aceptacion",
+    number: "1.1",
+    title: "Acceptance of Terms",
+    intro:
+        "Using PYROSFIT implies express and unconditional acceptance of these Terms and Conditions as well as our Privacy Policy. The service is intended exclusively for individuals with legal capacity to enter into a contract.",
+  ),
+  LegalSection(
+    id: "descripcion",
+    number: "1.2",
+    title: "Service Description",
+    intro:
+        "PYROSFIT is a digital fitness platform for routine tracking (Pyros Streak) and community management designed to promote healthy lifestyle habits. Services include training plans, activity logging tools, and interactive user features.",
+  ),
+  LegalSection(
+    id: "exencion-medica",
+    number: "1.3",
+    title: "Medical Disclaimer",
+    isWarning: true,
+    subsections: [
+      LegalSubSection(
+        subtitle: "We are not medical professionals",
+        text:
+            "The content, routines, and tools provided by PYROSFIT are exclusively for informational and motivational purposes. They do not constitute medical advice, diagnosis, or professional treatment.",
+      ),
+      LegalSubSection(
+        subtitle: "Prior consultation",
+        text:
+            "You must consult a physician or healthcare professional before starting any exercise program, high-intensity routine, or dietary changes, especially if you have pre-existing medical conditions.",
+      ),
+      LegalSubSection(
+        subtitle: "User risk",
+        text:
+            "Using PYROSFIT training routines is at your own risk. PYROSFIT, its creators, and developers assume no liability for injuries, physical harm, or damages resulting from performing the exercises shown in the app.",
+      ),
+    ],
+  ),
+  LegalSection(
+    id: "cuentas-seguridad",
+    number: "1.4",
+    title: "User Accounts and Security",
+    bullets: [
+      "To access the core features of the app, you must create a user account providing accurate and up-to-date information.",
+      "You are solely responsible for maintaining the confidentiality of your credentials and for all activities occurring under your account.",
+      "PYROSFIT reserves the right to suspend or terminate accounts that violate community guidelines or engage in fraudulent use.",
+    ],
+  ),
+  LegalSection(
+    id: "propiedad-intelectual",
+    number: "1.5",
+    title: "Intellectual Property",
+    intro:
+        "All content available on PYROSFIT (including, without limitation, the P+F logo, typography, interface designs, text, graphics, icons, and source code) is the exclusive property of PYROSFIT and is protected by intellectual property laws. Unauthorized reproduction, distribution, modification, or commercial use of any brand element without prior written consent is prohibited.",
+  ),
+  LegalSection(
+    id: "conducta-comunidad",
+    number: "1.6",
+    title: 'Community Conduct ("Gente Fit")',
+    intro:
+        'We foster an environment of respect, motivation, and mutual support. Publishing or transmitting offensive, discriminatory, harassing, or inappropriate content within the app’s community features, as well as attempting to compromise platform security, is strictly prohibited.',
+  ),
+];
+
+const List<LegalSection> privacyPolicySectionsEn = [
+  LegalSection(
+    id: "informacion-recopilada",
+    number: "2.1",
+    title: "Information We Collect",
+    bullets: [
+      "Registration Data: Username, email address, and password required to create and secure your account on the platform.",
+      "Physical Activity & Progress Data: Completed routine history, streak records (Pyros Streak), training statistics, and personal preferences entered in the app.",
+      "Technical Information: Mobile device data, IP address, operating system, and error logs collected automatically to ensure the technical operation of the service.",
+    ],
+  ),
+  LegalSection(
+    id: "uso-informacion",
+    number: "2.2",
+    title: "Use of Information",
+    intro: "We use the collected information strictly to:",
+    bullets: [
+      "Provide, maintain, and improve app features and training routines.",
+      "Personalize your experience on the platform and accurately track your physical progress and streaks.",
+      "Send important service notifications, app updates, or motivational reminders.",
+    ],
+  ),
+  LegalSection(
+    id: "seguridad-datos",
+    number: "2.3",
+    title: "Data Protection and Security",
+    intro:
+        "We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. Your data is never sold, rented, or shared with third parties for commercial or advertising purposes.",
+  ),
+  LegalSection(
+    id: "derechos-usuario",
+    number: "2.4",
+    title: "User Rights",
+    intro:
+        "You can access, update, or request the deletion of your account and personal data at any time from the app settings or by submitting a direct request to our support team.",
+  ),
+  LegalSection(
+    id: "contacto-legal",
+    number: "2.5",
+    title: "Contact",
+    intro:
+        "If you have any questions, concerns, or inquiries about our Terms and Conditions or this Privacy Policy, you can contact us at any time through our official support email: soporte@pyrosfit.com",
+  ),
+];
+
+List<LegalSection> getTermsOfUseSections(String langCode) =>
+    langCode == 'es' ? termsOfUseSections : termsOfUseSectionsEn;
+
+List<LegalSection> getPrivacyPolicySections(String langCode) =>
+    langCode == 'es' ? privacyPolicySections : privacyPolicySectionsEn;

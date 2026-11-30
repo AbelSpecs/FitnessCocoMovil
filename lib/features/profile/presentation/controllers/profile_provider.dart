@@ -8,6 +8,7 @@ import 'package:pyrosfitmovil/core/services/user_service.dart';
 import 'package:pyrosfitmovil/core/services/student_service.dart';
 import 'package:pyrosfitmovil/core/services/coach_service.dart';
 import 'package:pyrosfitmovil/core/services/general_service.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 import 'package:logger/logger.dart';
 
 final logger = Logger();
@@ -228,12 +229,7 @@ class ProfileProvider extends ChangeNotifier {
         _initEditingValues();
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showGenericErrorSnackBar();
       logger.e("Error fetching profile: $e");
     } finally {
       _isLoading = false;
@@ -477,18 +473,41 @@ class ProfileProvider extends ChangeNotifier {
       _isEditing = false;
       return true;
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        SnackBar(
-          content: Text('Error al guardar datos: ${e.toString().replaceAll("Exception:", "").trim()}'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showSaveErrorSnackBar(e.toString().replaceAll("Exception:", "").trim());
       logger.e("Error saving student profile: $e");
       return false;
     } finally {
       _isSaving = false;
       notifyListeners();
     }
+  }
+
+  void _showGenericErrorSnackBar() {
+    final ctx = scaffoldMessengerKey.currentContext;
+    final msg = ctx != null
+        ? AppLocalizations.of(ctx)?.commonGenericRetryError ??
+            'Ocurrió un error, por favor intenta de nuevo.'
+        : 'Ocurrió un error, por favor intenta de nuevo.';
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: Colors.red,
+      ),
+    );
+  }
+
+  void _showSaveErrorSnackBar(String detail) {
+    final ctx = scaffoldMessengerKey.currentContext;
+    final msg = ctx != null
+        ? AppLocalizations.of(ctx)?.profileSaveErrorDetail(detail) ??
+            'Error al guardar datos: $detail'
+        : 'Error al guardar datos: $detail';
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: Colors.red,
+      ),
+    );
   }
 
   Future<bool> saveCoachProfile() async {

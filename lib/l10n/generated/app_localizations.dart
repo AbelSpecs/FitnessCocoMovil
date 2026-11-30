@@ -3812,6 +3812,864 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Rutina actualizada exitosamente'**
   String get routineFormUpdatedSuccess;
+
+  /// No description provided for @legalDocTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Documentación Legal'**
+  String get legalDocTitle;
+
+  /// No description provided for @legalOfficialBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'DOCUMENTACIÓN OFICIAL'**
+  String get legalOfficialBadge;
+
+  /// No description provided for @legalEffectiveDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigencia: Agosto 2026'**
+  String get legalEffectiveDateLabel;
+
+  /// No description provided for @legalEffectiveDateFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigencia: Agosto de 2026'**
+  String get legalEffectiveDateFull;
+
+  /// No description provided for @legalHeaderTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Términos, Privacidad & Exención Médica'**
+  String get legalHeaderTitle;
+
+  /// No description provided for @legalHeaderSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Regulaciones de acceso, deberes de usuario, exención de responsabilidad de salud y protección de datos para nuestra comunidad Gente Fit.'**
+  String get legalHeaderSubtitle;
+
+  /// No description provided for @legalTabTerms.
+  ///
+  /// In es, this message translates to:
+  /// **'1. Términos de Uso'**
+  String get legalTabTerms;
+
+  /// No description provided for @legalTabPrivacyFull.
+  ///
+  /// In es, this message translates to:
+  /// **'2. Política de Privacidad'**
+  String get legalTabPrivacyFull;
+
+  /// No description provided for @legalTabPrivacyShort.
+  ///
+  /// In es, this message translates to:
+  /// **'2. Privacidad'**
+  String get legalTabPrivacyShort;
+
+  /// No description provided for @legalDialogIntroTerms.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienvenido a PYROSFIT. Estos Términos y Condiciones regulan el acceso y uso de nuestra aplicación móvil para nuestra comunidad de Gente Fit.'**
+  String get legalDialogIntroTerms;
+
+  /// No description provided for @legalDialogIntroPrivacy.
+  ///
+  /// In es, this message translates to:
+  /// **'En PYROSFIT, valoramos profundamente la privacidad de nuestra comunidad. Esta política describe cómo recopilamos, usamos y protegemos tu información.'**
+  String get legalDialogIntroPrivacy;
+
+  /// No description provided for @legalFullPageButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Página completa'**
+  String get legalFullPageButton;
+
+  /// No description provided for @legalAcceptButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get legalAcceptButton;
+
+  /// No description provided for @legalSupportCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dudas o consultas legales?'**
+  String get legalSupportCardTitle;
+
+  /// No description provided for @legalSupportCardEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Escríbenos a {email}'**
+  String legalSupportCardEmail(String email);
+
+  /// No description provided for @legalFooterCopyright.
+  ///
+  /// In es, this message translates to:
+  /// **'© {year} PyrosFit by GeekSolutions. Todos los derechos reservados.'**
+  String legalFooterCopyright(int year);
+
+  /// No description provided for @legalMedicalTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'1.3 Exención de Responsabilidad Médica'**
+  String get legalMedicalTitle;
+
+  /// No description provided for @legalMedicalImportantBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'IMPORTANTE'**
+  String get legalMedicalImportantBadge;
+
+  /// No description provided for @legalMedicalNotDoctorsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'No somos profesionales médicos: '**
+  String get legalMedicalNotDoctorsLabel;
+
+  /// No description provided for @legalMedicalNotDoctorsBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El contenido, rutinas y herramientas de PYROSFIT tienen fines informativos y motivacionales. No constituyen asesoramiento médico, diagnóstico o tratamiento.'**
+  String get legalMedicalNotDoctorsBody;
+
+  /// No description provided for @legalMedicalConsultLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta previa: '**
+  String get legalMedicalConsultLabel;
+
+  /// No description provided for @legalMedicalConsultBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes consultar a un médico antes de iniciar programas de entrenamiento o cambios en tu dieta, especialmente si tienes condiciones preexistentes.'**
+  String get legalMedicalConsultBody;
+
+  /// No description provided for @legalMedicalUserRiskLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Riesgo del usuario: '**
+  String get legalMedicalUserRiskLabel;
+
+  /// No description provided for @legalMedicalUserRiskBody.
+  ///
+  /// In es, this message translates to:
+  /// **'La práctica de las rutinas se realiza bajo tu propia cuenta y riesgo. PYROSFIT no asume responsabilidad por lesiones derivadas de los ejercicios.'**
+  String get legalMedicalUserRiskBody;
+
+  /// No description provided for @releaseNotesScreenTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'HISTORIAL DE NOVEDADES'**
+  String get releaseNotesScreenTitle;
+
+  /// No description provided for @releaseNotesCurrentBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'ACTUAL'**
+  String get releaseNotesCurrentBadge;
+
+  /// No description provided for @releaseNotesWhatsNewHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'NOVEDADES'**
+  String get releaseNotesWhatsNewHeader;
+
+  /// No description provided for @releaseNotesGotItTrain.
+  ///
+  /// In es, this message translates to:
+  /// **'¡ENTENDIDO, A ENTRENAR!'**
+  String get releaseNotesGotItTrain;
+
+  /// No description provided for @releaseTypeFeature.
+  ///
+  /// In es, this message translates to:
+  /// **'NUEVO'**
+  String get releaseTypeFeature;
+
+  /// No description provided for @releaseTypeImprovement.
+  ///
+  /// In es, this message translates to:
+  /// **'MEJORA'**
+  String get releaseTypeImprovement;
+
+  /// No description provided for @releaseTypeFix.
+  ///
+  /// In es, this message translates to:
+  /// **'CORRECCIÓN'**
+  String get releaseTypeFix;
+
+  /// No description provided for @releaseTypeUi.
+  ///
+  /// In es, this message translates to:
+  /// **'DISEÑO'**
+  String get releaseTypeUi;
+
+  /// No description provided for @releaseTypePerformance.
+  ///
+  /// In es, this message translates to:
+  /// **'RENDIMIENTO'**
+  String get releaseTypePerformance;
+
+  /// No description provided for @releaseAudienceAll.
+  ///
+  /// In es, this message translates to:
+  /// **'TODOS'**
+  String get releaseAudienceAll;
+
+  /// No description provided for @releaseAudienceStudent.
+  ///
+  /// In es, this message translates to:
+  /// **'CLIENTE'**
+  String get releaseAudienceStudent;
+
+  /// No description provided for @releaseAudienceCoach.
+  ///
+  /// In es, this message translates to:
+  /// **'COACH'**
+  String get releaseAudienceCoach;
+
+  /// No description provided for @profileUnauthorized.
+  ///
+  /// In es, this message translates to:
+  /// **'No autorizado'**
+  String get profileUnauthorized;
+
+  /// No description provided for @profileAppBarTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PERFIL'**
+  String get profileAppBarTitle;
+
+  /// No description provided for @profileMyStudents.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis Alumnos'**
+  String get profileMyStudents;
+
+  /// No description provided for @profileCoachDefaultName.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenador'**
+  String get profileCoachDefaultName;
+
+  /// No description provided for @profileCoachDefaultBio.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrena con propósito. Progresa sin excusas.'**
+  String get profileCoachDefaultBio;
+
+  /// No description provided for @profileTourCoachHeroTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Identidad y Portada'**
+  String get profileTourCoachHeroTitle;
+
+  /// No description provided for @profileTourCoachHeroDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Personaliza tu portada, foto de perfil y lema público visible para todos tus alumnos.'**
+  String get profileTourCoachHeroDesc;
+
+  /// No description provided for @profileTourCoachKpisTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas de Impacto'**
+  String get profileTourCoachKpisTitle;
+
+  /// No description provided for @profileTourCoachKpisDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Supervisa de un vistazo el total de alumnos asignados, alumnos activos y aquellos que necesitan seguimiento prioritario.'**
+  String get profileTourCoachKpisDesc;
+
+  /// No description provided for @profileTourCoachTabsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Herramientas de Coach'**
+  String get profileTourCoachTabsTitle;
+
+  /// No description provided for @profileTourCoachTabsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Accede a tu enlace y código QR de invitación rápida, información de marca deportiva y detalles de tu cuenta.'**
+  String get profileTourCoachTabsDesc;
+
+  /// No description provided for @profileTabMyBrand.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi Marca'**
+  String get profileTabMyBrand;
+
+  /// No description provided for @profileTabLinkQr.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace & QR'**
+  String get profileTabLinkQr;
+
+  /// No description provided for @profileTabAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get profileTabAccount;
+
+  /// No description provided for @profileTabMetrics.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas'**
+  String get profileTabMetrics;
+
+  /// No description provided for @profileTabGoals.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivos'**
+  String get profileTabGoals;
+
+  /// No description provided for @profileCoachBannerPlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'PORTADA DE ENTRENADOR'**
+  String get profileCoachBannerPlaceholder;
+
+  /// No description provided for @profileChangeCover.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar portada'**
+  String get profileChangeCover;
+
+  /// No description provided for @profileUploadCover.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir portada'**
+  String get profileUploadCover;
+
+  /// No description provided for @profileCertifiedCoachBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'COACH CERTIFICADO'**
+  String get profileCertifiedCoachBadge;
+
+  /// No description provided for @profileCancelEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar edición'**
+  String get profileCancelEdit;
+
+  /// No description provided for @profileEditProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Perfil'**
+  String get profileEditProfile;
+
+  /// No description provided for @profileAboutMyBrand.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobre mi marca'**
+  String get profileAboutMyBrand;
+
+  /// No description provided for @profileEditingInfoBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Editando información'**
+  String get profileEditingInfoBadge;
+
+  /// No description provided for @profileSloganBioLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'ESLOGAN / BIOGRAFÍA'**
+  String get profileSloganBioLabel;
+
+  /// No description provided for @profileNoBioRecorded.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin eslogan o biografía registrada.'**
+  String get profileNoBioRecorded;
+
+  /// No description provided for @profileCertificationsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'CERTIFICACIONES'**
+  String get profileCertificationsLabel;
+
+  /// No description provided for @profileNoCertifications.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin certificaciones registradas.'**
+  String get profileNoCertifications;
+
+  /// No description provided for @profileSubStatSessionsWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesiones/sem'**
+  String get profileSubStatSessionsWeek;
+
+  /// No description provided for @profileSubStatRetention.
+  ///
+  /// In es, this message translates to:
+  /// **'Retención'**
+  String get profileSubStatRetention;
+
+  /// No description provided for @profileSubStatAvgStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha media'**
+  String get profileSubStatAvgStreak;
+
+  /// No description provided for @profileBioHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: Entrena con propósito. Progresa sin excusas.'**
+  String get profileBioHint;
+
+  /// No description provided for @profileCertificationsEditLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'CERTIFICACIONES (SEPARADAS POR COMA)'**
+  String get profileCertificationsEditLabel;
+
+  /// No description provided for @profileCertificationsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Personal Trainer, Nutrición deportiva, Crossfit L1'**
+  String get profileCertificationsHint;
+
+  /// No description provided for @profileTagPreviewLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'VISTA PREVIA DE ETIQUETAS:'**
+  String get profileTagPreviewLabel;
+
+  /// No description provided for @profileYearsExperienceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'AÑOS DE EXPERIENCIA'**
+  String get profileYearsExperienceLabel;
+
+  /// No description provided for @profileYearsExperienceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 5'**
+  String get profileYearsExperienceHint;
+
+  /// No description provided for @profileYearsExperienceHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Años de trayectoria ejerciendo como entrenador.'**
+  String get profileYearsExperienceHelper;
+
+  /// No description provided for @profileAccessCodeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Código de acceso'**
+  String get profileAccessCodeTitle;
+
+  /// No description provided for @profileGeneratingQr.
+  ///
+  /// In es, this message translates to:
+  /// **'Generando QR...'**
+  String get profileGeneratingQr;
+
+  /// No description provided for @profileQrInstructions.
+  ///
+  /// In es, this message translates to:
+  /// **'Muéstrale el QR a tus alumnos o comparte el enlace directo para que se unan a tu equipo.'**
+  String get profileQrInstructions;
+
+  /// No description provided for @profileLinkCopiedButton.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Enlace copiado!'**
+  String get profileLinkCopiedButton;
+
+  /// No description provided for @profileCopyRegisterLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar enlace de registro'**
+  String get profileCopyRegisterLink;
+
+  /// No description provided for @profileTourStudentHeroTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus Indicadores Clave'**
+  String get profileTourStudentHeroTitle;
+
+  /// No description provided for @profileTourStudentHeroDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta rápida de tu Edad, Peso, Estatura (en m y cm) e IMC clasificado con semáforo de salud.'**
+  String get profileTourStudentHeroDesc;
+
+  /// No description provided for @profileDefaultUserName.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get profileDefaultUserName;
+
+  /// No description provided for @profileStatAge.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get profileStatAge;
+
+  /// No description provided for @profileStatWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get profileStatWeight;
+
+  /// No description provided for @profileStatHeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Altura'**
+  String get profileStatHeight;
+
+  /// No description provided for @profileStatBmi.
+  ///
+  /// In es, this message translates to:
+  /// **'IMC'**
+  String get profileStatBmi;
+
+  /// No description provided for @profileTourUpdateMeasuresTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualiza tus Medidas'**
+  String get profileTourUpdateMeasuresTitle;
+
+  /// No description provided for @profileTourUpdateMeasuresDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca aquí para registrar nuevos pesajes, ajustar tu estatura o cambiar tu nivel de actividad física.'**
+  String get profileTourUpdateMeasuresDesc;
+
+  /// No description provided for @profileBodyCompHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPOSICIÓN CORPORAL & BIOMETRÍA'**
+  String get profileBodyCompHeader;
+
+  /// No description provided for @profileBodyCompSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas antropométricas y estimaciones metabólicas'**
+  String get profileBodyCompSubtitle;
+
+  /// No description provided for @profileTourBodyCompTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Composición Corporal'**
+  String get profileTourBodyCompTitle;
+
+  /// No description provided for @profileTourBodyCompDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa tu peso, altura con equivalencia métrica, % de grasa e IMC clasificado por los rangos de la OMS.'**
+  String get profileTourBodyCompDesc;
+
+  /// No description provided for @profileBaseMetricsHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'MÉTRICAS BASE'**
+  String get profileBaseMetricsHeader;
+
+  /// No description provided for @profileEquivalentTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Equivale a {value}'**
+  String profileEquivalentTo(String value);
+
+  /// No description provided for @profileBodyFatPercentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'% DE GRASA'**
+  String get profileBodyFatPercentLabel;
+
+  /// No description provided for @profileTourMetabolismTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Metabolismo & Gasto Diario'**
+  String get profileTourMetabolismTitle;
+
+  /// No description provided for @profileTourMetabolismDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Descubre cuántos kilos son de masa magra vs grasa, las calorías que quemas en reposo (TMB) y tu gasto diario total (TDEE).'**
+  String get profileTourMetabolismDesc;
+
+  /// No description provided for @profileMassDistributionHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'DISTRIBUCIÓN DE MASA ESTIMADA'**
+  String get profileMassDistributionHeader;
+
+  /// No description provided for @profileFatFreeSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} libre de grasa'**
+  String profileFatFreeSubtitle(String percent);
+
+  /// No description provided for @profileBodyFatSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} grasa corporal'**
+  String profileBodyFatSubtitle(String percent);
+
+  /// No description provided for @profileMetabolismHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'METABOLISMO & GASTO ENERGÉTICO'**
+  String get profileMetabolismHeader;
+
+  /// No description provided for @profileBmrSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto calórico en reposo'**
+  String get profileBmrSubtitle;
+
+  /// No description provided for @profileTdeeSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantenimiento con actividad'**
+  String get profileTdeeSubtitle;
+
+  /// No description provided for @profileHealthyWeightHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'PESO SALUDABLE ESTIMADO (OMS)'**
+  String get profileHealthyWeightHeader;
+
+  /// No description provided for @profileHealthyWeightDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Rango recomendado según IMC normopeso (18.5 - 24.9) para tu estatura.'**
+  String get profileHealthyWeightDesc;
+
+  /// No description provided for @profileHabitsHealthHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'HÁBITOS & ANTECEDENTES DE SALUD'**
+  String get profileHabitsHealthHeader;
+
+  /// No description provided for @profileHabitsHealthSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Información clínica para entrenar con seguridad'**
+  String get profileHabitsHealthSubtitle;
+
+  /// No description provided for @profileRegisteredMedicalCondition.
+  ///
+  /// In es, this message translates to:
+  /// **'Condición Médica Registrada:'**
+  String get profileRegisteredMedicalCondition;
+
+  /// No description provided for @profileGeneralNotesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas Generales:'**
+  String get profileGeneralNotesLabel;
+
+  /// No description provided for @profileNoRestrictiveConditions.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin condiciones médicas ni alergias restrictivas registradas.'**
+  String get profileNoRestrictiveConditions;
+
+  /// No description provided for @profileUpdateDataTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar Datos & Biometría'**
+  String get profileUpdateDataTitle;
+
+  /// No description provided for @profileUpdateDataSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El IMC y métricas metabólicas se recalcularán al guardar.'**
+  String get profileUpdateDataSubtitle;
+
+  /// No description provided for @profileHeightFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Altura (cm o m - ej. 175 o 1.75)'**
+  String get profileHeightFieldLabel;
+
+  /// No description provided for @profileBodyFatFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'% de grasa'**
+  String get profileBodyFatFieldLabel;
+
+  /// No description provided for @profileActivityFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel de actividad (sedentary, light, moderate, active, very_active)'**
+  String get profileActivityFieldLabel;
+
+  /// No description provided for @profileMedicalConditionsFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones médicas'**
+  String get profileMedicalConditionsFieldLabel;
+
+  /// No description provided for @profileAllergiesFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Alergias'**
+  String get profileAllergiesFieldLabel;
+
+  /// No description provided for @profileExperienceFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Experiencia'**
+  String get profileExperienceFieldLabel;
+
+  /// No description provided for @profileNotesFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get profileNotesFieldLabel;
+
+  /// No description provided for @profileChangesSavedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambios guardados con éxito'**
+  String get profileChangesSavedSuccess;
+
+  /// No description provided for @profileSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar los datos'**
+  String get profileSaveError;
+
+  /// No description provided for @profileSaveErrorDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar datos: {detail}'**
+  String profileSaveErrorDetail(String detail);
+
+  /// No description provided for @profileCoachKpiStudents.
+  ///
+  /// In es, this message translates to:
+  /// **'Alumnos'**
+  String get profileCoachKpiStudents;
+
+  /// No description provided for @profileCoachKpiRoutines.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutinas'**
+  String get profileCoachKpiRoutines;
+
+  /// No description provided for @profileCoachKpiRating.
+  ///
+  /// In es, this message translates to:
+  /// **'Rating'**
+  String get profileCoachKpiRating;
+
+  /// No description provided for @profileCoachKpiExp.
+  ///
+  /// In es, this message translates to:
+  /// **'Exp.'**
+  String get profileCoachKpiExp;
+
+  /// No description provided for @profileYearsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 año} other{{count} años}}'**
+  String profileYearsCount(int count);
+
+  /// No description provided for @profilePhotoSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de Perfil'**
+  String get profilePhotoSheetTitle;
+
+  /// No description provided for @profileChooseGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir de la galería'**
+  String get profileChooseGallery;
+
+  /// No description provided for @profileTakePhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Tomar foto con la cámara'**
+  String get profileTakePhoto;
+
+  /// No description provided for @profileDeleteCurrentPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar foto actual'**
+  String get profileDeleteCurrentPhoto;
+
+  /// No description provided for @profileSavingPhotoCloud.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando foto en la nube...'**
+  String get profileSavingPhotoCloud;
+
+  /// No description provided for @profilePhotoUpdatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Foto de perfil actualizada con éxito!'**
+  String get profilePhotoUpdatedSuccess;
+
+  /// No description provided for @profilePhotoUploadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo subir la foto de perfil. Intenta nuevamente.'**
+  String get profilePhotoUploadError;
+
+  /// No description provided for @profilePhotoDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de perfil eliminada'**
+  String get profilePhotoDeleted;
+
+  /// No description provided for @profilePhotoDeleteError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al eliminar la foto de perfil'**
+  String get profilePhotoDeleteError;
+
+  /// No description provided for @profileBannerSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen de Portada / Banner'**
+  String get profileBannerSheetTitle;
+
+  /// No description provided for @profileSavingBannerCloud.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando banner en la nube...'**
+  String get profileSavingBannerCloud;
+
+  /// No description provided for @profileBannerUpdatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Banner actualizado con éxito!'**
+  String get profileBannerUpdatedSuccess;
+
+  /// No description provided for @profileBannerUploadError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al subir banner: {error}'**
+  String profileBannerUploadError(String error);
+
+  /// No description provided for @profileRemovingBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminando banner...'**
+  String get profileRemovingBanner;
+
+  /// No description provided for @profileBannerRemovedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Banner eliminado correctamente'**
+  String get profileBannerRemovedSuccess;
+
+  /// No description provided for @profileBannerRemoveError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al eliminar el banner'**
+  String get profileBannerRemoveError;
 }
 
 class _AppLocalizationsDelegate

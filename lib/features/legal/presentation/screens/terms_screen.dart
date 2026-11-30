@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pyrosfitmovil/core/constants/legal_constants.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/legal/medical_disclaimer_card.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
@@ -124,14 +125,18 @@ class _TermsScreenState extends State<TermsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final activeSections = _selectedTabIndex == 0 ? termsOfUseSections : privacyPolicySections;
+    final l10n = context.l10n;
+    final langCode = Localizations.localeOf(context).languageCode;
+    final activeSections = _selectedTabIndex == 0
+        ? getTermsOfUseSections(langCode)
+        : getPrivacyPolicySections(langCode);
 
     return Scaffold(
       backgroundColor: const Color(0xFF09090B),
       appBar: AppBar(
-        title: const Text(
-          'Documentación Legal',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        title: Text(
+          l10n.legalDocTitle,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -169,9 +174,9 @@ class _TermsScreenState extends State<TermsScreen> {
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(color: AppTheme.primary.withValues(alpha: 0.4)),
                           ),
-                          child: const Text(
-                            'DOCUMENTACIÓN OFICIAL',
-                            style: TextStyle(
+                          child: Text(
+                            l10n.legalOfficialBadge,
+                            style: const TextStyle(
                               color: AppTheme.primaryGlow,
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
@@ -179,16 +184,16 @@ class _TermsScreenState extends State<TermsScreen> {
                             ),
                           ),
                         ),
-                        const Text(
-                          'Vigencia: Agosto 2026',
-                          style: TextStyle(color: Colors.grey, fontSize: 10),
+                        Text(
+                          l10n.legalEffectiveDateLabel,
+                          style: const TextStyle(color: Colors.grey, fontSize: 10),
                         ),
                       ],
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Términos, Privacidad & Exención Médica',
-                      style: TextStyle(
+                    Text(
+                      l10n.legalHeaderTitle,
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
@@ -196,9 +201,9 @@ class _TermsScreenState extends State<TermsScreen> {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Regulaciones de acceso, deberes de usuario, exención de responsabilidad de salud y protección de datos para nuestra comunidad Gente Fit.',
-                      style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.3),
+                    Text(
+                      l10n.legalHeaderSubtitle,
+                      style: const TextStyle(color: Colors.white70, fontSize: 12, height: 1.3),
                     ),
                   ],
                 ),
@@ -241,7 +246,7 @@ class _TermsScreenState extends State<TermsScreen> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                '1. Términos de Uso',
+                                l10n.legalTabTerms,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: _selectedTabIndex == 0 ? FontWeight.bold : FontWeight.normal,
@@ -278,7 +283,7 @@ class _TermsScreenState extends State<TermsScreen> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                '2. Política de Privacidad',
+                                l10n.legalTabPrivacyFull,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: _selectedTabIndex == 1 ? FontWeight.bold : FontWeight.normal,
@@ -318,18 +323,18 @@ class _TermsScreenState extends State<TermsScreen> {
                       child: const Icon(Icons.mail_outline_rounded, color: AppTheme.primaryGlow, size: 20),
                     ),
                     const SizedBox(width: 14),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '¿Dudas o consultas legales?',
-                            style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                            l10n.legalSupportCardTitle,
+                            style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
                           ),
-                          SizedBox(height: 2),
+                          const SizedBox(height: 2),
                           Text(
-                            'Escríbenos a soporte@pyrosfit.com',
-                            style: TextStyle(color: AppTheme.primaryGlow, fontSize: 11),
+                            l10n.legalSupportCardEmail(LegalMetadata.supportEmail),
+                            style: const TextStyle(color: AppTheme.primaryGlow, fontSize: 11),
                           ),
                         ],
                       ),
@@ -341,7 +346,7 @@ class _TermsScreenState extends State<TermsScreen> {
               // Footer
               Center(
                 child: Text(
-                  '© ${DateTime.now().year} PyrosFit by GeekSolutions. Todos los derechos reservados.',
+                  l10n.legalFooterCopyright(DateTime.now().year),
                   style: const TextStyle(color: Colors.white38, fontSize: 10),
                   textAlign: TextAlign.center,
                 ),

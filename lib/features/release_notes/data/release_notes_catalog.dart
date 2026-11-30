@@ -215,6 +215,219 @@ class ReleaseNotesCatalog {
   /// Obtiene la lista completa de todas las versiones registradas.
   static List<ReleaseNote> get allReleases => List.unmodifiable(_releases);
 
+  /// Versión en inglés del catálogo histórico de novedades.
+  static final List<ReleaseNote> _releasesEn = [
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 17,
+      releaseDate: DateTime(2026, 11, 25),
+      title: 'Profile editing field updates',
+      subtitle: '',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Fixed profile field editing bug',
+          description:
+              'Fixed a bug that prevented editing certain fields in the user profile.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.build_circle_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 16,
+      releaseDate: DateTime(2026, 11, 16),
+      title: 'Fixed YouTube video upload bug',
+      subtitle: '',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Fixed video attachment bug',
+          description:
+              'Fixed an issue that prevented attaching a video or YouTube link when creating an exercise.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.build_circle_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 15,
+      releaseDate: DateTime(2026, 11, 15),
+      title: 'Account Deletion, Tickets & Suggestions, Payments',
+      subtitle: '',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Added account and data deletion option',
+          description: 'Delete account button added in Profile.',
+          type: ReleaseItemType.improvement,
+          audience: TargetAudience.all,
+          icon: Icons.trending_up,
+        ),
+        const ReleaseItem(
+          title: 'Added bug report and feedback section',
+          description: 'Feedback & support button added in Profile.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.auto_awesome,
+        ),
+        const ReleaseItem(
+          title: 'Payment inquiries and history',
+          description: '',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.auto_awesome,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 13,
+      releaseDate: DateTime(2026, 11, 10),
+      title: 'Anthropometric Data & Onboarding',
+      subtitle: '',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Added extra anthropometric metrics in user profile',
+          description: 'Additional body composition and metabolic metrics in Profile.',
+          type: ReleaseItemType.improvement,
+          audience: TargetAudience.all,
+          icon: Icons.trending_up,
+        ),
+        const ReleaseItem(
+          title: 'Added interactive tutorial and onboarding',
+          description: '',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.auto_awesome,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 12,
+      releaseDate: DateTime(2026, 10, 30),
+      title: 'Fixed bug on iOS devices',
+      subtitle: 'Resolved an issue that prevented notifications on iOS devices.',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Notifications now available on iOS devices',
+          description: 'Push notifications on iPhone are now fully functional.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.build_circle_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 8,
+      releaseDate: DateTime(2026, 10, 21),
+      title: "What's New & Notifications!",
+      subtitle: 'User experience improvements and new tools for coaches.',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: "What's New feed",
+          description:
+              'View the latest updates and improvements released in the app.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.auto_awesome,
+        ),
+        const ReleaseItem(
+          title: 'Routine creation reminder for coaches',
+          description:
+              'Coaches now receive automatic reminders to prepare their clients’ routines on time.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.coach,
+          icon: Icons.notifications_active_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 7,
+      releaseDate: DateTime(2026, 2, 20),
+      title: 'Welcome to the new PyrosFit!',
+      subtitle: 'The ultimate platform to take your training to the next level.',
+      isMajor: true,
+      items: [
+        const ReleaseItem(
+          title: 'Interactive weekly and daily routines',
+          description:
+              'View your assigned exercises day by day with sets, reps, rest times, and coach notes.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.fitness_center,
+        ),
+        const ReleaseItem(
+          title: 'Technique video player',
+          description:
+              'Learn proper exercise form right inside the app with HD videos.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.play_circle_fill_outlined,
+        ),
+        const ReleaseItem(
+          title: 'Streak & Discipline System',
+          description:
+              'Log consecutive workouts and keep your daily streak flame burning.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.student,
+          icon: Icons.local_fire_department,
+        ),
+        const ReleaseItem(
+          title: 'Live Podium & Leaderboard',
+          description:
+              'Compete in a friendly way with your gym peers based on consistency and points.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.emoji_events_outlined,
+        ),
+        const ReleaseItem(
+          title: 'Quick QR Code linking',
+          description:
+              'Connect instantly with your coach by scanning their exclusive QR code from the app.',
+          type: ReleaseItemType.improvement,
+          audience: TargetAudience.student,
+          icon: Icons.qr_code_scanner,
+        ),
+        const ReleaseItem(
+          title: 'High-performance dark interface',
+          description:
+              'Design fully optimized for gym workouts with a sleek aesthetic and dark mode.',
+          type: ReleaseItemType.ui,
+          audience: TargetAudience.all,
+          icon: Icons.dark_mode_outlined,
+        ),
+      ],
+    ),
+  ];
+
+  /// Obtiene la lista completa de versiones localizada según el código de idioma.
+  static List<ReleaseNote> allReleasesForLocale(String langCode) =>
+      List.unmodifiable(langCode == 'es' ? _releases : _releasesEn);
+
+  /// Obtiene la nota de lanzamiento más reciente localizada según el idioma.
+  static ReleaseNote latestReleaseForLocale(String langCode) =>
+      langCode == 'es' ? _releases.first : _releasesEn.first;
+
+  /// Devuelve la versión traducida de [note] si existe en el catálogo para [langCode].
+  static ReleaseNote localizeRelease(ReleaseNote note, String langCode) {
+    if (langCode == 'es') return note;
+    return _releasesEn
+            .where((r) => r.fullVersion == note.fullVersion)
+            .firstOrNull ??
+        note;
+  }
+
   /// Obtiene la nota de lanzamiento más reciente.
   static ReleaseNote get latestRelease => _releases.first;
 

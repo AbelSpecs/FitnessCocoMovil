@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pyrosfitmovil/features/auth/data/models/user_auth_model.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 /// Clasificación de cada añadido o cambio en la versión
 enum ReleaseItemType {
@@ -26,6 +27,17 @@ extension TargetAudienceExtension on TargetAudience {
         return 'CLIENTE';
       case TargetAudience.coach:
         return 'COACH';
+    }
+  }
+
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case TargetAudience.all:
+        return l10n.releaseAudienceAll;
+      case TargetAudience.student:
+        return l10n.releaseAudienceStudent;
+      case TargetAudience.coach:
+        return l10n.releaseAudienceCoach;
     }
   }
 
@@ -75,6 +87,21 @@ extension ReleaseItemTypeExtension on ReleaseItemType {
         return 'DISEÑO';
       case ReleaseItemType.performance:
         return 'RENDIMIENTO';
+    }
+  }
+
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case ReleaseItemType.feature:
+        return l10n.releaseTypeFeature;
+      case ReleaseItemType.improvement:
+        return l10n.releaseTypeImprovement;
+      case ReleaseItemType.fix:
+        return l10n.releaseTypeFix;
+      case ReleaseItemType.ui:
+        return l10n.releaseTypeUi;
+      case ReleaseItemType.performance:
+        return l10n.releaseTypePerformance;
     }
   }
 

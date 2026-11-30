@@ -185,10 +185,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final authUser = context.select((AuthProvider p) => p.user);
     if (authUser == null) {
-      return const Scaffold(
-        body: Center(child: Text("No autorizado")),
+      return Scaffold(
+        body: Center(child: Text(l10n.profileUnauthorized)),
       );
     }
 
@@ -201,9 +202,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text(
-            'PERFIL',
-            style: TextStyle(
+          title: Text(
+            l10n.profileAppBarTitle,
+            style: const TextStyle(
               fontFamily: 'BebasNeue',
               fontSize: 26,
               letterSpacing: 2,
@@ -214,12 +215,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             if (isCoach)
               IconButton(
                 icon: const Icon(Icons.people_alt_outlined, color: AppTheme.primaryGlow),
-                tooltip: 'Mis Alumnos',
+                tooltip: l10n.profileMyStudents,
                 onPressed: () => context.go('/clientes'),
               ),
             IconButton(
               icon: const Icon(Icons.help_outline_rounded, color: AppTheme.primaryGlow),
-              tooltip: 'Ver tour interactivo',
+              tooltip: l10n.homeTooltipTour,
               onPressed: () {
                 if (ReleaseNotesService.instance.isWhatsNewShowing) return;
                 if (isCoach) {
@@ -294,6 +295,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // =========================================================================
 
   Widget _buildCoachProfile(BuildContext context, ProfileProvider provider, String? firstName) {
+    final l10n = context.l10n;
     final coachData = provider.coachData;
     final isVerified = coachData?['isVerified'] == true;
     final authUser = context.read<AuthProvider>().user;
@@ -308,11 +310,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             authUser?.bannerPictureKey);
 
     final String fullName =
-        '${firstName ?? "Entrenador"} ${provider.userData?['lastName'] ?? ''}'.trim();
+        '${firstName ?? l10n.profileCoachDefaultName} ${provider.userData?['lastName'] ?? ''}'.trim();
     final String initial = fullName.isNotEmpty ? fullName.substring(0, 1).toUpperCase() : 'C';
 
     final String bio = (provider.isEditing ? provider.editingBio : coachData?['bio']) ??
-        'Entrena con propósito. Progresa sin excusas.';
+        l10n.profileCoachDefaultBio;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -321,8 +323,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         PyrosShowcase(
           showcaseKey: _coachHeroTourKey,
           scope: 'profile_tour',
-          title: 'Identidad y Portada',
-          description: 'Personaliza tu portada, foto de perfil y lema público visible para todos tus alumnos.',
+          title: l10n.profileTourCoachHeroTitle,
+          description: l10n.profileTourCoachHeroDesc,
           child: _buildCoachHeroHeader(
             context,
             provider,
@@ -339,9 +341,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         PyrosShowcase(
           showcaseKey: _coachKpisTourKey,
           scope: 'profile_tour',
-          title: 'Métricas de Impacto',
-          description: 'Supervisa de un vistazo el total de alumnos asignados, alumnos activos y aquellos que necesitan seguimiento prioritario.',
-          child: _buildCoachKpisRow(provider),
+          title: l10n.profileTourCoachKpisTitle,
+          description: l10n.profileTourCoachKpisDesc,
+          child: _buildCoachKpisRow(context, provider),
         ),
         const SizedBox(height: 20),
 
@@ -350,10 +352,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           PyrosShowcase(
             showcaseKey: _coachTabsTourKey,
             scope: 'profile_tour',
-            title: 'Herramientas de Coach',
-            description: 'Accede a tu enlace y código QR de invitación rápida, información de marca deportiva y detalles de tu cuenta.',
+            title: l10n.profileTourCoachTabsTitle,
+            description: l10n.profileTourCoachTabsDesc,
             child: _buildMobileSegmentedTabs(
-              tabs: const ['Mi Marca', 'Enlace & QR', 'Cuenta'],
+              tabs: [l10n.profileTabMyBrand, l10n.profileTabLinkQr, l10n.profileTabAccount],
               selectedIndex: _coachSelectedTab,
               onTabSelected: (index) => setState(() => _coachSelectedTab = index),
             ),
@@ -386,6 +388,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String bio,
     required bool isVerified,
   }) {
+    final l10n = context.l10n;
     final hasBanner = bannerUrl != null && bannerUrl.trim().isNotEmpty;
 
     return Container(
@@ -436,7 +439,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'PORTADA DE ENTRENADOR',
+                              l10n.profileCoachBannerPlaceholder,
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
@@ -500,7 +503,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const Icon(Icons.camera_alt_rounded, size: 15, color: AppTheme.primaryGlow),
                               const SizedBox(width: 5),
                               Text(
-                                hasBanner ? 'Cambiar portada' : 'Subir portada',
+                                hasBanner ? l10n.profileChangeCover : l10n.profileUploadCover,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 11,
@@ -608,9 +611,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
                   ),
-                  child: const Text(
-                    'COACH CERTIFICADO',
-                    style: TextStyle(
+                  child: Text(
+                    l10n.profileCertifiedCoachBadge,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 2,
@@ -641,7 +644,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ? OutlinedButton.icon(
                               onPressed: () => provider.setEditing(false),
                               icon: const Icon(Icons.close_rounded, size: 16),
-                              label: const Text('Cancelar edición'),
+                              label: Text(l10n.profileCancelEdit),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Colors.white70,
                                 side: const BorderSide(color: AppTheme.border),
@@ -652,7 +655,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           : OutlinedButton.icon(
                               onPressed: () => provider.setEditing(true),
                               icon: const Icon(Icons.edit_rounded, size: 16, color: AppTheme.primaryGlow),
-                              label: const Text('Editar Perfil'),
+                              label: Text(l10n.profileEditProfile),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Colors.white,
                                 side: BorderSide(color: AppTheme.primary.withValues(alpha: 0.5)),
@@ -666,7 +669,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: ElevatedButton.icon(
                         onPressed: () => context.go('/clientes'),
                         icon: const Icon(Icons.people_alt_rounded, size: 16),
-                        label: const Text('Mis Alumnos'),
+                        label: Text(l10n.profileMyStudents),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.primary,
                           foregroundColor: Colors.white,
@@ -688,6 +691,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildCoachBrandCard(BuildContext context, ProfileProvider provider, String bio) {
+    final l10n = context.l10n;
     final certsRaw = provider.isEditing
         ? (provider.editingCertifications ?? '')
         : (provider.coachProfile?.certifications ??
@@ -713,13 +717,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.military_tech_rounded, color: AppTheme.primaryGlow, size: 22),
-                  SizedBox(width: 8),
+                  const Icon(Icons.military_tech_rounded, color: AppTheme.primaryGlow, size: 22),
+                  const SizedBox(width: 8),
                   Text(
-                    'Sobre mi marca',
-                    style: TextStyle(
+                    l10n.profileAboutMyBrand,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -735,9 +739,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
                   ),
-                  child: const Text(
-                    'Editando información',
-                    style: TextStyle(color: AppTheme.primaryGlow, fontSize: 10, fontWeight: FontWeight.bold),
+                  child: Text(
+                    l10n.profileEditingInfoBadge,
+                    style: const TextStyle(color: AppTheme.primaryGlow, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                 ),
             ],
@@ -746,9 +750,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           if (!provider.isEditing) ...[
             // View Mode
-            const Text(
-              'ESLOGAN / BIOGRAFÍA',
-              style: TextStyle(
+            Text(
+              l10n.profileSloganBioLabel,
+              style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -757,7 +761,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              bio.trim().isNotEmpty ? '"$bio"' : 'Sin eslogan o biografía registrada.',
+              bio.trim().isNotEmpty ? '"$bio"' : l10n.profileNoBioRecorded,
               style: TextStyle(
                 fontSize: 14,
                 color: bio.trim().isNotEmpty ? Colors.white : Colors.white38,
@@ -767,9 +771,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const SizedBox(height: 16),
 
-            const Text(
-              'CERTIFICACIONES',
-              style: TextStyle(
+            Text(
+              l10n.profileCertificationsLabel,
+              style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -778,9 +782,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const SizedBox(height: 8),
             if (certList.isEmpty)
-              const Text(
-                'Sin certificaciones registradas.',
-                style: TextStyle(
+              Text(
+                l10n.profileNoCertifications,
+                style: const TextStyle(
                   fontSize: 12,
                   color: Colors.white38,
                   fontStyle: FontStyle.italic,
@@ -818,19 +822,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _buildSubStat('Sesiones/sem', '${provider.coachSessionsPerWeek}'),
+                  _buildSubStat(l10n.profileSubStatSessionsWeek, '${provider.coachSessionsPerWeek}'),
                   _buildStatDivider(),
-                  _buildSubStat('Retención', '${provider.coachRetentionRate}%'),
+                  _buildSubStat(l10n.profileSubStatRetention, '${provider.coachRetentionRate}%'),
                   _buildStatDivider(),
-                  _buildSubStat('Racha media', '${provider.coachAverageStreak}d'),
+                  _buildSubStat(l10n.profileSubStatAvgStreak, '${provider.coachAverageStreak}d'),
                 ],
               ),
             ),
           ] else ...[
             // Edit Mode
-            const Text(
-              'ESLOGAN / BIOGRAFÍA',
-              style: TextStyle(
+            Text(
+              l10n.profileSloganBioLabel,
+              style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -844,7 +848,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               maxLines: 3,
               style: const TextStyle(color: Colors.white, fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Ej: Entrena con propósito. Progresa sin excusas.',
+                hintText: l10n.profileBioHint,
                 hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
                 filled: true,
                 fillColor: const Color(0xFF27272A).withValues(alpha: 0.6),
@@ -862,9 +866,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const SizedBox(height: 16),
 
-            const Text(
-              'CERTIFICACIONES (SEPARADAS POR COMA)',
-              style: TextStyle(
+            Text(
+              l10n.profileCertificationsEditLabel,
+              style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -877,7 +881,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onChanged: (v) => provider.updateCoachField('certifications', v),
               style: const TextStyle(color: Colors.white, fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Personal Trainer, Nutrición deportiva, Crossfit L1',
+                hintText: l10n.profileCertificationsHint,
                 hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
                 filled: true,
                 fillColor: const Color(0xFF27272A).withValues(alpha: 0.6),
@@ -897,9 +901,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             // Live tag preview
             if (certList.isNotEmpty) ...[
               const SizedBox(height: 10),
-              const Text(
-                'VISTA PREVIA DE ETIQUETAS:',
-                style: TextStyle(
+              Text(
+                l10n.profileTagPreviewLabel,
+                style: const TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2,
@@ -927,9 +931,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
             const SizedBox(height: 16),
-            const Text(
-              'AÑOS DE EXPERIENCIA',
-              style: TextStyle(
+            Text(
+              l10n.profileYearsExperienceLabel,
+              style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -943,7 +947,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onChanged: (v) => provider.updateCoachField('yearsOfExperience', v),
               style: const TextStyle(color: Colors.white, fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Ej: 5',
+                hintText: l10n.profileYearsExperienceHint,
                 hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
                 filled: true,
                 fillColor: const Color(0xFF27272A).withValues(alpha: 0.6),
@@ -960,9 +964,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'Años de trayectoria ejerciendo como entrenador.',
-              style: TextStyle(fontSize: 11, color: Colors.white38),
+            Text(
+              l10n.profileYearsExperienceHelper,
+              style: const TextStyle(fontSize: 11, color: Colors.white38),
             ),
           ],
         ],
@@ -995,6 +999,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildCoachQrCard(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -1004,14 +1009,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: Column(
         children: [
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.qr_code_2_rounded, color: AppTheme.primaryGlow, size: 24),
-              SizedBox(width: 8),
+              const Icon(Icons.qr_code_2_rounded, color: AppTheme.primaryGlow, size: 24),
+              const SizedBox(width: 8),
               Text(
-                'Código de acceso',
-                style: TextStyle(
+                l10n.profileAccessCodeTitle,
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -1051,16 +1056,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppTheme.border),
               ),
-              child: const Center(
-                child: Text('Generando QR...', style: TextStyle(color: Colors.grey, fontSize: 13)),
+              child: Center(
+                child: Text(l10n.profileGeneratingQr, style: const TextStyle(color: Colors.grey, fontSize: 13)),
               ),
             ),
           ],
           const SizedBox(height: 12),
 
-          const Text(
-            'Muéstrale el QR a tus alumnos o comparte el enlace directo para que se unan a tu equipo.',
-            style: TextStyle(color: Colors.white60, fontSize: 12, height: 1.3),
+          Text(
+            l10n.profileQrInstructions,
+            style: const TextStyle(color: Colors.white60, fontSize: 12, height: 1.3),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
@@ -1076,10 +1081,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   setState(() => _isCopied = true);
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Enlace copiado al portapapeles'),
-                        backgroundColor: Color(0xFF10B981),
-                        duration: Duration(seconds: 2),
+                      SnackBar(
+                        content: Text(l10n.exerciseVideoLinkCopied),
+                        backgroundColor: const Color(0xFF10B981),
+                        duration: const Duration(seconds: 2),
                       ),
                     );
                   }
@@ -1094,7 +1099,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 color: _isCopied ? Colors.white : AppTheme.primaryGlow,
               ),
               label: Text(
-                _isCopied ? '¡Enlace copiado!' : 'Copiar enlace de registro',
+                _isCopied ? l10n.profileLinkCopiedButton : l10n.profileCopyRegisterLink,
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
               ),
               style: ElevatedButton.styleFrom(
@@ -1195,6 +1200,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildStudentProfile(BuildContext context, ProfileProvider provider, String? firstName) {
+    final l10n = context.l10n;
     final authUser = context.read<AuthProvider>().user;
     final clinicalData = _getStudentClinicalData(provider);
 
@@ -1204,15 +1210,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         PyrosShowcase(
           scope: 'profile_tour',
           showcaseKey: _heroKpiKey,
-          title: 'Tus Indicadores Clave',
-          description: 'Consulta rápida de tu Edad, Peso, Estatura (en m y cm) e IMC clasificado con semáforo de salud.',
+          title: l10n.profileTourStudentHeroTitle,
+          description: l10n.profileTourStudentHeroDesc,
           child: _buildHeroCard(context, provider, firstName, clinicalData),
         ),
         const SizedBox(height: 16),
 
         if (!provider.isEditing) ...[
           _buildMobileSegmentedTabs(
-            tabs: const ['Métricas', 'Objetivos', 'Cuenta'],
+            tabs: [l10n.profileTabMetrics, l10n.profileTabGoals, l10n.profileTabAccount],
             selectedIndex: _studentSelectedTab,
             onTabSelected: (index) => setState(() => _studentSelectedTab = index),
           ),
@@ -1241,6 +1247,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     String? firstName,
     StudentClinicalData clinicalData,
   ) {
+    final l10n = context.l10n;
     final initial = (firstName != null && firstName.isNotEmpty)
         ? firstName.substring(0, 1).toUpperCase()
         : 'U';
@@ -1291,7 +1298,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            firstName ?? 'Usuario',
+            firstName ?? l10n.profileDefaultUserName,
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -1302,18 +1309,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildStat('Edad', clinicalData.age != null ? '${clinicalData.age}' : '--'),
+              _buildStat(l10n.profileStatAge, clinicalData.age != null ? '${clinicalData.age}' : '--'),
               _buildStatDivider(),
-              _buildStat('Peso', clinicalData.weight != null ? '${clinicalData.weight!.toStringAsFixed(1)} kg' : '--'),
+              _buildStat(l10n.profileStatWeight, clinicalData.weight != null ? '${clinicalData.weight!.toStringAsFixed(1)} kg' : '--'),
               _buildStatDivider(),
               _buildStat(
-                'Altura',
+                l10n.profileStatHeight,
                 clinicalData.formattedHeightMeters,
                 subtitle: clinicalData.formattedHeightCm != '--' ? clinicalData.formattedHeightCm : null,
               ),
               _buildStatDivider(),
               _buildStat(
-                'IMC',
+                l10n.profileStatBmi,
                 clinicalData.bmi != null ? clinicalData.bmi!.toStringAsFixed(1) : '--',
                 valueColor: clinicalData.bmiColor,
               ),
@@ -1327,13 +1334,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: PyrosShowcase(
                   scope: 'profile_tour',
                   showcaseKey: _editButtonKey,
-                  title: 'Actualiza tus Medidas',
-                  description: 'Toca aquí para registrar nuevos pesajes, ajustar tu estatura o cambiar tu nivel de actividad física.',
+                  title: l10n.profileTourUpdateMeasuresTitle,
+                  description: l10n.profileTourUpdateMeasuresDesc,
                   hasNext: false,
-                  finishButtonText: 'Entendido',
+                  finishButtonText: l10n.commonUnderstood,
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.edit, size: 16, color: AppTheme.primaryGlow),
-                    label: const Text('Editar Perfil'),
+                    label: Text(l10n.profileEditProfile),
                     onPressed: () => provider.setEditing(true),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
@@ -1379,6 +1386,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ProfileProvider provider,
     StudentClinicalData data,
   ) {
+    final l10n = context.l10n;
     final healthyRange = data.healthyWeightRange;
     final hasAlert = data.hasHealthAlert;
 
@@ -1415,23 +1423,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: const Icon(Icons.monitor_heart_rounded, color: AppTheme.primaryGlow, size: 20),
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'COMPOSICIÓN CORPORAL & BIOMETRÍA',
-                          style: TextStyle(
+                          l10n.profileBodyCompHeader,
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1.0,
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
-                          'Métricas antropométricas y estimaciones metabólicas',
-                          style: TextStyle(fontSize: 11, color: Colors.grey),
+                          l10n.profileBodyCompSubtitle,
+                          style: const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ],
                     ),
@@ -1444,14 +1452,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               PyrosShowcase(
                 scope: 'profile_tour',
                 showcaseKey: _biometricsGridKey,
-                title: 'Composición Corporal',
-                description: 'Revisa tu peso, altura con equivalencia métrica, % de grasa e IMC clasificado por los rangos de la OMS.',
+                title: l10n.profileTourBodyCompTitle,
+                description: l10n.profileTourBodyCompDesc,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'MÉTRICAS BASE',
-                      style: TextStyle(
+                    Text(
+                      l10n.profileBaseMetricsHeader,
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.0,
@@ -1465,15 +1473,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         _buildBiometricTile(
                           icon: Icons.scale_rounded,
-                          label: 'PESO',
-                          value: data.formattedWeight,
+                          label: l10n.clinicalMetricWeight,
+                          value: data.localizedWeight(l10n),
                         ),
                         const SizedBox(width: 10),
                         _buildBiometricTile(
                           icon: Icons.height_rounded,
-                          label: 'ALTURA',
+                          label: l10n.clinicalMetricHeight,
                           value: data.formattedHeightCm,
-                          subtitle: data.formattedHeightMeters != '--' ? 'Equivale a ${data.formattedHeightMeters}' : null,
+                          subtitle: data.formattedHeightMeters != '--'
+                              ? l10n.profileEquivalentTo(data.formattedHeightMeters)
+                              : null,
                         ),
                       ],
                     ),
@@ -1484,8 +1494,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         _buildBiometricTile(
                           icon: Icons.pie_chart_outline_rounded,
-                          label: '% DE GRASA',
-                          value: data.formattedBodyFat,
+                          label: l10n.profileBodyFatPercentLabel,
+                          value: data.localizedBodyFat(l10n),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -1503,9 +1513,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   children: [
                                     Icon(Icons.health_and_safety_rounded, color: data.bmiColor, size: 16),
                                     const SizedBox(width: 6),
-                                    const Text(
-                                      'IMC (OMS)',
-                                      style: TextStyle(
+                                    Text(
+                                      l10n.clinicalMetricBmiWho,
+                                      style: const TextStyle(
                                         fontSize: 10,
                                         color: Colors.grey,
                                         fontWeight: FontWeight.bold,
@@ -1530,7 +1540,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     const SizedBox(width: 6),
                                     Flexible(
                                       child: Text(
-                                        data.bmiCategory,
+                                        data.localizedBmiCategory(l10n),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -1557,14 +1567,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               PyrosShowcase(
                 scope: 'profile_tour',
                 showcaseKey: _metabolismCardKey,
-                title: 'Metabolismo & Gasto Diario',
-                description: 'Descubre cuántos kilos son de masa magra vs grasa, las calorías que quemas en reposo (TMB) y tu gasto diario total (TDEE).',
+                title: l10n.profileTourMetabolismTitle,
+                description: l10n.profileTourMetabolismDesc,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'DISTRIBUCIÓN DE MASA ESTIMADA',
-                      style: TextStyle(
+                    Text(
+                      l10n.profileMassDistributionHeader,
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.0,
@@ -1578,20 +1588,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         _buildBiometricTile(
                           icon: Icons.fitness_center_rounded,
                           iconColor: AppTheme.primaryGlow,
-                          label: 'MASA MAGRA',
+                          label: l10n.clinicalMetricLeanMass,
                           value: data.formattedLeanMass,
                           subtitle: data.leanMassPercentage != null
-                              ? '${data.formattedLeanPercentage} libre de grasa'
+                              ? l10n.profileFatFreeSubtitle(data.formattedLeanPercentage)
                               : null,
                         ),
                         const SizedBox(width: 10),
                         _buildBiometricTile(
                           icon: Icons.water_drop_outlined,
                           iconColor: const Color(0xFFF59E0B),
-                          label: 'MASA GRASA',
+                          label: l10n.clinicalMetricFatMass,
                           value: data.formattedFatMass,
                           subtitle: data.bodyFatPercentage != null
-                              ? '${data.formattedBodyFat} grasa corporal'
+                              ? l10n.profileBodyFatSubtitle(data.localizedBodyFat(l10n))
                               : null,
                         ),
                       ],
@@ -1599,9 +1609,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const SizedBox(height: 16),
 
                     // Subtítulo: Metabolismo & Gasto Energético
-                    const Text(
-                      'METABOLISMO & GASTO ENERGÉTICO',
-                      style: TextStyle(
+                    Text(
+                      l10n.profileMetabolismHeader,
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.0,
@@ -1615,17 +1625,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         _buildBiometricTile(
                           icon: Icons.local_fire_department_rounded,
                           iconColor: const Color(0xFFFB923C),
-                          label: 'METABOLISMO BASAL',
+                          label: l10n.clinicalMetricBmr,
                           value: data.formattedBMR,
-                          subtitle: 'Gasto calórico en reposo',
+                          subtitle: l10n.profileBmrSubtitle,
                         ),
                         const SizedBox(width: 10),
                         _buildBiometricTile(
                           icon: Icons.bolt_rounded,
                           iconColor: const Color(0xFFFACC15),
-                          label: 'GASTO DIARIO (TDEE)',
+                          label: l10n.clinicalMetricTdee,
                           value: data.formattedTDEE,
-                          subtitle: 'Mantenimiento con actividad',
+                          subtitle: l10n.profileTdeeSubtitle,
                         ),
                       ],
                     ),
@@ -1659,9 +1669,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'PESO SALUDABLE ESTIMADO (OMS)',
-                              style: TextStyle(
+                            Text(
+                              l10n.profileHealthyWeightHeader,
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0.8,
@@ -1678,9 +1688,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                             const SizedBox(height: 2),
-                            const Text(
-                              'Rango recomendado según IMC normopeso (18.5 - 24.9) para tu estatura.',
-                              style: TextStyle(fontSize: 10, color: Colors.grey),
+                            Text(
+                              l10n.profileHealthyWeightDesc,
+                              style: const TextStyle(fontSize: 10, color: Colors.grey),
                             ),
                           ],
                         ),
@@ -1726,23 +1736,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'HÁBITOS & ANTECEDENTES DE SALUD',
-                          style: TextStyle(
+                          l10n.profileHabitsHealthHeader,
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1.0,
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
-                          'Información clínica para entrenar con seguridad',
-                          style: TextStyle(fontSize: 11, color: Colors.grey),
+                          l10n.profileHabitsHealthSubtitle,
+                          style: const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ],
                     ),
@@ -1753,24 +1763,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               // Nivel de Actividad
               _buildBiometricProfileRow(
-                'Nivel de Actividad:',
-                data.formattedActivityLevel,
+                l10n.clinicalActivityLevel,
+                data.localizedActivityLevel(l10n),
                 Icons.directions_run_rounded,
               ),
               const Divider(height: 16, color: Color(0xFF27272A)),
 
               // Experiencia
               _buildBiometricProfileRow(
-                'Experiencia Fitness:',
-                data.formattedExperience,
+                l10n.clinicalFitnessExperience,
+                data.localizedExperience(l10n),
                 Icons.sports_gymnastics_rounded,
               ),
               const Divider(height: 16, color: Color(0xFF27272A)),
 
               // Objetivo
               _buildBiometricProfileRow(
-                'Objetivo Principal:',
-                data.formattedGoal,
+                l10n.clinicalMainGoal,
+                data.localizedGoal(l10n),
                 Icons.flag_rounded,
               ),
 
@@ -1778,7 +1788,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               if (data.hasMedicalConditions) ...[
                 const SizedBox(height: 14),
                 _buildBiometricAlertTile(
-                  title: 'Condición Médica Registrada:',
+                  title: l10n.profileRegisteredMedicalCondition,
                   content: data.medicalConditions!,
                   icon: Icons.health_and_safety_rounded,
                   accentColor: const Color(0xFFEF4444),
@@ -1789,7 +1799,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               if (data.hasAllergies) ...[
                 const SizedBox(height: 10),
                 _buildBiometricAlertTile(
-                  title: 'Alergias Registradas:',
+                  title: l10n.clinicalRegisteredAllergies,
                   content: data.allergies!,
                   icon: Icons.warning_amber_rounded,
                   accentColor: const Color(0xFFF59E0B),
@@ -1800,7 +1810,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               if (data.hasGeneralNotes) ...[
                 const SizedBox(height: 10),
                 _buildBiometricAlertTile(
-                  title: 'Notas Generales:',
+                  title: l10n.profileGeneralNotesLabel,
                   content: data.generalNotes!,
                   icon: Icons.notes_rounded,
                   accentColor: AppTheme.primary,
@@ -1817,14 +1827,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Icon(Icons.check_circle_outline_rounded, color: Color(0xFF34D399), size: 16),
-                      SizedBox(width: 8),
+                      const Icon(Icons.check_circle_outline_rounded, color: Color(0xFF34D399), size: 16),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Sin condiciones médicas ni alergias restrictivas registradas.',
-                          style: TextStyle(color: Color(0xFF34D399), fontSize: 11),
+                          l10n.profileNoRestrictiveConditions,
+                          style: const TextStyle(color: Color(0xFF34D399), fontSize: 11),
                         ),
                       ),
                     ],
@@ -1974,6 +1984,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildBasicDataForm(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF18181B).withValues(alpha: 0.85),
@@ -1995,22 +2006,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: const Icon(Icons.edit_note_rounded, color: AppTheme.primaryGlow, size: 20),
               ),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Actualizar Datos & Biometría',
-                      style: TextStyle(
+                      l10n.profileUpdateDataTitle,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
-                      'El IMC y métricas metabólicas se recalcularán al guardar.',
-                      style: TextStyle(fontSize: 11, color: Colors.grey),
+                      l10n.profileUpdateDataSubtitle,
+                      style: const TextStyle(fontSize: 11, color: Colors.grey),
                     ),
                   ],
                 ),
@@ -2019,14 +2030,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 20),
           _buildTextField(
-            'Peso (kg)',
+            l10n.authWeightKgLabel,
             provider.editingWeight?.toString() ?? '',
             provider.isEditing,
             (v) => provider.updateField('weight', v),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
           _buildTextField(
-            'Altura (cm o m - ej. 175 o 1.75)',
+            l10n.profileHeightFieldLabel,
             provider.editingHeight != null
                 ? (provider.editingHeight! >= 3.0
                     ? provider.editingHeight!.toStringAsFixed(0)
@@ -2037,38 +2048,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
           _buildTextField(
-            '% de grasa',
+            l10n.profileBodyFatFieldLabel,
             provider.editingBodyFatPercentage?.toString() ?? '',
             provider.isEditing,
             (v) => provider.updateField('bodyFatPercentage', v),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
           _buildTextField(
-            'Nivel de actividad (sedentary, light, moderate, active, very_active)',
+            l10n.profileActivityFieldLabel,
             provider.editingActivityLevel ?? '',
             provider.isEditing,
             (v) => provider.updateField('activityLevel', v),
           ),
           _buildTextField(
-            'Condiciones médicas',
+            l10n.profileMedicalConditionsFieldLabel,
             provider.editingMedicalConditions ?? '',
             provider.isEditing,
             (v) => provider.updateField('medicalConditions', v),
           ),
           _buildTextField(
-            'Alergias',
+            l10n.profileAllergiesFieldLabel,
             provider.editingAllergies ?? '',
             provider.isEditing,
             (v) => provider.updateField('allergies', v),
           ),
           _buildTextField(
-            'Experiencia',
+            l10n.profileExperienceFieldLabel,
             provider.editingFitnessExperience ?? '',
             provider.isEditing,
             (v) => provider.updateField('fitnessExperience', v),
           ),
           _buildTextField(
-            'Notas',
+            l10n.profileNotesFieldLabel,
             provider.editingGeneralNotes ?? '',
             provider.isEditing,
             (v) => provider.updateField('generalNotes', v),
@@ -2114,11 +2125,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildGoalsSection(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     final Map<String, String> goalLabels = {
-      'muscle': 'Ganancia muscular',
-      'fat-loss': 'Perder grasa',
-      'strength': 'Ganar fuerza',
-      'endurance': 'Ganar resistencia',
+      'muscle': l10n.goalMuscle,
+      'fat-loss': l10n.goalFatLoss,
+      'strength': l10n.goalStrength,
+      'endurance': l10n.goalEndurance,
     };
 
     return Container(
@@ -2131,9 +2143,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Objetivos',
-            style: TextStyle(
+          Text(
+            l10n.authGoalsLabel,
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -2185,6 +2197,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildActionButtons(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
@@ -2197,7 +2210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
-            child: const Text('Cancelar'),
+            child: Text(l10n.commonCancel),
           ),
         ),
         const SizedBox(width: 14),
@@ -2214,15 +2227,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         provider.fetchProfile(authUser.id, isCoach, authProvider: context.read<AuthProvider>());
                       }
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Cambios guardados con éxito'),
-                          backgroundColor: Color(0xFF10B981),
+                        SnackBar(
+                          content: Text(l10n.profileChangesSavedSuccess),
+                          backgroundColor: const Color(0xFF10B981),
                         ),
                       );
                     } else if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Error al guardar los datos'),
+                        SnackBar(
+                          content: Text(l10n.profileSaveError),
                           backgroundColor: Colors.red,
                         ),
                       );
@@ -2243,9 +2256,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       strokeWidth: 2,
                     ),
                   )
-                : const Text(
-                    'Guardar cambios',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                : Text(
+                    l10n.exerciseFormSaveChanges,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
           ),
         ),
@@ -2262,14 +2275,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildCoachKpisRow(ProfileProvider provider) {
+  Widget _buildCoachKpisRow(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     final activeStudents = provider.coachActiveStudents;
     final totalRoutines = provider.coachTotalRoutines;
     final rating = provider.coachAverageRating;
     final expYears = provider.coachExperienceYears;
 
     final ratingStr = rating > 0 ? rating.toStringAsFixed(1) : 'N/A';
-    final expStr = '$expYears ${expYears == 1 ? 'año' : 'años'}';
+    final expStr = l10n.profileYearsCount(expYears);
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
@@ -2281,13 +2295,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildCoachKpiItem(Icons.group_outlined, 'Alumnos', '$activeStudents'),
+          _buildCoachKpiItem(Icons.group_outlined, l10n.profileCoachKpiStudents, '$activeStudents'),
           _buildStatDivider(),
-          _buildCoachKpiItem(Icons.fitness_center_outlined, 'Rutinas', '$totalRoutines'),
+          _buildCoachKpiItem(Icons.fitness_center_outlined, l10n.profileCoachKpiRoutines, '$totalRoutines'),
           _buildStatDivider(),
-          _buildCoachKpiItem(Icons.star_rounded, 'Rating', ratingStr),
+          _buildCoachKpiItem(Icons.star_rounded, l10n.profileCoachKpiRating, ratingStr),
           _buildStatDivider(),
-          _buildCoachKpiItem(Icons.workspace_premium_outlined, 'Exp.', expStr),
+          _buildCoachKpiItem(Icons.workspace_premium_outlined, l10n.profileCoachKpiExp, expStr),
         ],
       ),
     );
@@ -2679,6 +2693,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _showAvatarOptions(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     final hasAvatar = provider.profilePictureKey != null && provider.profilePictureKey!.isNotEmpty;
 
     showModalBottomSheet(
@@ -2706,10 +2721,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Foto de Perfil',
+                Text(
+                  l10n.profilePhotoSheetTitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -2725,7 +2740,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: const Icon(Icons.photo_library_rounded, color: AppTheme.primaryGlow),
                   ),
-                  title: const Text('Elegir de la galería', style: TextStyle(color: Colors.white)),
+                  title: Text(l10n.profileChooseGallery, style: const TextStyle(color: Colors.white)),
                   onTap: () {
                     Navigator.pop(bottomSheetContext);
                     _pickAndUploadProfileImage(context, provider, ImageSource.gallery);
@@ -2740,7 +2755,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: const Icon(Icons.camera_alt_rounded, color: AppTheme.primaryGlow),
                   ),
-                  title: const Text('Tomar foto con la cámara', style: TextStyle(color: Colors.white)),
+                  title: Text(l10n.profileTakePhoto, style: const TextStyle(color: Colors.white)),
                   onTap: () {
                     Navigator.pop(bottomSheetContext);
                     _pickAndUploadProfileImage(context, provider, ImageSource.camera);
@@ -2757,7 +2772,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       child: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent),
                     ),
-                    title: const Text('Eliminar foto actual', style: TextStyle(color: Colors.redAccent)),
+                    title: Text(l10n.profileDeleteCurrentPhoto, style: const TextStyle(color: Colors.redAccent)),
                     onTap: () {
                       Navigator.pop(bottomSheetContext);
                       _removeProfileImage(context, provider);
@@ -2777,6 +2792,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ProfileProvider provider,
     ImageSource source,
   ) async {
+    final l10n = context.l10n;
     final auth = context.read<AuthProvider>();
     final userId = auth.user?.id;
     if (userId == null) return;
@@ -2804,20 +2820,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Row(
               children: [
-                SizedBox(
+                const SizedBox(
                   width: 18,
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                 ),
-                SizedBox(width: 12),
-                Text('Guardando foto en la nube...'),
+                const SizedBox(width: 12),
+                Text(l10n.profileSavingPhotoCloud),
               ],
             ),
-            backgroundColor: Color(0xFF27272A),
-            duration: Duration(seconds: 15),
+            backgroundColor: const Color(0xFF27272A),
+            duration: const Duration(seconds: 15),
           ),
         );
       }
@@ -2861,9 +2877,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Foto de perfil actualizada con éxito!'),
-            backgroundColor: Color(0xFF10B981),
+          SnackBar(
+            content: Text(l10n.profilePhotoUpdatedSuccess),
+            backgroundColor: const Color(0xFF10B981),
           ),
         );
       }
@@ -2875,8 +2891,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo subir la foto de perfil. Intenta nuevamente.'),
+          SnackBar(
+            content: Text(l10n.profilePhotoUploadError),
             backgroundColor: Colors.red,
           ),
         );
@@ -2888,6 +2904,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     BuildContext context,
     ProfileProvider provider,
   ) async {
+    final l10n = context.l10n;
     final auth = context.read<AuthProvider>();
     final userId = auth.user?.id;
     if (userId == null) return;
@@ -2904,8 +2921,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Foto de perfil eliminada'),
+          SnackBar(
+            content: Text(l10n.profilePhotoDeleted),
             backgroundColor: AppTheme.primary,
           ),
         );
@@ -2913,8 +2930,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Error al eliminar la foto de perfil'),
+          SnackBar(
+            content: Text(l10n.profilePhotoDeleteError),
             backgroundColor: Colors.red,
           ),
         );
@@ -2923,6 +2940,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _showBannerOptions(BuildContext context, ProfileProvider provider) {
+    final l10n = context.l10n;
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF18181B),
@@ -2948,10 +2966,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Imagen de Portada / Banner',
+                Text(
+                  l10n.profileBannerSheetTitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -2967,7 +2985,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: const Icon(Icons.photo_library_rounded, color: AppTheme.primaryGlow),
                   ),
-                  title: const Text('Elegir de la galería', style: TextStyle(color: Colors.white)),
+                  title: Text(l10n.profileChooseGallery, style: const TextStyle(color: Colors.white)),
                   onTap: () {
                     Navigator.pop(bottomSheetContext);
                     _pickAndUploadBannerImage(context, provider, ImageSource.gallery);
@@ -2982,7 +3000,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: const Icon(Icons.camera_alt_rounded, color: AppTheme.primaryGlow),
                   ),
-                  title: const Text('Tomar foto con la cámara', style: TextStyle(color: Colors.white)),
+                  title: Text(l10n.profileTakePhoto, style: const TextStyle(color: Colors.white)),
                   onTap: () {
                     Navigator.pop(bottomSheetContext);
                     _pickAndUploadBannerImage(context, provider, ImageSource.camera);
@@ -3001,6 +3019,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ProfileProvider provider,
     ImageSource source,
   ) async {
+    final l10n = context.l10n;
     final auth = context.read<AuthProvider>();
     final userId = auth.user?.id;
     final trainerId = auth.user?.coachId ?? auth.user?.id ?? 1;
@@ -3029,20 +3048,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Row(
               children: [
-                SizedBox(
+                const SizedBox(
                   width: 18,
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                 ),
-                SizedBox(width: 12),
-                Text('Guardando banner en la nube...'),
+                const SizedBox(width: 12),
+                Text(l10n.profileSavingBannerCloud),
               ],
             ),
-            backgroundColor: Color(0xFF27272A),
-            duration: Duration(seconds: 15),
+            backgroundColor: const Color(0xFF27272A),
+            duration: const Duration(seconds: 15),
           ),
         );
       }
@@ -3086,9 +3105,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Banner actualizado con éxito!'),
-            backgroundColor: Color(0xFF10B981),
+          SnackBar(
+            content: Text(l10n.profileBannerUpdatedSuccess),
+            backgroundColor: const Color(0xFF10B981),
           ),
         );
       }
@@ -3101,7 +3120,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error al subir banner: $e'),
+            content: Text(l10n.profileBannerUploadError('$e')),
             backgroundColor: Colors.red,
           ),
         );
@@ -3113,6 +3132,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     BuildContext context,
     ProfileProvider provider,
   ) async {
+    final l10n = context.l10n;
     final auth = context.read<AuthProvider>();
     final userId = auth.user?.id;
     if (userId == null) return;
@@ -3120,20 +3140,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Row(
               children: [
-                SizedBox(
+                const SizedBox(
                   width: 18,
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                 ),
-                SizedBox(width: 12),
-                Text('Eliminando banner...'),
+                const SizedBox(width: 12),
+                Text(l10n.profileRemovingBanner),
               ],
             ),
-            backgroundColor: Color(0xFF27272A),
-            duration: Duration(seconds: 5),
+            backgroundColor: const Color(0xFF27272A),
+            duration: const Duration(seconds: 5),
           ),
         );
       }
@@ -3150,8 +3170,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Banner eliminado correctamente'),
+          SnackBar(
+            content: Text(l10n.profileBannerRemovedSuccess),
             backgroundColor: AppTheme.primary,
           ),
         );
@@ -3160,8 +3180,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Error al eliminar el banner'),
+          SnackBar(
+            content: Text(l10n.profileBannerRemoveError),
             backgroundColor: Colors.red,
           ),
         );

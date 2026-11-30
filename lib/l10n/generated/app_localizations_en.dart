@@ -2126,4 +2126,483 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineFormUpdatedSuccess => 'Routine updated successfully';
+
+  @override
+  String get legalDocTitle => 'Legal Documentation';
+
+  @override
+  String get legalOfficialBadge => 'OFFICIAL DOCUMENTATION';
+
+  @override
+  String get legalEffectiveDateLabel => 'Effective: August 2026';
+
+  @override
+  String get legalEffectiveDateFull => 'Effective: August 2026';
+
+  @override
+  String get legalHeaderTitle => 'Terms, Privacy & Medical Disclaimer';
+
+  @override
+  String get legalHeaderSubtitle =>
+      'Access regulations, user duties, health liability waiver, and data protection for our Gente Fit community.';
+
+  @override
+  String get legalTabTerms => '1. Terms of Use';
+
+  @override
+  String get legalTabPrivacyFull => '2. Privacy Policy';
+
+  @override
+  String get legalTabPrivacyShort => '2. Privacy';
+
+  @override
+  String get legalDialogIntroTerms =>
+      'Welcome to PYROSFIT. These Terms and Conditions govern access to and use of our mobile application for our Gente Fit community.';
+
+  @override
+  String get legalDialogIntroPrivacy =>
+      'At PYROSFIT, we deeply value our community\'s privacy. This policy describes how we collect, use, and protect your information.';
+
+  @override
+  String get legalFullPageButton => 'Full page';
+
+  @override
+  String get legalAcceptButton => 'Accept';
+
+  @override
+  String get legalSupportCardTitle => 'Legal questions or inquiries?';
+
+  @override
+  String legalSupportCardEmail(String email) {
+    return 'Write to us at $email';
+  }
+
+  @override
+  String legalFooterCopyright(int year) {
+    return '© $year PyrosFit by GeekSolutions. All rights reserved.';
+  }
+
+  @override
+  String get legalMedicalTitle => '1.3 Medical Disclaimer';
+
+  @override
+  String get legalMedicalImportantBadge => 'IMPORTANT';
+
+  @override
+  String get legalMedicalNotDoctorsLabel =>
+      'We are not medical professionals: ';
+
+  @override
+  String get legalMedicalNotDoctorsBody =>
+      'PYROSFIT\'s content, routines, and tools are for informational and motivational purposes only. They do not constitute medical advice, diagnosis, or treatment.';
+
+  @override
+  String get legalMedicalConsultLabel => 'Prior consultation: ';
+
+  @override
+  String get legalMedicalConsultBody =>
+      'You should consult a physician before starting training programs or making dietary changes, especially if you have pre-existing conditions.';
+
+  @override
+  String get legalMedicalUserRiskLabel => 'User risk: ';
+
+  @override
+  String get legalMedicalUserRiskBody =>
+      'Performing the routines is at your own risk. PYROSFIT assumes no liability for injuries resulting from the exercises.';
+
+  @override
+  String get releaseNotesScreenTitle => 'RELEASE HISTORY';
+
+  @override
+  String get releaseNotesCurrentBadge => 'CURRENT';
+
+  @override
+  String get releaseNotesWhatsNewHeader => 'WHAT\'S NEW';
+
+  @override
+  String get releaseNotesGotItTrain => 'GOT IT, LET\'S TRAIN!';
+
+  @override
+  String get releaseTypeFeature => 'NEW';
+
+  @override
+  String get releaseTypeImprovement => 'IMPROVEMENT';
+
+  @override
+  String get releaseTypeFix => 'FIX';
+
+  @override
+  String get releaseTypeUi => 'DESIGN';
+
+  @override
+  String get releaseTypePerformance => 'PERFORMANCE';
+
+  @override
+  String get releaseAudienceAll => 'ALL';
+
+  @override
+  String get releaseAudienceStudent => 'CLIENT';
+
+  @override
+  String get releaseAudienceCoach => 'COACH';
+
+  @override
+  String get profileUnauthorized => 'Unauthorized';
+
+  @override
+  String get profileAppBarTitle => 'PROFILE';
+
+  @override
+  String get profileMyStudents => 'My Students';
+
+  @override
+  String get profileCoachDefaultName => 'Coach';
+
+  @override
+  String get profileCoachDefaultBio =>
+      'Train with purpose. Progress without excuses.';
+
+  @override
+  String get profileTourCoachHeroTitle => 'Identity & Cover';
+
+  @override
+  String get profileTourCoachHeroDesc =>
+      'Customize your cover, profile photo, and public slogan visible to all your students.';
+
+  @override
+  String get profileTourCoachKpisTitle => 'Impact Metrics';
+
+  @override
+  String get profileTourCoachKpisDesc =>
+      'Monitor at a glance your assigned students, active students, and those needing priority follow-up.';
+
+  @override
+  String get profileTourCoachTabsTitle => 'Coach Tools';
+
+  @override
+  String get profileTourCoachTabsDesc =>
+      'Access your quick invite link and QR code, coaching brand details, and account settings.';
+
+  @override
+  String get profileTabMyBrand => 'My Brand';
+
+  @override
+  String get profileTabLinkQr => 'Link & QR';
+
+  @override
+  String get profileTabAccount => 'Account';
+
+  @override
+  String get profileTabMetrics => 'Metrics';
+
+  @override
+  String get profileTabGoals => 'Goals';
+
+  @override
+  String get profileCoachBannerPlaceholder => 'COACH COVER';
+
+  @override
+  String get profileChangeCover => 'Change cover';
+
+  @override
+  String get profileUploadCover => 'Upload cover';
+
+  @override
+  String get profileCertifiedCoachBadge => 'CERTIFIED COACH';
+
+  @override
+  String get profileCancelEdit => 'Cancel editing';
+
+  @override
+  String get profileEditProfile => 'Edit Profile';
+
+  @override
+  String get profileAboutMyBrand => 'About my brand';
+
+  @override
+  String get profileEditingInfoBadge => 'Editing info';
+
+  @override
+  String get profileSloganBioLabel => 'SLOGAN / BIO';
+
+  @override
+  String get profileNoBioRecorded => 'No slogan or bio recorded.';
+
+  @override
+  String get profileCertificationsLabel => 'CERTIFICATIONS';
+
+  @override
+  String get profileNoCertifications => 'No certifications recorded.';
+
+  @override
+  String get profileSubStatSessionsWeek => 'Sessions/wk';
+
+  @override
+  String get profileSubStatRetention => 'Retention';
+
+  @override
+  String get profileSubStatAvgStreak => 'Avg streak';
+
+  @override
+  String get profileBioHint =>
+      'e.g., Train with purpose. Progress without excuses.';
+
+  @override
+  String get profileCertificationsEditLabel =>
+      'CERTIFICATIONS (COMMA-SEPARATED)';
+
+  @override
+  String get profileCertificationsHint =>
+      'Personal Trainer, Sports Nutrition, CrossFit L1';
+
+  @override
+  String get profileTagPreviewLabel => 'TAG PREVIEW:';
+
+  @override
+  String get profileYearsExperienceLabel => 'YEARS OF EXPERIENCE';
+
+  @override
+  String get profileYearsExperienceHint => 'e.g., 5';
+
+  @override
+  String get profileYearsExperienceHelper =>
+      'Years of experience working as a coach.';
+
+  @override
+  String get profileAccessCodeTitle => 'Access code';
+
+  @override
+  String get profileGeneratingQr => 'Generating QR...';
+
+  @override
+  String get profileQrInstructions =>
+      'Show this QR code to your students or share the direct link so they can join your team.';
+
+  @override
+  String get profileLinkCopiedButton => 'Link copied!';
+
+  @override
+  String get profileCopyRegisterLink => 'Copy registration link';
+
+  @override
+  String get profileTourStudentHeroTitle => 'Your Key Indicators';
+
+  @override
+  String get profileTourStudentHeroDesc =>
+      'Quickly view your Age, Weight, Height (in m and cm), and WHO-classified BMI indicator.';
+
+  @override
+  String get profileDefaultUserName => 'User';
+
+  @override
+  String get profileStatAge => 'Age';
+
+  @override
+  String get profileStatWeight => 'Weight';
+
+  @override
+  String get profileStatHeight => 'Height';
+
+  @override
+  String get profileStatBmi => 'BMI';
+
+  @override
+  String get profileTourUpdateMeasuresTitle => 'Update Your Measurements';
+
+  @override
+  String get profileTourUpdateMeasuresDesc =>
+      'Tap here to log new weigh-ins, adjust your height, or update your activity level.';
+
+  @override
+  String get profileBodyCompHeader => 'BODY COMPOSITION & BIOMETRICS';
+
+  @override
+  String get profileBodyCompSubtitle =>
+      'Anthropometric metrics and metabolic estimates';
+
+  @override
+  String get profileTourBodyCompTitle => 'Body Composition';
+
+  @override
+  String get profileTourBodyCompDesc =>
+      'Check your weight, height with metric equivalents, body fat %, and WHO-classified BMI.';
+
+  @override
+  String get profileBaseMetricsHeader => 'BASE METRICS';
+
+  @override
+  String profileEquivalentTo(String value) {
+    return 'Equals $value';
+  }
+
+  @override
+  String get profileBodyFatPercentLabel => 'BODY FAT %';
+
+  @override
+  String get profileTourMetabolismTitle => 'Metabolism & Daily Burn';
+
+  @override
+  String get profileTourMetabolismDesc =>
+      'See your lean vs. fat mass in kg, resting calories burned (BMR), and total daily energy expenditure (TDEE).';
+
+  @override
+  String get profileMassDistributionHeader => 'ESTIMATED MASS DISTRIBUTION';
+
+  @override
+  String profileFatFreeSubtitle(String percent) {
+    return '$percent fat-free';
+  }
+
+  @override
+  String profileBodyFatSubtitle(String percent) {
+    return '$percent body fat';
+  }
+
+  @override
+  String get profileMetabolismHeader => 'METABOLISM & ENERGY EXPENDITURE';
+
+  @override
+  String get profileBmrSubtitle => 'Resting calorie burn';
+
+  @override
+  String get profileTdeeSubtitle => 'Maintenance with activity';
+
+  @override
+  String get profileHealthyWeightHeader => 'ESTIMATED HEALTHY WEIGHT (WHO)';
+
+  @override
+  String get profileHealthyWeightDesc =>
+      'Recommended range based on normal BMI (18.5 - 24.9) for your height.';
+
+  @override
+  String get profileHabitsHealthHeader => 'HABITS & HEALTH BACKGROUND';
+
+  @override
+  String get profileHabitsHealthSubtitle => 'Clinical info to train safely';
+
+  @override
+  String get profileRegisteredMedicalCondition =>
+      'Registered Medical Condition:';
+
+  @override
+  String get profileGeneralNotesLabel => 'General Notes:';
+
+  @override
+  String get profileNoRestrictiveConditions =>
+      'No restrictive medical conditions or allergies recorded.';
+
+  @override
+  String get profileUpdateDataTitle => 'Update Data & Biometrics';
+
+  @override
+  String get profileUpdateDataSubtitle =>
+      'BMI and metabolic metrics will be recalculated upon saving.';
+
+  @override
+  String get profileHeightFieldLabel => 'Height (cm or m - e.g., 175 or 1.75)';
+
+  @override
+  String get profileBodyFatFieldLabel => 'Body fat %';
+
+  @override
+  String get profileActivityFieldLabel =>
+      'Activity level (sedentary, light, moderate, active, very_active)';
+
+  @override
+  String get profileMedicalConditionsFieldLabel => 'Medical conditions';
+
+  @override
+  String get profileAllergiesFieldLabel => 'Allergies';
+
+  @override
+  String get profileExperienceFieldLabel => 'Experience';
+
+  @override
+  String get profileNotesFieldLabel => 'Notes';
+
+  @override
+  String get profileChangesSavedSuccess => 'Changes saved successfully';
+
+  @override
+  String get profileSaveError => 'Error saving data';
+
+  @override
+  String profileSaveErrorDetail(String detail) {
+    return 'Error saving data: $detail';
+  }
+
+  @override
+  String get profileCoachKpiStudents => 'Students';
+
+  @override
+  String get profileCoachKpiRoutines => 'Routines';
+
+  @override
+  String get profileCoachKpiRating => 'Rating';
+
+  @override
+  String get profileCoachKpiExp => 'Exp.';
+
+  @override
+  String profileYearsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yrs',
+      one: '1 yr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profilePhotoSheetTitle => 'Profile Photo';
+
+  @override
+  String get profileChooseGallery => 'Choose from gallery';
+
+  @override
+  String get profileTakePhoto => 'Take photo with camera';
+
+  @override
+  String get profileDeleteCurrentPhoto => 'Delete current photo';
+
+  @override
+  String get profileSavingPhotoCloud => 'Saving photo to the cloud...';
+
+  @override
+  String get profilePhotoUpdatedSuccess =>
+      'Profile photo updated successfully!';
+
+  @override
+  String get profilePhotoUploadError =>
+      'Could not upload profile photo. Please try again.';
+
+  @override
+  String get profilePhotoDeleted => 'Profile photo deleted';
+
+  @override
+  String get profilePhotoDeleteError => 'Error deleting profile photo';
+
+  @override
+  String get profileBannerSheetTitle => 'Cover / Banner Image';
+
+  @override
+  String get profileSavingBannerCloud => 'Saving banner to the cloud...';
+
+  @override
+  String get profileBannerUpdatedSuccess => 'Banner updated successfully!';
+
+  @override
+  String profileBannerUploadError(String error) {
+    return 'Error uploading banner: $error';
+  }
+
+  @override
+  String get profileRemovingBanner => 'Removing banner...';
+
+  @override
+  String get profileBannerRemovedSuccess => 'Banner removed successfully';
+
+  @override
+  String get profileBannerRemoveError => 'Error removing banner';
 }
