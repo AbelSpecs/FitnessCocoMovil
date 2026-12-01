@@ -1,8 +1,11 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pyrosfitmovil/core/network/api_client.dart';
+import 'package:pyrosfitmovil/core/services/notification_service.dart';
+import 'package:pyrosfitmovil/core/services/user_service.dart';
 
 /// Administra el idioma activo de la aplicación (ES / EN).
 /// - `_locale == null`: modo automático según la región/idioma del dispositivo.
@@ -69,7 +72,9 @@ class LocaleProvider extends ChangeNotifier {
   }
 
   /// Actualiza el idioma (`null` vuelve al modo automático por región).
-  Future<void> setLocale(Locale? newLocale) async {
+  /// Si [userId] está presente, sincroniza también la preferencia en backend
+  /// (`PUT /Users/{userId}/language` y token FCM) en segundo plano.
+  Future<void> setLocale(Locale? newLocale, {int? userId}) async {
     _locale = newLocale;
     try {
       await _storage.delete(
@@ -90,10 +95,31 @@ class LocaleProvider extends ChangeNotifier {
     }
     _syncApiHeader();
     notifyListeners();
+
+    if (userId != null && userId > 0) {
+      unawaited(syncLanguageWithBackend(userId));
+    }
+  }
+
+  /// Persiste el idioma efectivo del usuario en el backend y actualiza el idioma del token FCM.
+  Future<void> syncLanguageWithBackend(int userId) async {
+    final lang = effectiveLanguageCode;
+    try {
+      await UserService.updatePreferredLanguage(userId, lang);
+    } catch (e) {
+      debugPrint('Aviso sincronizando idioma en /Users/$userId/language: $e');
+    }
+    try {
+      await NotificationService.syncTokenWithBackend(
+        userId: userId,
+        languageOverride: lang,
+      );
+    } catch (e) {
+      debugPrint('Aviso sincronizando idioma en token FCM: $e');
+    }
   }
 
   void _syncApiHeader() {
-    ApiClient.instance.options.headers['Accept-Language'] = effectiveLanguageCode;
+    ApiClient.setLanguage(effectiveLanguageCode);
   }
 }
-

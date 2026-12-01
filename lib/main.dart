@@ -1,6 +1,7 @@
 import 'package:pyrosfitmovil/features/exercises/presentation/controllers/exercises_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:pyrosfitmovil/core/network/api_client.dart';
 import 'package:pyrosfitmovil/core/providers/locale_provider.dart';
 import 'package:pyrosfitmovil/core/utils/globals.dart';
 import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
@@ -80,7 +81,11 @@ class MyApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       localeResolutionCallback: (deviceLocale, supportedLocales) {
-        return LocaleProvider.resolveLocale(deviceLocale);
+        final resolved = LocaleProvider.resolveLocale(deviceLocale);
+        if (locale == null) {
+          ApiClient.setLanguage(resolved.languageCode);
+        }
+        return resolved;
       },
     );
   }

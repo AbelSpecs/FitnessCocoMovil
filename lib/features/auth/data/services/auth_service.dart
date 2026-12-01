@@ -44,7 +44,11 @@ class AuthService {
 
   static Future<Map<String, dynamic>?> register(RegisterCredentials data) async {
     try {
-      final response = await _api.post('/Users/RegisterUser', data: data.toJson());
+      final payload = {
+        ...data.toJson(),
+        'preferredLanguage': ApiClient.currentLanguage,
+      };
+      final response = await _api.post('/Users/RegisterUser', data: payload);
       if (response.data != null && response.data['success'] == false) {
          throw Exception(response.data['message'] ?? 'Error de servidor');
       }

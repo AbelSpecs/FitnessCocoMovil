@@ -173,7 +173,11 @@ class NotificationService {
   }
 
   /// Sincroniza el FCM Token del teléfono con el Backend
-  static Future<void> syncTokenWithBackend({int? userId, String? tokenOverride}) async {
+  static Future<void> syncTokenWithBackend({
+    int? userId,
+    String? tokenOverride,
+    String? languageOverride,
+  }) async {
     try {
       if (Platform.isIOS) {
         String? apnsToken;
@@ -225,7 +229,8 @@ class NotificationService {
       }
 
       final platform = Platform.isIOS ? 'ios' : 'android';
-      _logger.i('Enviando token al backend (userId: $targetUserId, $platform): $token');
+      final language = languageOverride ?? ApiClient.currentLanguage;
+      _logger.i('Enviando token al backend (userId: $targetUserId, $platform, lang: $language): $token');
 
       await ApiClient.instance.post(
         '/Notifications/register-token',
@@ -234,6 +239,7 @@ class NotificationService {
           'fcmToken': token,
           'platform': platform,
           'deviceModel': Platform.isAndroid ? 'Android' : 'iOS',
+          'language': language,
         },
       );
       _logger.i('Token FCM registrado exitosamente en el servidor');

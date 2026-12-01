@@ -2490,6 +2490,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _showLanguageDialog(BuildContext context) {
     final localeProvider = context.read<LocaleProvider>();
+    final userId = context.read<AuthProvider>().user?.id;
     final l10n = context.l10n;
     final currentCode = localeProvider.locale?.languageCode;
 
@@ -2519,7 +2520,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               subtitle: l10n.languageAutoSubtitle,
               selected: currentCode == null,
               onTap: () {
-                localeProvider.setLocale(null);
+                localeProvider.setLocale(null, userId: userId);
                 Navigator.pop(dialogCtx);
               },
             ),
@@ -2528,7 +2529,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: l10n.languageSpanish,
               selected: currentCode == 'es',
               onTap: () {
-                localeProvider.setLocale(const Locale('es'));
+                localeProvider.setLocale(const Locale('es'), userId: userId);
                 Navigator.pop(dialogCtx);
               },
             ),
@@ -2537,7 +2538,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: l10n.languageEnglish,
               selected: currentCode == 'en',
               onTap: () {
-                localeProvider.setLocale(const Locale('en'));
+                localeProvider.setLocale(const Locale('en'), userId: userId);
                 Navigator.pop(dialogCtx);
               },
             ),
