@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/models/release_note_model.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/release_notes_catalog.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
@@ -10,16 +11,18 @@ class ReleaseNotesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final releases = ReleaseNotesCatalog.allReleases;
+    final l10n = context.l10n;
+    final langCode = Localizations.localeOf(context).languageCode;
+    final releases = ReleaseNotesCatalog.allReleasesForLocale(langCode);
 
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
-          'HISTORIAL DE NOVEDADES',
-          style: TextStyle(
+        title: Text(
+          l10n.releaseNotesScreenTitle,
+          style: const TextStyle(
             fontFamily: 'BebasNeue',
             fontSize: 24,
             letterSpacing: 2,
@@ -44,8 +47,10 @@ class ReleaseNotesScreen extends StatelessWidget {
 
   Widget _buildReleaseCard(
       BuildContext context, ReleaseNote release, bool isLatest) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
     final formattedDate =
-        DateFormat('d MMMM yyyy', 'es_US').format(release.releaseDate);
+        DateFormat('d MMMM yyyy', localeCode).format(release.releaseDate);
 
     return Container(
       decoration: BoxDecoration(
@@ -103,9 +108,9 @@ class ReleaseNotesScreen extends StatelessWidget {
                         color: AppTheme.primary.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const Text(
-                        'ACTUAL',
-                        style: TextStyle(
+                      child: Text(
+                        l10n.releaseNotesCurrentBadge,
+                        style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
                           color: AppTheme.primaryGlow,
@@ -192,7 +197,7 @@ class ReleaseNotesScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
-                                item.type.label,
+                                item.type.localizedLabel(l10n),
                                 style: TextStyle(
                                   fontSize: 9,
                                   fontWeight: FontWeight.w800,
@@ -209,7 +214,7 @@ class ReleaseNotesScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
-                                  item.audience.label,
+                                  item.audience.localizedLabel(l10n),
                                   style: TextStyle(
                                     fontSize: 8.5,
                                     fontWeight: FontWeight.w800,

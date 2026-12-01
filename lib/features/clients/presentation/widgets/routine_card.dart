@@ -1,4 +1,5 @@
 import 'package:pyrosfitmovil/core/widgets/expandable_text.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/features/exercises/presentation/widgets/exercise_video_modal.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ class RoutineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final isDone = routine.isCompleted;
     final completedSets =
@@ -132,15 +134,15 @@ class RoutineCard extends StatelessWidget {
                                 border: Border.all(
                                     color: Colors.green.withValues(alpha: 0.4)),
                               ),
-                              child: const Row(
+                              child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.check,
+                                  const Icon(Icons.check,
                                       size: 11, color: Colors.green),
-                                  SizedBox(width: 3),
+                                  const SizedBox(width: 3),
                                   Text(
-                                    'COMPLETADO',
-                                    style: TextStyle(
+                                    l10n.routineCardCompletedBadge,
+                                    style: const TextStyle(
                                       fontSize: 9,
                                       fontWeight: FontWeight.bold,
                                       color: Colors.green,
@@ -171,7 +173,11 @@ class RoutineCard extends StatelessWidget {
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  'Serie Combinada #$superSetTag • ${routine.superSetOrder ?? 1} de $totalInGroup',
+                                  l10n.routineCardSupersetBadge(
+                                    superSetTag,
+                                    routine.superSetOrder ?? 1,
+                                    totalInGroup,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -210,7 +216,7 @@ class RoutineCard extends StatelessWidget {
                               context, routine.toExerciseModel());
                         },
                         color: AppTheme.primary,
-                        tooltip: 'Ver video',
+                        tooltip: l10n.exerciseWatchVideo,
                         constraints: const BoxConstraints(),
                         padding: const EdgeInsets.all(6),
                       ),
@@ -290,9 +296,9 @@ class RoutineCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Comentario del cliente:',
-                            style: TextStyle(
+                          Text(
+                            l10n.routineCardClientComment,
+                            style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                               color: Colors.green,
@@ -330,7 +336,7 @@ class RoutineCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Series ($totalSets)',
+                  l10n.routineCardSetsTitle(totalSets),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -373,7 +379,7 @@ class RoutineCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '$completedSets de $totalSets completadas',
+                          l10n.routineCardSetsProgress(completedSets, totalSets),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -405,14 +411,14 @@ class RoutineCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.layers_outlined,
+                        const Icon(Icons.layers_outlined,
                             size: 13, color: Color(0xFFF59E0B)),
-                        SizedBox(width: 5),
+                        const SizedBox(width: 5),
                         Text(
-                          'Ejercicios en esta combinación:',
-                          style: TextStyle(
+                          l10n.routineCardSupersetPartners,
+                          style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFFF59E0B),
@@ -442,7 +448,7 @@ class RoutineCard extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                '${partner.dailyExerciseSets.length} sets',
+                                l10n.dailyRoutineSetsCount(partner.dailyExerciseSets.length),
                                 style: const TextStyle(
                                     fontSize: 10, color: Colors.white54),
                               ),
@@ -475,6 +481,7 @@ class RoutineCard extends StatelessWidget {
   }
 
   Widget _buildSetRow(BuildContext context, DailyExerciseSet set, int displaySetNumber) {
+    final l10n = context.l10n;
     final isAchieved = set.isAchieved;
 
     return Container(
@@ -531,21 +538,21 @@ class RoutineCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _Stat(
-                        label: 'Objetivo',
+                        label: l10n.routineCardTargetLabel,
                         value: '${set.targetReps} reps',
                       ),
                     ),
                     const SizedBox(width: 4),
                     Expanded(
                       child: _Stat(
-                        label: 'Peso',
+                        label: l10n.weightInputDefaultLabel,
                         value: formatWeightWithEquivalent(set.targetWeight),
                       ),
                     ),
                     const SizedBox(width: 4),
                     Expanded(
                       child: _Stat(
-                        label: 'Descanso',
+                        label: l10n.restInputDefaultLabel,
                         value: set.restTime.isNotEmpty
                             ? formatRestTimeDisplay(set.restTime)
                             : '-',
@@ -581,7 +588,7 @@ class RoutineCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 3),
                     Text(
-                      isAchieved ? 'Hecha' : 'Pendiente',
+                      isAchieved ? l10n.routineCardSetDone : l10n.routineCardSetPending,
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -610,7 +617,10 @@ class RoutineCard extends StatelessWidget {
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
-                      'Cliente realizó: ${set.actualReps ?? set.targetReps} reps • ${formatWeightWithEquivalent(set.actualWeight ?? set.targetWeight)}',
+                      l10n.routineCardClientDid(
+                        '${set.actualReps ?? set.targetReps}',
+                        formatWeightWithEquivalent(set.actualWeight ?? set.targetWeight),
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -630,22 +640,23 @@ class RoutineCard extends StatelessWidget {
   }
 
   void _confirmDelete(BuildContext context) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Eliminar rutina'),
-        content: Text('¿Seguro que deseas eliminar "${routine.exerciseName}"?'),
+        title: Text(l10n.routineCardDeleteTitle),
+        content: Text(l10n.routineCardDeleteConfirm(routine.exerciseName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               onDelete?.call();
             },
-            child: const Text('Eliminar', style: TextStyle(color: Colors.red)),
+            child: Text(l10n.commonDelete, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),

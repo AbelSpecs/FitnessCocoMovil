@@ -1,6 +1,10 @@
 import 'package:pyrosfitmovil/features/exercises/presentation/controllers/exercises_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:pyrosfitmovil/core/network/api_client.dart';
+import 'package:pyrosfitmovil/core/providers/locale_provider.dart';
 import 'package:pyrosfitmovil/core/utils/globals.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
 import 'package:pyrosfitmovil/core/router/route_tree.dart';
@@ -21,7 +25,11 @@ Future<void> main() async {
 
   const envFile = kReleaseMode ? '.env.production' : '.env.development';
   await dotenv.load(fileName: envFile);
-  await initializeDateFormatting('es_US', null);
+  await initializeDateFormatting('es', null);
+  await initializeDateFormatting('en', null);
+
+  final localeProvider = LocaleProvider();
+  await localeProvider.init();
 
   try {
     await Firebase.initializeApp();
@@ -38,6 +46,7 @@ Future<void> main() async {
 
   runApp(MultiProvider(
     providers: [
+      ChangeNotifierProvider.value(value: localeProvider),
       ChangeNotifierProvider.value(value: authProvider),
       ChangeNotifierProvider(create: (_) => StudentRoutinesProvider()),
       ChangeNotifierProvider(create: (_) => ExercisesProvider()),
@@ -52,12 +61,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.watch<LocaleProvider>().locale;
+
     return MaterialApp.router(
       scaffoldMessengerKey: scaffoldMessengerKey,
       routerConfig: router,
       title: 'PyrosFit',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
+      locale: locale,
+      supportedLocales: const [
+        Locale('es'),
+        Locale('en'),
+      ],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      localeResolutionCallback: (deviceLocale, supportedLocales) {
+        final resolved = LocaleProvider.resolveLocale(deviceLocale);
+        if (locale == null) {
+          ApiClient.setLanguage(resolved.languageCode);
+        }
+        return resolved;
+      },
     );
   }
 }

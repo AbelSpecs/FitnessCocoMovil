@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/models/release_note_model.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/release_notes_catalog.dart';
@@ -69,14 +70,19 @@ class WhatsNewBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
+    final localizedNote =
+        ReleaseNotesCatalog.localizeRelease(releaseNote, localeCode);
     final formattedDate =
-        DateFormat('d MMMM yyyy', 'es_US').format(releaseNote.releaseDate);
+        DateFormat('d MMMM yyyy', localeCode).format(localizedNote.releaseDate);
 
     // Obtener el rol actual para filtrar novedades relevantes
     final auth = context.watch<AuthProvider>();
     final userRole = auth.user?.role;
-    final visibleItems = releaseNote.filteredItemsFor(userRole);
-    final itemsToDisplay = visibleItems.isNotEmpty ? visibleItems : releaseNote.items;
+    final visibleItems = localizedNote.filteredItemsFor(userRole);
+    final itemsToDisplay =
+        visibleItems.isNotEmpty ? visibleItems : localizedNote.items;
 
     return Container(
       constraints: BoxConstraints(
@@ -144,9 +150,9 @@ class WhatsNewBottomSheet extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            const Text(
-                              'NOVEDADES',
-                              style: TextStyle(
+                            Text(
+                              l10n.releaseNotesWhatsNewHeader,
+                              style: const TextStyle(
                                 fontFamily: 'BebasNeue',
                                 fontSize: 24,
                                 letterSpacing: 1.5,
@@ -165,7 +171,7 @@ class WhatsNewBottomSheet extends StatelessWidget {
                                 ),
                               ),
                               child: Text(
-                                'v${releaseNote.version}${releaseNote.buildNumber != null ? '+${releaseNote.buildNumber}' : ''}',
+                                'v${localizedNote.version}${localizedNote.buildNumber != null ? '+${localizedNote.buildNumber}' : ''}',
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
@@ -196,12 +202,12 @@ class WhatsNewBottomSheet extends StatelessWidget {
               ),
             ),
 
-            if (releaseNote.subtitle != null && releaseNote.subtitle!.isNotEmpty) ...[
+            if (localizedNote.subtitle != null && localizedNote.subtitle!.isNotEmpty) ...[
               const SizedBox(height: 12),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Text(
-                  releaseNote.subtitle!,
+                  localizedNote.subtitle!,
                   style: const TextStyle(
                     fontSize: 14,
                     color: AppTheme.mutedForeground,
@@ -266,7 +272,7 @@ class WhatsNewBottomSheet extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
-                                      item.type.label,
+                                      item.type.localizedLabel(l10n),
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w800,
@@ -284,7 +290,7 @@ class WhatsNewBottomSheet extends StatelessWidget {
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
-                                        item.audience.label,
+                                        item.audience.localizedLabel(l10n),
                                         style: TextStyle(
                                           fontSize: 9,
                                           fontWeight: FontWeight.w800,
@@ -351,9 +357,9 @@ class WhatsNewBottomSheet extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text(
-                    '¡ENTENDIDO, A ENTRENAR!',
-                    style: TextStyle(
+                  child: Text(
+                    l10n.releaseNotesGotItTrain,
+                    style: const TextStyle(
                       fontFamily: 'BebasNeue',
                       fontSize: 20,
                       letterSpacing: 1.5,

@@ -1,5 +1,6 @@
 import 'package:pyrosfitmovil/core/widgets/expandable_text.dart';
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/exercise_model.dart';
 import 'package:pyrosfitmovil/features/exercises/presentation/widgets/video_thumbnail_badge.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
@@ -22,6 +23,7 @@ class ExerciseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final bool isCustomByCoach = exercise.coachId != null && exercise.coachId! > 0;
 
     return Container(
@@ -84,9 +86,9 @@ class ExerciseCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(color: Colors.blueAccent.withValues(alpha: 0.3)),
                         ),
-                        child: const Text(
-                          'Personalizado',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.exerciseBadgeCustom,
+                          style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                             color: Colors.lightBlueAccent,
@@ -110,9 +112,9 @@ class ExerciseCard extends StatelessWidget {
                               color: Colors.white54,
                             ),
                             const SizedBox(width: 4),
-                            const Text(
-                              'Biblioteca base',
-                              style: TextStyle(
+                            Text(
+                              l10n.exerciseBadgeBaseLibrary,
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white54,
@@ -143,7 +145,7 @@ class ExerciseCard extends StatelessWidget {
                 ExpandableText(
                   text: exercise.description?.trim().isNotEmpty == true
                       ? exercise.description!
-                      : 'Sin descripción técnica registrada.',
+                      : l10n.exerciseNoDescription,
                   maxLines: 2,
                   style: const TextStyle(
                     fontSize: 12,
@@ -163,14 +165,14 @@ class ExerciseCard extends StatelessWidget {
                       InkWell(
                         onTap: onPlayVideo,
                         borderRadius: BorderRadius.circular(8),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.play_circle_fill_rounded, size: 16, color: AppTheme.primaryGlow),
-                              SizedBox(width: 4),
-                              Text('Ver video', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+                              const Icon(Icons.play_circle_fill_rounded, size: 16, color: AppTheme.primaryGlow),
+                              const SizedBox(width: 4),
+                              Text(l10n.exerciseWatchVideo, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
                             ],
                           ),
                         ),
@@ -181,26 +183,26 @@ class ExerciseCard extends StatelessWidget {
                       IconButton(
                         icon: const Icon(Icons.edit_outlined, size: 18, color: Colors.white70),
                         onPressed: onEdit,
-                        tooltip: 'Editar ejercicio',
+                        tooltip: l10n.exerciseEditTooltip,
                         visualDensity: VisualDensity.compact,
                       ),
                       IconButton(
                         icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
                         onPressed: onDelete,
-                        tooltip: 'Eliminar ejercicio',
+                        tooltip: l10n.exerciseDeleteTooltip,
                         visualDensity: VisualDensity.compact,
                       ),
                     ] else ...[
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.lock_outline_rounded, size: 13, color: Colors.white38),
-                            SizedBox(width: 4),
+                            const Icon(Icons.lock_outline_rounded, size: 13, color: Colors.white38),
+                            const SizedBox(width: 4),
                             Text(
-                              'Solo lectura',
-                              style: TextStyle(color: Colors.white38, fontSize: 11),
+                              l10n.exerciseReadOnly,
+                              style: const TextStyle(color: Colors.white38, fontSize: 11),
                             ),
                           ],
                         ),

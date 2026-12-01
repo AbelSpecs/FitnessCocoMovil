@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_pull_to_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -66,7 +67,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
         TutorialService.instance.markTutorialCompleted(TutorialService.homeDashboardTour);
       },
     );
-    initializeDateFormatting('es_US', null).then((_) => _loadData());
+    Future.wait([
+      initializeDateFormatting('es', null),
+      initializeDateFormatting('en', null),
+    ]).then((_) => _loadData());
   }
 
   @override
@@ -214,6 +218,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   void _showFreezeShieldDialog(int? studentId) {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (ctx) => FreezeShieldDialog(
@@ -230,14 +235,14 @@ class _StudentDashboardState extends State<StudentDashboard> {
               });
               messenger.showSnackBar(
                 SnackBar(
-                  content: const Row(
+                  content: Row(
                     children: [
-                      Icon(Icons.shield, color: Color(0xFF38BDF8), size: 20),
-                      SizedBox(width: 10),
+                      const Icon(Icons.shield, color: Color(0xFF38BDF8), size: 20),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          '¡Escudo de Hielo activado! Tu racha está protegida ante inactividad 🛡️❄️',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          l10n.dashboardShieldActivated,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],
@@ -256,7 +261,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
             if (mounted) {
               messenger.showSnackBar(
                 SnackBar(
-                  content: const Text('No se pudo usar el escudo de hielo. Intenta nuevamente.'),
+                  content: Text(l10n.dashboardShieldError),
                   backgroundColor: Colors.red.shade900,
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -271,13 +276,14 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   int get _maxWeightLifted => calculateMaxWeightLifted(_weeklyExercises).toInt();
 
-  String get _dailyFocus {
-    if (_dailyExercises.isEmpty) return 'Descanso';
+  String _dailyFocus(BuildContext context) {
+    final restLabel = context.l10n.dashboardRestDay;
+    if (_dailyExercises.isEmpty) return restLabel;
     final groups = _dailyExercises
         .map((e) => e.muscleGroupName)
         .where((name) => name.isNotEmpty)
         .toSet();
-    return groups.isNotEmpty ? groups.join(', ') : 'Descanso';
+    return groups.isNotEmpty ? groups.join(', ') : restLabel;
   }
 
   @override
@@ -335,9 +341,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              '¡Hola,',
-                              style: TextStyle(
+                            Text(
+                              context.l10n.dashboardGreeting,
+                              style: const TextStyle(
                                 fontSize: 13,
                                 color: Colors.grey,
                                 height: 1.1,
@@ -363,13 +369,13 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   PyrosShowcase(
                     scope: 'student_dashboard_tour',
                     showcaseKey: _streakTourKey,
-                    title: 'Tu Racha y Escudos',
-                    description: 'Lleva la cuenta de tus días consecutivos entrenando, tu récord de peso y usa tus Escudos de Hielo para proteger tu racha si descansas.',
+                    title: context.l10n.dashboardTourStreakTitle,
+                    description: context.l10n.dashboardTourStreakDesc,
                     hasNext: true,
                     child: PyrosStreakCard(
                       streak: _streak,
                       shields: _shields,
-                      dailyFocus: _dailyFocus,
+                      dailyFocus: _dailyFocus(context),
                       dailyExercisesNum: _dailyExercises.length,
                       prRecord: _maxWeightLifted > 0 ? _maxWeightLifted : 100,
                       onUseShield: () => _showFreezeShieldDialog(auth.user?.studentId),
@@ -381,8 +387,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   PyrosShowcase(
                     scope: 'student_dashboard_tour',
                     showcaseKey: _routineTourKey,
-                    title: 'Rutina del Día',
-                    description: 'Pulsa aquí para ingresar directamente a tu sesión de hoy, marcar tus repeticiones y registrar tus récords personales.',
+                    title: context.l10n.dashboardTourRoutineTitle,
+                    description: context.l10n.dashboardTourRoutineDesc,
                     hasNext: true,
                     child: SizedBox(
                       width: double.infinity,
@@ -414,8 +420,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
                         ),
                         child: Text(
                           _completed
-                              ? 'Rutina completada ✅'
-                              : 'Completar Rutina de Hoy 💪',
+                              ? context.l10n.dashboardRoutineCompleted
+                              : context.l10n.dashboardCompleteTodayRoutine,
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -431,16 +437,16 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   PyrosShowcase(
                     scope: 'student_dashboard_tour',
                     showcaseKey: _activityTourKey,
-                    title: 'Historial de Entrenamientos',
-                    description: 'Revisa tus sesiones completadas previamente y comprueba tu constancia en el gimnasio semana a semana.',
+                    title: context.l10n.dashboardTourActivityTitle,
+                    description: context.l10n.dashboardTourActivityDesc,
                     hasNext: false,
-                    finishButtonText: 'Entendido',
+                    finishButtonText: context.l10n.commonUnderstood,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'ACTIVIDAD RECIENTE',
-                          style: TextStyle(
+                        Text(
+                          context.l10n.dashboardRecentActivity,
+                          style: const TextStyle(
                             color: Colors.grey,
                             fontSize: 11,
                             letterSpacing: 2.0,
@@ -457,10 +463,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: AppTheme.border.withValues(alpha: 0.5)),
                             ),
-                            child: const Center(
+                            child: Center(
                               child: Text(
-                                'No existen actividades recientes',
-                                style: TextStyle(color: Colors.grey, fontSize: 13),
+                                context.l10n.dashboardNoRecentActivity,
+                                style: const TextStyle(color: Colors.grey, fontSize: 13),
                               ),
                             ),
                           )
@@ -484,9 +490,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'ESTA SEMANA',
-                          style: TextStyle(
+                        Text(
+                          context.l10n.dashboardThisWeek,
+                          style: const TextStyle(
                             color: Colors.grey,
                             fontSize: 11,
                             letterSpacing: 2.0,
@@ -494,9 +500,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Plan',
-                          style: TextStyle(
+                        Text(
+                          context.l10n.dashboardPlan,
+                          style: const TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
@@ -590,9 +596,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
   }
 
   Widget _buildWeeklyPlanRow(DateTime date, bool isToday) {
+    final localeCode = Localizations.localeOf(context).languageCode;
     final dateString = DateFormat('yyyy-MM-dd').format(date);
-    final dayName = DateFormat('EEEE', 'es_US').format(date);
-    final dayShort = DateFormat('E', 'es_US').format(date);
+    final dayName = DateFormat('EEEE', localeCode).format(date);
+    final dayShort = DateFormat('E', localeCode).format(date);
 
     final dayExercises = _weeklyExercises
         .where((ex) => ex.scheduledDate.split('T')[0] == dateString)
@@ -600,7 +607,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     final isRest = dayExercises.isEmpty;
     final focus = dayExercises.isNotEmpty
         ? dayExercises.first.muscleGroupName
-        : 'Descanso';
+        : context.l10n.dashboardRestDay;
 
     return InkWell(
       onTap: () {

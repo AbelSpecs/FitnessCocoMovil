@@ -1,4 +1,5 @@
 import 'package:pyrosfitmovil/core/widgets/pyros_pull_to_refresh.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/utils/exercise_filter.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
 import 'package:pyrosfitmovil/core/services/student_service.dart';
@@ -182,45 +183,69 @@ class _RankingScreenState extends State<RankingScreen> {
     }
   }
 
-  String _formatMetricValue(int value, RankingMetric metric) {
+  String _formatMetricValue(BuildContext context, int value, RankingMetric metric) {
     if (metric == RankingMetric.points) {
-      return NumberFormat.decimalPattern('es_ES').format(value);
+      final localeCode = Localizations.localeOf(context).languageCode;
+      return NumberFormat.decimalPattern(localeCode).format(value);
     }
     return value.toString();
   }
 
-  String _getMetricUnit(RankingMetric metric) {
+  String _getMetricUnit(BuildContext context, RankingMetric metric) {
+    final l10n = context.l10n;
     switch (metric) {
       case RankingMetric.streak:
-        return 'días';
+        return l10n.commonDays;
       case RankingMetric.points:
         return 'pts';
       case RankingMetric.longestStreak:
-        return 'días';
+        return l10n.commonDays;
     }
   }
 
-  List<AthleteRankingInfo> _getAthletesData(int currentStudentId, bool isIndependent) {
+  String _getLocalizedPeriod(BuildContext context, String periodKey) {
+    final l10n = context.l10n;
+    switch (periodKey) {
+      case 'Semana':
+        return l10n.rankingPeriodWeek;
+      case 'Temporada':
+        return l10n.rankingPeriodSeason;
+      case 'Mes':
+      default:
+        return l10n.rankingPeriodMonth;
+    }
+  }
+
+  List<AthleteRankingInfo> _getAthletesData(
+    BuildContext context,
+    int currentStudentId,
+    bool isIndependent,
+  ) {
+    final l10n = context.l10n;
     final effectiveScope = isIndependent ? 'global' : _scope;
     final rawList = effectiveScope == 'coach' ? _coachLeaderboard : _globalLeaderboard;
-    final coachLabel = effectiveScope == 'coach' ? 'Tu Equipo' : 'Global';
+    final coachLabel = effectiveScope == 'coach'
+        ? l10n.rankingCoachLabelTeam
+        : l10n.rankingCoachLabelGlobal;
 
     return mapLeaderboardToAthletes(
       rawList,
       currentStudentId: currentStudentId,
       coachLabel: coachLabel,
       studentToUserMap: _studentToUserMap,
+      l10n: l10n,
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final auth = context.watch<AuthProvider>();
     final user = auth.user;
     final isIndependent = isUserIndependent(user);
     final currentStudentId = user?.studentId ?? 0;
 
-    final athletes = _getAthletesData(currentStudentId, isIndependent);
+    final athletes = _getAthletesData(context, currentStudentId, isIndependent);
 
     // Ordenar por métrica seleccionada
     final ranked = [...athletes]..sort((a, b) {
@@ -264,9 +289,9 @@ class _RankingScreenState extends State<RankingScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              const Text(
-                'PODIO & RANKING',
-                style: TextStyle(
+              Text(
+                l10n.rankingTitle,
+                style: const TextStyle(
                   fontFamily: 'BebasNeue',
                   fontSize: 24,
                   letterSpacing: 1.5,
@@ -278,7 +303,7 @@ class _RankingScreenState extends State<RankingScreen> {
           actions: [
             IconButton(
               icon: const Icon(Icons.help_outline_rounded, color: AppTheme.primaryGlow, size: 20),
-              tooltip: 'Ver tour de ranking',
+              tooltip: l10n.rankingTourTooltip,
               onPressed: () {
                 _startRankingTour();
               },
@@ -299,8 +324,8 @@ class _RankingScreenState extends State<RankingScreen> {
                       // Subtítulo
                       Text(
                         isIndependent
-                            ? 'Escala posiciones en la clasificación global de atletas PyrosFit.'
-                            : 'Compite con tu equipo y escala en la clasificación global de PyrosFit.',
+                            ? l10n.rankingSubtitleIndependent
+                            : l10n.rankingSubtitleTeam,
                         style: const TextStyle(
                           color: Colors.grey,
                           fontSize: 13,
@@ -322,7 +347,7 @@ class _RankingScreenState extends State<RankingScreen> {
                               Expanded(
                                 child: _buildScopeTab(
                                   key: 'coach',
-                                  label: 'Tu Coach / Equipo',
+                                  label: l10n.rankingScopeTeam,
                                   icon: Icons.groups_rounded,
                                 ),
                               ),
@@ -331,7 +356,7 @@ class _RankingScreenState extends State<RankingScreen> {
                             Expanded(
                               child: _buildScopeTab(
                                 key: 'global',
-                                label: 'Global PyrosFit',
+                                label: l10n.rankingScopeGlobal,
                                 icon: Icons.public_rounded,
                               ),
                             ),
@@ -344,8 +369,8 @@ class _RankingScreenState extends State<RankingScreen> {
                       PyrosShowcase(
                         scope: 'ranking_tour',
                         showcaseKey: _metricsTourKey,
-                        title: 'Métricas de Competición',
-                        description: 'Compara tu rendimiento por Racha de días activos, Puntos o Récord histórico, y ajusta el período de evaluación.',
+                        title: l10n.rankingTourMetricsTitle,
+                        description: l10n.rankingTourMetricsDesc,
                         hasNext: true,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -357,19 +382,19 @@ class _RankingScreenState extends State<RankingScreen> {
                                 children: [
                                   _buildMetricChip(
                                     metric: RankingMetric.streak,
-                                    label: 'Racha actual',
+                                    label: l10n.rankingMetricCurrentStreak,
                                     icon: Icons.local_fire_department,
                                   ),
                                   const SizedBox(width: 6),
                                   _buildMetricChip(
                                     metric: RankingMetric.points,
-                                    label: 'Puntos',
+                                    label: l10n.rankingMetricPoints,
                                     icon: Icons.auto_awesome,
                                   ),
                                   const SizedBox(width: 6),
                                   _buildMetricChip(
                                     metric: RankingMetric.longestStreak,
-                                    label: 'Récord histórico',
+                                    label: l10n.rankingMetricLongestStreak,
                                     icon: Icons.military_tech_rounded,
                                   ),
                                 ],
@@ -402,7 +427,7 @@ class _RankingScreenState extends State<RankingScreen> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Text(
-                                      p,
+                                      _getLocalizedPeriod(context, p),
                                       style: TextStyle(
                                         color: isSelected ? AppTheme.primaryGlow : Colors.grey,
                                         fontSize: 10,
@@ -424,10 +449,10 @@ class _RankingScreenState extends State<RankingScreen> {
                         PyrosShowcase(
                           scope: 'ranking_tour',
                           showcaseKey: _podiumTourKey,
-                          title: 'Podio de Atletas',
-                          description: 'Los 3 atletas más constantes lideran el podio con insignias y coronas de honor.',
+                          title: l10n.rankingTourPodiumTitle,
+                          description: l10n.rankingTourPodiumDesc,
                           hasNext: true,
-                          child: _buildPodium(ranked.sublist(0, 3)),
+                          child: _buildPodium(context, ranked.sublist(0, 3)),
                         ),
                         const SizedBox(height: 18),
                       ],
@@ -437,11 +462,12 @@ class _RankingScreenState extends State<RankingScreen> {
                         PyrosShowcase(
                           scope: 'ranking_tour',
                           showcaseKey: _myCardTourKey,
-                          title: 'Tu Posición Actual',
-                          description: 'Aquí ves tu posición exacta en la tabla, tus puntos y la diferencia para escalar al siguiente puesto.',
+                          title: l10n.rankingTourMyPositionTitle,
+                          description: l10n.rankingTourMyPositionDesc,
                           hasNext: false,
-                          finishButtonText: 'Entendido',
+                          finishButtonText: l10n.commonUnderstood,
                           child: _buildMyPositionCard(
+                            context: context,
                             me: me,
                             myIndex: myIndex,
                             aboveMe: aboveMe,
@@ -456,7 +482,7 @@ class _RankingScreenState extends State<RankingScreen> {
                         onChanged: (val) => setState(() => _searchQuery = val),
                         style: const TextStyle(color: Colors.white, fontSize: 14),
                         decoration: InputDecoration(
-                          hintText: 'Buscar alumno…',
+                          hintText: l10n.coachSearchStudentHint,
                           hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
                           prefixIcon: const Icon(Icons.search, color: Colors.grey, size: 20),
                           filled: true,
@@ -488,14 +514,14 @@ class _RankingScreenState extends State<RankingScreen> {
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: AppTheme.border.withValues(alpha: 0.4)),
                           ),
-                          child: const Column(
+                          child: Column(
                             children: [
-                              Icon(Icons.person_search, color: Colors.grey, size: 36),
-                              SizedBox(height: 12),
+                              const Icon(Icons.person_search, color: Colors.grey, size: 36),
+                              const SizedBox(height: 12),
                               Text(
-                                'No se encontraron alumnos en esta clasificación.',
+                                l10n.rankingEmptySearch,
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.grey, fontSize: 13),
+                                style: const TextStyle(color: Colors.grey, fontSize: 13),
                               ),
                             ],
                           ),
@@ -510,6 +536,7 @@ class _RankingScreenState extends State<RankingScreen> {
                             final athlete = filtered[index];
                             final position = ranked.indexOf(athlete) + 1;
                             return _buildRankRow(
+                              context: context,
                               athlete: athlete,
                               position: position,
                               maxVal: maxVal,
@@ -613,7 +640,8 @@ class _RankingScreenState extends State<RankingScreen> {
     );
   }
 
-  Widget _buildPodium(List<AthleteRankingInfo> topThree) {
+  Widget _buildPodium(BuildContext context, List<AthleteRankingInfo> topThree) {
+    final l10n = context.l10n;
     // 2º puesto (índice 1), 1º puesto (índice 0), 3º puesto (índice 2)
     final order = [1, 0, 2];
     final podiumHeights = [75.0, 105.0, 60.0];
@@ -635,7 +663,7 @@ class _RankingScreenState extends State<RankingScreen> {
               const Icon(Icons.military_tech_rounded, color: AppTheme.primary, size: 16),
               const SizedBox(width: 6),
               Text(
-                'PODIO · $_period'.toUpperCase(),
+                l10n.rankingPodiumHeader(_getLocalizedPeriod(context, _period)).toUpperCase(),
                 style: const TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -656,7 +684,7 @@ class _RankingScreenState extends State<RankingScreen> {
               final height = podiumHeights[i];
               final label = podiumLabels[i];
               final val = _getValueForMetric(a, _metric);
-              final unit = _getMetricUnit(_metric);
+              final unit = _getMetricUnit(context, _metric);
 
               return Expanded(
                 child: Padding(
@@ -715,7 +743,7 @@ class _RankingScreenState extends State<RankingScreen> {
 
                       // Valor métrica
                       Text(
-                        '${_formatMetricValue(val, _metric)} $unit',
+                        '${_formatMetricValue(context, val, _metric)} $unit',
                         style: const TextStyle(
                           color: Colors.grey,
                           fontSize: 10,
@@ -761,14 +789,16 @@ class _RankingScreenState extends State<RankingScreen> {
   }
 
   Widget _buildMyPositionCard({
+    required BuildContext context,
     required AthleteRankingInfo me,
     required int myIndex,
     required AthleteRankingInfo? aboveMe,
     required int gap,
   }) {
+    final l10n = context.l10n;
     final valAbove = aboveMe != null ? _getValueForMetric(aboveMe, _metric) : 0;
     final myVal = _getValueForMetric(me, _metric);
-    final unit = _getMetricUnit(_metric);
+    final unit = _getMetricUnit(context, _metric);
 
     final double progress = (aboveMe != null && valAbove > 0)
         ? (myVal / valAbove).clamp(0.0, 1.0)
@@ -808,9 +838,9 @@ class _RankingScreenState extends State<RankingScreen> {
                   height: 1.0,
                 ),
               ),
-              const Text(
-                'TU PUESTO',
-                style: TextStyle(
+              Text(
+                l10n.rankingYourRank,
+                style: const TextStyle(
                   fontSize: 8,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.0,
@@ -862,8 +892,12 @@ class _RankingScreenState extends State<RankingScreen> {
                 const SizedBox(height: 4),
                 Text(
                   aboveMe != null
-                      ? '${_formatMetricValue(gap, _metric)} $unit para alcanzar a ${aboveMe.name.split(' ')[0]}'
-                      : '¡Estás en la cima! Defiende tu puesto.',
+                      ? l10n.rankingGapToReach(
+                          _formatMetricValue(context, gap, _metric),
+                          unit,
+                          aboveMe.name.split(' ')[0],
+                        )
+                      : l10n.rankingOnTop,
                   style: const TextStyle(
                     color: Colors.grey,
                     fontSize: 11,
@@ -906,12 +940,14 @@ class _RankingScreenState extends State<RankingScreen> {
   }
 
   Widget _buildRankRow({
+    required BuildContext context,
     required AthleteRankingInfo athlete,
     required int position,
     required int maxVal,
   }) {
+    final l10n = context.l10n;
     final val = _getValueForMetric(athlete, _metric);
-    final unit = _getMetricUnit(_metric);
+    final unit = _getMetricUnit(context, _metric);
     final double pct = maxVal > 0 ? (val / maxVal).clamp(0.0, 1.0) : 0.0;
 
     return Container(
@@ -997,9 +1033,9 @@ class _RankingScreenState extends State<RankingScreen> {
                                 color: AppTheme.primary,
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Text(
-                                'TÚ',
-                                style: TextStyle(
+                              child: Text(
+                                l10n.rankingYouBadge,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 8,
                                   fontWeight: FontWeight.w900,
@@ -1032,7 +1068,7 @@ class _RankingScreenState extends State<RankingScreen> {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: _formatMetricValue(val, _metric),
+                            text: _formatMetricValue(context, val, _metric),
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,

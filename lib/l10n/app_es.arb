@@ -1,0 +1,1102 @@
+{
+  "@@locale": "es",
+
+  "commonCancel": "Cancelar",
+  "commonSave": "Guardar",
+  "commonConfirm": "Confirmar",
+  "commonRetry": "Reintentar",
+  "commonClose": "Cerrar",
+  "commonDelete": "Eliminar",
+  "commonEdit": "Editar",
+  "commonLoading": "Cargando...",
+  "commonLoadingShort": "Cargando",
+  "commonError": "Error",
+  "commonUnderstood": "Entendido",
+  "commonComingSoon": "Próximamente",
+  "commonSend": "Enviar",
+  "commonSending": "Enviando...",
+  "commonNext": "Siguiente",
+  "commonPrevious": "Anterior",
+  "commonRequiredField": "Campo requerido",
+  "commonCopyright": "© {year} PyrosFit. Todos los derechos reservados.",
+  "@commonCopyright": {
+    "placeholders": { "year": { "type": "int" } }
+  },
+
+  "navHome": "Inicio",
+  "navClients": "Clientes",
+  "navRoutine": "Rutina",
+  "navRanking": "Podio",
+  "navProfile": "Perfil",
+
+  "languageTitle": "Idioma",
+  "languageDialogTitle": "Seleccionar idioma",
+  "languageAuto": "Automático (según región)",
+  "languageAutoSubtitle": "Usa el idioma configurado en tu dispositivo",
+  "languageSpanish": "Español",
+  "languageEnglish": "English",
+
+  "profileAccountSecurity": "Cuenta y Seguridad",
+  "profileUserRole": "Rol de usuario",
+  "profileRoleCoach": "Entrenador (Coach)",
+  "profileRoleStudent": "Alumno",
+  "profileMember": "Miembro",
+  "profileMemberSubtitle": "Gestiona tu membresía",
+  "profileSupport": "Soporte y Reportar Bug",
+  "profileSupportSubtitle": "Enviar un reporte de error o sugerencia",
+  "profileTerms": "Términos & Privacidad",
+  "profileTermsSubtitle": "Condiciones de servicio y política de datos",
+  "profileDeleteAccount": "Dar de baja mi cuenta",
+  "profileDeleteAccountSubtitle": "Eliminar permanentemente tu cuenta y datos",
+  "profileLogout": "Cerrar sesión",
+
+  "supportTitleTicket": "Soporte y Reporte de Bugs",
+  "supportTitleDelete": "Dar de baja mi cuenta",
+  "supportTitlePayments": "Pagos",
+  "supportReload": "Recargar",
+  "supportLoadErrorTitle": "No se pudo cargar el portal de soporte",
+  "supportLoadErrorSubtitle": "Verifica tu conexión a internet e intenta nuevamente.",
+  "supportLoadingPortal": "Abriendo portal...",
+
+  "errorTitle": "Algo salió mal",
+  "errorSubtitle": "Ocurrió un error inesperado. Por favor, intenta nuevamente.",
+  "errorTryAgain": "Intentar de nuevo",
+  "errorGoHome": "Ir al inicio",
+
+  "authLoginSuccess": "¡Logueado con éxito!",
+  "authLoginTitle": "Iniciar Sesión",
+  "authLoginSubtitle": "Ingresa tus credenciales para continuar",
+  "authUsernameLabel": "Usuario",
+  "authUsernameHint": "usuario",
+  "authPasswordLabel": "Contraseña",
+  "authForgotPasswordLink": "¿Olvidaste tu contraseña?",
+  "authAcceptTermsPrefix": "He leído y acepto los ",
+  "authTermsAndConditions": "Términos y Condiciones",
+  "authAcceptTermsAnd": " y la ",
+  "authPrivacyPolicy": "Política de Privacidad",
+  "authSignInButton": "Ingresar",
+  "authAreYouCoach": "¿Eres entrenador? ",
+  "authRegisterHere": "Regístrate Aquí",
+  "authWantToTrain": "¿Quieres entrenar? ",
+  "authCreateAccountHere": "Crea tu cuenta Aquí",
+  "authClientInviteNote": "* Si eres cliente, pídele a tu entrenador que te comparta el link de registro.",
+
+  "authRegisterCoachTitle": "Crear Cuenta",
+  "authRegisterStudentTitle": "Información Personal",
+  "authRegisterStudentSubtitle": "Cuéntanos sobre ti para personalizar tu entrenamiento",
+  "authRegisterSuccessTitle": "¡Registro exitoso!",
+  "authRegisterCoachSuccessMessage": "Gracias {firstName}, tu cuenta de entrenador ha sido creada correctamente. Ya puedes iniciar sesión.",
+  "@authRegisterCoachSuccessMessage": {
+    "placeholders": { "firstName": { "type": "String" } }
+  },
+  "authRegisterStudentSuccessMessage": "Gracias {firstName}, tus datos se han registrado correctamente. Ya puedes iniciar sesión.",
+  "@authRegisterStudentSuccessMessage": {
+    "placeholders": { "firstName": { "type": "String" } }
+  },
+  "authRegisterUserIdError": "No se pudo obtener el identificador del usuario registrado.",
+  "authRegisterButton": "Registrar",
+  "authAlreadyHaveAccount": "¿Ya tienes cuenta? ",
+  "authSignInLink": "Inicia sesión",
+  "authStep1Title": "Paso 1 de {total}: Información básica",
+  "@authStep1Title": {
+    "placeholders": { "total": { "type": "int" } }
+  },
+  "authStep2Title": "Paso 2 de {total}: Información adicional",
+  "@authStep2Title": {
+    "placeholders": { "total": { "type": "int" } }
+  },
+  "authStep3Title": "Paso 3 de 3: Entrenamiento",
+  "authFirstNameLabel": "Nombre",
+  "authLastNameLabel": "Apellido",
+  "authEmailLabel": "Email",
+  "authEmailHint": "tu@email.com",
+  "authUsernameInputHint": "Nombre de usuario",
+  "authConfirmPasswordLabel": "Confirmar Contraseña",
+  "authBirthdateLabel": "Fecha de Nacimiento",
+  "authBirthdateHint": "Selecciona tu fecha",
+  "authCountryLabel": "País",
+  "authCountryHint": "Selecciona tu país",
+  "authCityLabel": "Ciudad",
+  "authCityHint": "Selecciona la ciudad",
+  "authPhoneLabel": "Teléfono",
+  "authAddressLabel": "Dirección",
+  "authWeightKgLabel": "Peso (kg)",
+  "authGoalsLabel": "Objetivos",
+  "goalMuscle": "Ganancia muscular",
+  "goalFatLoss": "Perder grasa",
+  "goalStrength": "Ganar fuerza",
+  "goalEndurance": "Ganar resistencia",
+
+  "authErrFirstNameRequired": "El nombre es obligatorio",
+  "authErrLastNameRequired": "El apellido es obligatorio",
+  "authErrEmailRequired": "El email es obligatorio",
+  "authErrEmailInvalid": "Introduce un correo electrónico válido",
+  "authErrUsernameRequired": "El usuario es obligatorio",
+  "authErrPasswordMismatch": "Las contraseñas no coinciden",
+  "authErrPasswordMinLength": "La contraseña debe tener al menos 8 caracteres",
+  "authErrBirthdateRequired": "Selecciona una fecha de nacimiento",
+  "authErrBirthdateInvalid": "Ingresa una fecha de nacimiento válida",
+  "authErrCountryRequired": "Selecciona un país",
+  "authErrCityRequired": "Selecciona una ciudad",
+  "authErrPhoneCodeRequired": "El código de teléfono es obligatorio",
+  "authErrPhoneRequired": "El teléfono es obligatorio",
+  "authErrPhoneDigits": "El número de teléfono debe tener {digits} dígitos para {country}",
+  "@authErrPhoneDigits": {
+    "placeholders": {
+      "digits": { "type": "int" },
+      "country": { "type": "String" }
+    }
+  },
+  "authErrSelectedCountry": "el país seleccionado",
+  "authErrAddressRequired": "La dirección es obligatoria",
+  "authErrWeightRange": "El peso debe estar entre 30 y 300 kg",
+  "authErrGoalRequired": "Debes seleccionar un objetivo",
+
+  "authForgotHeader": "RECUPERACIÓN DE CONTRASEÑA",
+  "authForgotTitle": "¿Olvidaste tu contraseña?",
+  "authForgotSubtitle": "No te preocupes. Ingresa tu correo electrónico y te enviaremos un enlace seguro para restablecerla.",
+  "authForgotEmailLabel": "CORREO ELECTRÓNICO",
+  "authForgotEmailHint": "tu@correo.com",
+  "authForgotEmailEmpty": "Por favor ingresa tu correo electrónico",
+  "authForgotEmailInvalid": "Ingresa un correo electrónico válido",
+  "authForgotSendLink": "Enviar enlace de recuperación",
+  "authForgotBackToLogin": "Volver a Iniciar Sesión",
+  "authForgotResendSuccess": "Correo de recuperación reenviado con éxito.",
+  "authForgotEmailSentBadge": "CORREO ENVIADO",
+  "authForgotCheckInboxTitle": "¡Revisa tu bandeja!",
+  "authForgotCheckInboxSubtitle": "Hemos enviado un mensaje a {email} con el enlace seguro para restablecer tu contraseña.",
+  "@authForgotCheckInboxSubtitle": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "authForgotLinkValidityTitle": "Vigencia del enlace:",
+  "authForgotLinkValidityDesc": "Por motivos de seguridad, el enlace expirará en 2 horas. Si no lo encuentras en tu bandeja principal, revisa tu carpeta de Spam.",
+  "authForgotResendCountdown": "Reenviar en ({seconds}s)",
+  "@authForgotResendCountdown": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "authForgotResendPrompt": "¿No recibiste el correo? Reenviar",
+  "authForgotBackToSignIn": "Volver al Inicio de Sesión",
+
+  "authResetHeader": "RESTABLECER CONTRASEÑA",
+  "authResetTitle": "Crea tu nueva contraseña",
+  "authResetSubtitle": "Ingresa tu nueva clave de acceso para tu cuenta de PyrosFit.",
+  "authResetMissingToken": "El enlace no contiene el token o código de restablecimiento requerido.",
+  "authResetNewPasswordLabel": "NUEVA CONTRASEÑA",
+  "authResetMinLengthHint": "Mínimo 8 caracteres",
+  "authResetStrongPasswordHint": "Incluye mayúsculas y números (recomendado)",
+  "authResetConfirmPasswordLabel": "CONFIRMAR CONTRASEÑA",
+  "authResetPasswordsMatch": "Coinciden",
+  "authResetRepeatPasswordHint": "Repite la contraseña",
+  "authResetUpdating": "Actualizando contraseña...",
+  "authResetButton": "Restablecer Contraseña",
+  "authResetRemembered": "¿Recordaste tu clave? ",
+  "authResetSuccessBadge": "CAMBIO CONFIRMADO",
+  "authResetSuccessTitle": "¡Contraseña actualizada!",
+  "authResetSuccessSubtitle": "La contraseña de tu cuenta PyrosFit ha sido cambiada exitosamente. Ya puedes iniciar sesión con tu nueva clave de acceso.",
+  "authResetInvalidBadge": "ENLACE NO VÁLIDO",
+  "authResetInvalidTitle": "Enlace no válido o expirado",
+  "authResetInvalidDefault": "El enlace para restablecer tu contraseña ha caducado (vigencia de 2 horas) o ya fue utilizado anteriormente.",
+  "authResetRequestNewLink": "Solicitar nuevo enlace",
+
+  "authConfirmHeader": "ACTIVACIÓN DE CUENTA",
+  "authConfirmMissingToken": "El enlace no contiene el token o código de activación requerido.",
+  "authConfirmExpiredDefault": "El enlace de activación ha expirado o ya ha sido utilizado.",
+  "authConfirmValidatingTitle": "Validando tu cuenta...",
+  "authConfirmValidatingSubtitle": "Estamos verificando tu enlace de activación en nuestros servidores. Solo tomará unos segundos.",
+  "authConfirmProcessing": "Procesando confirmación segura",
+  "authConfirmSuccessBadge": "Cuenta Verificada",
+  "authConfirmSuccessTitle": "¡Tu cuenta ha sido validada!",
+  "authConfirmSuccessSubtitle": "Tu dirección de correo ha sido confirmada con éxito. Ya puedes iniciar sesión con tus credenciales y acceder a tus entrenamientos.",
+  "authConfirmErrorBadge": "Enlace No Válido",
+  "authConfirmErrorDefault24h": "El enlace de activación ha caducado (límite de 24 horas) o ya ha sido utilizado para validar tu cuenta.",
+  "authConfirmGoToLogin": "Ir al Inicio de Sesión",
+  "authConfirmCreateNewAccount": "Crear una nueva cuenta",
+
+  "homeTooltipWhatsNew": "Novedades de la versión",
+  "homeTooltipTour": "Ver tour interactivo",
+  "homeMenuProfile": "Mi Perfil",
+  "homeMenuReleaseNotes": "Historial de Novedades",
+
+  "dashboardGreeting": "¡Hola,",
+  "dashboardRestDay": "Descanso",
+  "dashboardTourStreakTitle": "Tu Racha y Escudos",
+  "dashboardTourStreakDesc": "Lleva la cuenta de tus días consecutivos entrenando, tu récord de peso y usa tus Escudos de Hielo para proteger tu racha si descansas.",
+  "dashboardTourRoutineTitle": "Rutina del Día",
+  "dashboardTourRoutineDesc": "Pulsa aquí para ingresar directamente a tu sesión de hoy, marcar tus repeticiones y registrar tus récords personales.",
+  "dashboardTourActivityTitle": "Historial de Entrenamientos",
+  "dashboardTourActivityDesc": "Revisa tus sesiones completadas previamente y comprueba tu constancia en el gimnasio semana a semana.",
+  "dashboardRoutineCompleted": "Rutina completada ✅",
+  "dashboardCompleteTodayRoutine": "Completar Rutina de Hoy 💪",
+  "dashboardRecentActivity": "ACTIVIDAD RECIENTE",
+  "dashboardNoRecentActivity": "No existen actividades recientes",
+  "dashboardThisWeek": "ESTA SEMANA",
+  "dashboardPlan": "Plan",
+  "dashboardShieldActivated": "¡Escudo de Hielo activado! Tu racha está protegida ante inactividad 🛡️❄️",
+  "dashboardShieldError": "No se pudo usar el escudo de hielo. Intenta nuevamente.",
+
+  "streakMaxWeight": "Peso Máx",
+  "streakIceShieldsTitle": "Escudos de Hielo 🛡️",
+  "streakIceShieldsDialogTitle": "Escudos de Hielo 🛡️❄️",
+  "streakIceShieldsHas": "Protegen tu racha ante un día de inactividad",
+  "streakIceShieldsNone": "No tienes escudos disponibles en este momento",
+  "streakIceShieldsAvail": "{count} disp.",
+  "@streakIceShieldsAvail": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "streakDaysToNextTier": "{days} días para {label} · {percent}%",
+  "@streakDaysToNextTier": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "label": { "type": "String" },
+      "percent": { "type": "int" }
+    }
+  },
+  "streakMaxTier": "Nivel máximo: {label} 🔥",
+  "@streakMaxTier": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+  "streakTodayFocusPrefix": "Hoy te toca ",
+  "streakTodayExercisesCount": " · {count} ejercicios.",
+  "@streakTodayExercisesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "streakDaysInARow": "Días Seguidos",
+  "streakCelebrationTitle": "¡Racha Incrementada a {streak} días! 🔥",
+  "@streakCelebrationTitle": {
+    "placeholders": { "streak": { "type": "int" } }
+  },
+  "streakCelebrationSubtitle": "Sigues encendido, {name}. Mantén el fuego mañana también.",
+  "@streakCelebrationSubtitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "streakCelebrationButton": "¡Vamos!",
+  "streakShieldHavePrefix": "Tienes ",
+  "streakShieldAvailableCount": "{count, plural, =1{1 escudo disponible} other{{count} escudos disponibles}}",
+  "@streakShieldAvailableCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "streakShieldMiddle": ". Al activar un escudo, tu racha de ",
+  "streakShieldDaysCount": "{streak} días",
+  "@streakShieldDaysCount": {
+    "placeholders": { "streak": { "type": "int" } }
+  },
+  "streakShieldSuffix": " no se romperá si hoy o mañana no puedes entrenar.",
+  "streakShieldEmptyDesc": "No te quedan escudos disponibles. Sigue entrenando y alcanzando nuevos hitos de racha para desbloquear más escudos.",
+  "streakActivateShieldButton": "Activar Escudo 🛡️",
+
+  "coachPanelTag": "COACH PANEL",
+  "coachRadarTitle": "Radar de Riesgo de Abandono",
+  "coachRadarSubtitle": "Detecta alumnos en riesgo de abandono antes de perderlos.",
+  "coachTourLibraryTitle": "Biblioteca Técnica y Videos",
+  "coachTourLibraryDesc": "Administra tu catálogo de ejercicios, técnicas, grupos musculares y videos demostrativos para tus alumnos.",
+  "coachLibraryTag": "BIBLIOTECA TÉCNICA",
+  "coachLibraryTitle": "Ejercicios y Videos",
+  "coachLibrarySubtitle": "Gestiona técnica, grupos musculares y videos R2/YouTube",
+  "coachTourKpisTitle": "Métricas Clave del Equipo",
+  "coachTourKpisDesc": "Monitorea en tiempo real tus alumnos activos en seguimiento, el promedio de racha de días entrenados y los atletas en riesgo alto.",
+  "coachKpiStudents": "ALUMNOS",
+  "coachKpiStudentsHint": "en seguimiento",
+  "coachKpiAvgStreak": "RACHA PROM.",
+  "coachKpiAvgStreakHint": "días por alumno",
+  "coachKpiHighRisk": "RIESGO ALTO",
+  "coachKpiHighRiskHint": "requieren contacto",
+  "coachTourRadarTitle": "Radar de Retención y Riesgo",
+  "coachTourRadarDesc": "Detecta a tiempo los alumnos que están por perder su racha o llevan días inactivos para motivarlos y retenerlos antes de que abandonen.",
+  "coachSearchStudentHint": "Buscar alumno...",
+  "coachFilterAll": "Todos",
+  "coachFilterHigh": "🔴 Alto Riesgo",
+  "coachFilterMedium": "🟡 Medio Riesgo",
+  "coachFilterLow": "🟢 Normal",
+  "coachNoSearchResults": "Sin resultados para esta búsqueda.",
+  "coachRiskHighBadge": "🔴 Riesgo Alto",
+  "coachRiskMediumBadge": "🟡 Riesgo Medio",
+  "coachRiskLowBadge": "🟢 Normal",
+  "coachStreakDays": "{streak} días racha",
+  "@coachStreakDays": {
+    "placeholders": { "streak": { "type": "int" } }
+  },
+  "coachInactivity": "Inactividad",
+  "coachContactButton": "Contactar",
+  "coachInvalidStudentId": "ID de estudiante no válido",
+  "coachDefaultCoachName": "Tu Coach",
+  "coachMotivationSendError": "No se pudo enviar el mensaje motivacional. Intenta nuevamente.",
+  "coachMotivationTransmitError": "Error al transmitir el mensaje: {error}",
+  "@coachMotivationTransmitError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "coachMotivationDefaultMessage": "¡Hola {firstName}! Notamos que hace {days} días que no entrenas. ¿Coordinamos tu próxima sesión? 💪🔥",
+  "@coachMotivationDefaultMessage": {
+    "placeholders": {
+      "firstName": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "coachMotivationSentTitle": "¡Mensaje enviado!",
+  "coachMotivationSentSubtitle": "Notificación enviada al alumno exitosamente.",
+  "coachMotivationDialogTitle": "Mensaje de motivación",
+  "coachMotivationDialogSubtitle": "Enviar a {name} · {lastWorkout}",
+  "@coachMotivationDialogSubtitle": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "lastWorkout": { "type": "String" }
+    }
+  },
+
+  "commonSeeMore": "Ver más",
+  "commonSeeLess": "Ver menos",
+  "commonDays": "días",
+  "commonOptional": "(opcional)",
+
+  "streakTierSpark": "Chispa de Esparta",
+  "streakTierOlympic": "Llama Olímpica",
+  "streakTierHephaestus": "Forja de Hefesto",
+  "streakTierPhoenix": "Furia del Fénix",
+  "streakTierTitans": "Fuego de los Titanes",
+
+  "exercisesTitle": "Ejercicios y Videos",
+  "exercisesTourTooltip": "Ver tour de ejercicios",
+  "exercisesNewTooltip": "Nuevo ejercicio",
+  "exercisesTourCreateTitle": "Crear Ejercicio",
+  "exercisesTourCreateDesc": "Toca aquí para registrar nuevos ejercicios personalizados con demostración técnica en video.",
+  "exercisesTourKpisTitle": "Catálogo de Ejercicios",
+  "exercisesTourKpisDesc": "Consulta cuántos ejercicios tienes registrados en total y cuántos cuentan con video demostrativo.",
+  "exercisesKpiTotal": "Total",
+  "exercisesKpiWithVideo": "Con Video",
+  "exercisesKpiWithoutVideo": "Sin Video",
+  "exercisesTourSearchTitle": "Buscador Inteligente",
+  "exercisesTourSearchDesc": "Encuentra cualquier ejercicio al instante buscando por su nombre, técnica o músculo involucrado.",
+  "exercisesSearchHint": "Buscar ejercicio, técnica o músculo...",
+  "exercisesTourFiltersTitle": "Filtros por Músculo",
+  "exercisesTourFiltersDesc": "Aísla ejercicios por grupo muscular (Pecho, Espalda, Pierna...) o activa el toggle para ver solo los que tienen video.",
+  "exercisesOnlyVideo": "Solo con video",
+  "exercisesEmptyTitle": "No se encontraron ejercicios",
+  "exercisesEmptySubtitle": "Prueba cambiando el filtro o registra un nuevo ejercicio técnico.",
+  "exercisesCreateNewButton": "Crear nuevo ejercicio",
+  "exercisesDeleteDialogTitle": "Eliminar ejercicio",
+  "exercisesDeleteDialogMessage": "¿Estás seguro de que deseas eliminar \"{name}\"? Esta acción no se puede deshacer.",
+  "@exercisesDeleteDialogMessage": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "exercisesDeleteSuccess": "Ejercicio eliminado correctamente",
+  "exercisesDeleteError": "No se pudo eliminar el ejercicio (puede estar asignado a una rutina activa)",
+
+  "exerciseBadgeCustom": "Personalizado",
+  "exerciseBadgeBaseLibrary": "Biblioteca base",
+  "exerciseNoDescription": "Sin descripción técnica registrada.",
+  "exerciseWatchVideo": "Ver video",
+  "exerciseEditTooltip": "Editar ejercicio",
+  "exerciseDeleteTooltip": "Eliminar ejercicio",
+  "exerciseReadOnly": "Solo lectura",
+
+  "exerciseFormPickVideoError": "Error al seleccionar el video",
+  "exerciseFormAdminOnlyGeneralError": "Solo un administrador puede editar ejercicios generales.",
+  "exerciseFormUpdatedSuccess": "Ejercicio actualizado",
+  "exerciseFormCreatedSuccess": "Ejercicio creado con éxito",
+  "exerciseFormSaveServerError": "Error al guardar el ejercicio en el servidor",
+  "exerciseFormErrorWithDetail": "Error: {error}",
+  "@exerciseFormErrorWithDetail": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "exerciseFormEditGeneralTitle": "Editar Ejercicio General",
+  "exerciseFormEditTitle": "Editar Ejercicio",
+  "exerciseFormNewTitle": "Nuevo Ejercicio",
+  "exerciseFormEditGeneralSubtitle": "Actualiza los datos y el video demostrativo de este ejercicio general visible para todos los entrenadores.",
+  "exerciseFormDefaultSubtitle": "Registra el ejercicio y añade un video demostrativo para tus alumnos.",
+  "exerciseFormNameLabel": "Nombre del Ejercicio *",
+  "exerciseFormNameRequired": "El nombre es requerido",
+  "exerciseFormMuscleGroupLabel": "Grupo Muscular",
+  "exerciseFormDemoVideoLabel": "Video Demostrativo",
+  "exerciseFormUploadVideoTab": "Subir Video",
+  "exerciseFormKeepCurrentVideo": "Conservar video actual",
+  "exerciseFormPickFromGallery": "Seleccionar video de la galería",
+  "exerciseFormSupportedFormats": "Formatos soportados: MP4, MOV, WEBM (hasta 50MB)",
+  "exerciseFormChangeVideo": "Cambiar",
+  "exerciseFormChooseVideo": "Elegir",
+  "exerciseFormUploadingFallback": "Subiendo a Cloudflare R2...",
+  "exerciseUploadStatusRequesting": "Solicitando acceso a Cloudflare R2...",
+  "exerciseUploadStatusUploading": "Subiendo video a Cloudflare R2...",
+  "exerciseUploadStatusSuccess": "¡Video subido con éxito!",
+  "exerciseUploadStatusError": "Error al subir video",
+  "exerciseFormYoutubeLabel": "Enlace de YouTube",
+  "exerciseFormDescLabel": "Descripción / Técnica recomendada",
+  "exerciseFormDescHint": "Explica la postura, respiración o consejos...",
+  "exerciseFormPublishGeneralTitle": "Publicar como ejercicio general",
+  "exerciseFormPublishGeneralSubtitle": "Visible para todos los entrenadores",
+  "exerciseFormSaveChanges": "Guardar Cambios",
+  "exerciseFormCreateButton": "Crear Ejercicio",
+
+  "exerciseVideoNoSource": "No hay enlace ni archivo de video disponible para este ejercicio.",
+  "exerciseVideoYoutubeError": "Error al cargar el reproductor de YouTube: {error}",
+  "@exerciseVideoYoutubeError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "exerciseVideoPlaybackError": "No se pudo reproducir el video. Verifica tu conexión a internet o el formato del archivo.",
+  "exerciseVideoWatchOnYoutube": "Ver directamente en YouTube",
+  "exerciseVideoTechniqueTitle": "Técnica y ejecución",
+  "exerciseVideoCopyLink": "Copiar enlace del video",
+  "exerciseVideoLinkCopied": "Enlace copiado al portapapeles",
+  "exerciseVideoLoadingPlayer": "Cargando reproductor de video...",
+  "exerciseVideoOpenYoutube": "Abrir en YouTube",
+  "exerciseVideoUnavailable": "Video no disponible",
+  "exerciseVideoBadgeNoVideo": "Sin video",
+  "exerciseVideoBadgeHd": "Video HD",
+
+  "exerciseVideoSelectorTitle": "VIDEO DEMOSTRATIVO",
+  "exerciseVideoSelectorWebLinkTab": "Enlace Web",
+  "exerciseVideoSelectorUrlHint": "https://youtube.com/watch?v=... o enlace .mp4",
+  "exerciseVideoSelectorYoutubeDetected": "YouTube Detectado",
+  "exerciseVideoSelectorDirectCompatible": "Video directo compatible (.mp4 / .mov / .webm)",
+  "exerciseVideoSelectorTapToSelect": "Toca para seleccionar video de tu dispositivo",
+  "exerciseVideoSelectorSupportedMax": "Formatos admitidos: MP4, MOV, WEBM (máx. 50MB)",
+  "exerciseVideoSelectorReadyR2": "Listo para subir a Cloudflare R2",
+  "exerciseVideoSelectorRemoveTooltip": "Quitar video",
+  "exerciseVideoSelectorUploadingPct": "Subiendo video: {percent}%",
+  "@exerciseVideoSelectorUploadingPct": {
+    "placeholders": { "percent": { "type": "String" } }
+  },
+  "exerciseVideoSelectorTooLarge": "El archivo supera los 50MB permitidos. Selecciona uno más liviano o usa YouTube.",
+  "exerciseVideoSelectorInvalidFormat": "Formato no admitido (solo .mp4, .mov, .webm).",
+  "exerciseVideoSelectorPickError": "Error al seleccionar video: {error}",
+  "@exerciseVideoSelectorPickError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+
+  "quickExerciseTitle": "Crear ejercicio rápido",
+  "quickExerciseSubtitle": "Crea un ejercicio nuevo para asignarlo de inmediato a este cliente.",
+  "quickExerciseMuscleGroupLabel": "GRUPO MUSCULAR",
+  "quickExerciseNameLabel": "NOMBRE DEL EJERCICIO",
+  "quickExerciseNameHint": "Ej. Press inclinado con mancuernas",
+  "quickExerciseNameRequired": "Ingresa un nombre para el ejercicio",
+  "quickExerciseDescLabel": "DESCRIPCIÓN (OPCIONAL)",
+  "quickExerciseDescHint": "Instrucciones o notas del ejercicio",
+  "quickExerciseSelectMuscleError": "Selecciona un grupo muscular",
+  "quickExerciseCreateError": "No se pudo crear el ejercicio. Intenta de nuevo.",
+  "quickExerciseCreateErrorDetail": "Error al crear ejercicio: {error}",
+  "@quickExerciseCreateErrorDetail": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "quickExerciseSaveButton": "Guardar ejercicio",
+
+  "rankingTitle": "PODIO & RANKING",
+  "rankingTourTooltip": "Ver tour de ranking",
+  "rankingSubtitleIndependent": "Escala posiciones en la clasificación global de atletas PyrosFit.",
+  "rankingSubtitleTeam": "Compite con tu equipo y escala en la clasificación global de PyrosFit.",
+  "rankingScopeTeam": "Tu Coach / Equipo",
+  "rankingScopeGlobal": "Global PyrosFit",
+  "rankingCoachLabelTeam": "Tu Equipo",
+  "rankingCoachLabelGlobal": "Global",
+  "rankingTourMetricsTitle": "Métricas de Competición",
+  "rankingTourMetricsDesc": "Compara tu rendimiento por Racha de días activos, Puntos o Récord histórico, y ajusta el período de evaluación.",
+  "rankingMetricCurrentStreak": "Racha actual",
+  "rankingMetricPoints": "Puntos",
+  "rankingMetricLongestStreak": "Récord histórico",
+  "rankingPeriodWeek": "Semana",
+  "rankingPeriodMonth": "Mes",
+  "rankingPeriodSeason": "Temporada",
+  "rankingTourPodiumTitle": "Podio de Atletas",
+  "rankingTourPodiumDesc": "Los 3 atletas más constantes lideran el podio con insignias y coronas de honor.",
+  "rankingTourMyPositionTitle": "Tu Posición Actual",
+  "rankingTourMyPositionDesc": "Aquí ves tu posición exacta en la tabla, tus puntos y la diferencia para escalar al siguiente puesto.",
+  "rankingEmptySearch": "No se encontraron alumnos en esta clasificación.",
+  "rankingPodiumHeader": "PODIO · {period}",
+  "@rankingPodiumHeader": {
+    "placeholders": { "period": { "type": "String" } }
+  },
+  "rankingYourRank": "TU PUESTO",
+  "rankingGapToReach": "{value} {unit} para alcanzar a {name}",
+  "@rankingGapToReach": {
+    "placeholders": {
+      "value": { "type": "String" },
+      "unit": { "type": "String" },
+      "name": { "type": "String" }
+    }
+  },
+  "rankingOnTop": "¡Estás en la cima! Defiende tu puesto.",
+  "rankingYouBadge": "TÚ",
+  "rankingDefaultStudentName": "Alumno #{id}",
+  "@rankingDefaultStudentName": {
+    "placeholders": { "id": { "type": "int" } }
+  },
+
+  "commonGenericRetryError": "Ocurrió un error, por favor intenta de nuevo.",
+  "commonTodayUpper": "HOY",
+  "commonDone": "Hecho",
+  "commonCompleted": "Completado",
+  "commonCopy": "Copiar",
+  "commonDuplicate": "Duplicar",
+  "commonPlay": "Reproducir",
+
+  "restTimerReady": "¡LISTO!",
+  "restTimerPaused": "PAUSADO",
+  "restTimerRest": "DESCANSO",
+  "restInputDefaultLabel": "Descanso",
+  "restInputFixedLabel": "Descanso (Fijo)",
+  "restInputPresetsTitle": "Tiempos de descanso sugeridos",
+  "restInputHint": "Ej. 90s, 1:30",
+  "restInputPresetsTooltip": "Sugerencias de descanso",
+  "inputEquivalentTo": "Equivale a: {value}",
+  "@inputEquivalentTo": {
+    "placeholders": { "value": { "type": "String" } }
+  },
+  "weightInputDefaultLabel": "Peso",
+  "weightInputPresetsTitle": "Pesos comunes sugeridos",
+  "weightInputPresetsTooltip": "Pesos sugeridos",
+  "weightInputHintLbs": "Ej. 45",
+  "weightInputHintKg": "Ej. 20",
+
+  "weeklyRoutineTourNavTitle": "Navegación Semanal",
+  "weeklyRoutineTourNavDesc": "Usa las flechas para explorar tus rutinas de semanas anteriores o consultar la planificación de las próximas semanas.",
+  "weeklyRoutineThisWeek": "Esta Semana",
+  "weeklyRoutineWeekOf": "Semana del {date}",
+  "@weeklyRoutineWeekOf": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "weeklyRoutineTourTooltip": "Ver tour de rutina semanal",
+  "weeklyRoutineTourProgramTitle": "Tu Plan de Entrenamiento",
+  "weeklyRoutineTourProgramDesc": "Aquí se organiza tu rutina dividida por días. Puedes tocar cualquier día para registrar tus ejercicios.",
+  "weeklyRoutineProgramTag": "TU PROGRAMA",
+  "weeklyRoutineTitle": "Rutina semanal",
+  "weeklyRoutineSubtitle": "Pulsa cualquier día para ver los ejercicios, registrar tu sesión y consultar el historial.",
+  "weeklyRoutineTourGridTitle": "Días de Rutina y Músculos",
+  "weeklyRoutineTourGridDesc": "Cada tarjeta indica el grupo muscular trabajado (ej. Pecho, Pierna o Descanso) y el check verde cuando completas la sesión.",
+  "weeklyRoutineExercisesShort": "{count} ej.",
+  "@weeklyRoutineExercisesShort": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "dailyRoutineBackToWeek": "Volver a la semana",
+  "dailyRoutineRestFinished": "¡Descanso completado! Listo para continuar con tu siguiente serie 🔥",
+  "dailyRoutineExercisesCount": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}}",
+  "@dailyRoutineExercisesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dailyRoutineAddExercise": "Agregar ejercicio",
+  "dailyRoutineAddExerciseToday": "Agregar ejercicio a este día",
+  "dailyRoutineRestMessage": "Recuperarse es parte del entrenamiento. Hidrátate, duerme bien y mueve el cuerpo con calma.",
+  "dailyRoutineSupersetHeader": "SERIE COMBINADA #{tag}",
+  "@dailyRoutineSupersetHeader": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "dailyRoutineSupersetSubtitle": "Realiza 1 set de cada ejercicio antes de descansar",
+  "dailyRoutineSupersetSingleRest": "Descanso único al final",
+  "dailyRoutineAllCompleted": "¡Rutina completada! Has completado todos los ejercicios del día. Racha y progreso actualizados 🔥",
+  "dailyRoutineExerciseCompleted": "¡Ejercicio completado! Progreso guardado 💪",
+  "dailyRoutineExerciseCompleteError": "Error al terminar ejercicio",
+  "dailyRoutineSupersetBadge": "Serie Combinada #{tag} • Ejercicio {order} de {total}",
+  "@dailyRoutineSupersetBadge": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "order": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "dailyRoutineSupersetFirst": "1° en la combinación",
+  "dailyRoutineSupersetLast": "Cierre de ronda (Activa descanso)",
+  "dailyRoutineSetsCount": "{count, plural, =1{1 serie} other{{count} series}}",
+  "@dailyRoutineSetsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dailyRoutineWatchTechnique": "Ver técnica de {name}",
+  "@dailyRoutineWatchTechnique": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "dailyRoutineLockPrevSet": "Completa tu serie anterior en este ejercicio",
+  "dailyRoutineLockPriorExercise": "Completa primero el Set #{setNumber} de {exerciseName}",
+  "@dailyRoutineLockPriorExercise": {
+    "placeholders": {
+      "setNumber": { "type": "int" },
+      "exerciseName": { "type": "String" }
+    }
+  },
+  "dailyRoutineLockPrevRound": "Completa la ronda anterior en {exerciseName} antes de iniciar el Set #{setNumber}",
+  "@dailyRoutineLockPrevRound": {
+    "placeholders": {
+      "exerciseName": { "type": "String" },
+      "setNumber": { "type": "int" }
+    }
+  },
+  "dailyRoutineLockStandard": "Completa la serie anterior antes de continuar",
+  "dailyRoutineTimerCombinedLabel": "Descanso Combinado • Ronda #{round}",
+  "@dailyRoutineTimerCombinedLabel": {
+    "placeholders": { "round": { "type": "String" } }
+  },
+  "dailyRoutineTimerSetLabel": "{name} • Serie #{setNumber}",
+  "@dailyRoutineTimerSetLabel": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "setNumber": { "type": "String" }
+    }
+  },
+  "dailyRoutineSupersetNextNamed": "¡Set completado! Pasa directo a {name} ({orderLabel}) sin descanso ⚡",
+  "@dailyRoutineSupersetNextNamed": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "orderLabel": { "type": "String" }
+    }
+  },
+  "dailyRoutineSupersetExerciseOrder": "Ejercicio #{order}",
+  "@dailyRoutineSupersetExerciseOrder": {
+    "placeholders": { "order": { "type": "int" } }
+  },
+  "dailyRoutineSupersetNextWord": "siguiente",
+  "dailyRoutineSupersetNextGeneric": "¡Set completado! Pasa directo al siguiente ejercicio de la combinación ⚡",
+  "dailyRoutineSupersetRoundDone": "¡Ronda combinada completada! Iniciando descanso de {seconds}s 🔥",
+  "@dailyRoutineSupersetRoundDone": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "dailyRoutineSetUpdateError": "Error al actualizar la serie",
+  "dailyRoutineNotesHeader": "NOTAS (Opcional)",
+  "dailyRoutineNotesHint": "¿Cómo se sintió el peso?",
+  "dailyRoutineRestInProgress": "Descanso en curso...",
+  "dailyRoutineFinishExercise": "Terminar Ejercicio",
+  "dailyRoutineSetNumber": "Serie #{number}",
+  "@dailyRoutineSetNumber": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "dailyRoutineSetLockedTooltip": "Bloqueada hasta completar la serie anterior",
+  "dailyRoutineSetDirect": "Directo",
+  "dailyRoutineSetSingleRest": "Único: {seconds}s",
+  "@dailyRoutineSetSingleRest": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "dailyRoutineSetTarget": "Objetivo:",
+  "dailyRoutineSetRepsAchieved": "Reps logradas",
+  "dailyRoutineSetWeightAchieved": "Peso logrado (kg)",
+  "dailyRoutineSetMustCompletePrev": "Debes completar la serie anterior antes de continuar",
+  "dailyRoutineSetRestRunningToast": "Descanso en curso. Espera a que el cronómetro termine o ciérralo.",
+
+  "routineDraftCleared": "Borrador limpiado: Se han restablecido los campos del ejercicio",
+  "routineSetCopiedToast": "Serie copiada: {reps} reps • {weight}",
+  "@routineSetCopiedToast": {
+    "placeholders": {
+      "reps": { "type": "String" },
+      "weight": { "type": "String" }
+    }
+  },
+  "routineSetDuplicatedToast": "Serie duplicada: Se añadió una copia arriba",
+  "routineSetPastedToast": "Serie pegada: Se añadió la serie copiada arriba",
+  "routineSelectExerciseError": "Selecciona un ejercicio para agregar",
+  "routineAddExerciseError": "No se pudo agregar el ejercicio a la rutina.",
+  "routineAddExerciseTitle": "AGREGAR EJERCICIO",
+  "routineExerciseLabel": "EJERCICIO",
+  "routineSelectExerciseHint": "Selecciona un ejercicio",
+  "routineCreateExerciseLink": "¿No encuentras el ejercicio? Crear nuevo",
+  "routineSupersetQuestion": "¿Es una Serie Combinada (Superserie)?",
+  "routineSupersetDesc": "Ejecuta este ejercicio junto a otros en la misma ronda sin descanso intermedio.",
+  "routineSupersetSelectBlock": "SELECCIONA EL BLOQUE COMBINADO",
+  "routineSupersetChip": "Serie #{tag} ({count} ejerc.)",
+  "@routineSupersetChip": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "routineSupersetNewChip": "+ Nueva Serie (#{tag})",
+  "@routineSupersetNewChip": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineSupersetOrderBadge": "#{tag} • Ejercicio #{order}",
+  "@routineSupersetOrderBadge": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "order": { "type": "int" }
+    }
+  },
+  "routineSupersetLinkedTitle": "Vinculado a Serie #{tag} existente",
+  "@routineSupersetLinkedTitle": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineSupersetLinkedDesc": "Descanso sincronizado con el 1er ejercicio ({name}): {rest}s",
+  "@routineSupersetLinkedDesc": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "rest": { "type": "String" }
+    }
+  },
+  "routineSupersetFirstExFallback": "Ejercicio #1",
+  "routineSupersetSingleRestTitle": "Descanso Único para Serie #{tag}",
+  "@routineSupersetSingleRestTitle": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineSupersetCombinedRestLabel": "Descanso único de la ronda combinada",
+  "routineSetsHeader": "SERIES ({count})",
+  "@routineSetsHeader": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "routineAddSetTop": "Agregar serie (arriba)",
+  "routinePasteSetButton": "Pegar serie ({reps} reps • {weight})",
+  "@routinePasteSetButton": {
+    "placeholders": {
+      "reps": { "type": "String" },
+      "weight": { "type": "String" }
+    }
+  },
+  "routineDeleteSetTooltip": "Eliminar serie",
+  "routineNotesInstructionsLabel": "Notas / Instrucciones (opcional)",
+  "routineNotesInstructionsHint": "Ej. Controlar la bajada en 3 segundos",
+  "routineClearFields": "Limpiar campos",
+  "routineSavingExercise": "Guardando ejercicio...",
+  "routineAddExerciseSubmit": "Agregar Ejercicio a Rutina",
+
+  "clinicalNotRecorded": "No registrado",
+  "clinicalNotRecordedFem": "No registrada",
+  "clinicalNotSpecified": "No especificado",
+  "clinicalNotSpecifiedFem": "No especificada",
+  "clinicalAgeYears": "{age} años",
+  "@clinicalAgeYears": {
+    "placeholders": { "age": { "type": "int" } }
+  },
+  "bmiUnderweight": "Bajo peso",
+  "bmiNormal": "Normal",
+  "bmiOverweight": "Sobrepeso",
+  "bmiObesity": "Obesidad",
+  "activitySedentary": "Sedentario (Poco o ningún ejercicio)",
+  "activityLight": "Ligero (1-3 días/semana)",
+  "activityModerate": "Moderado (3-5 días/semana)",
+  "activityVeryActive": "Muy Activo (6-7 días/semana)",
+  "activityExtraActive": "Atleta / Intenso (Doble sesión)",
+  "expWithExperience": "Con experiencia previa",
+  "expBeginner": "Principiante",
+  "expBeginnerDetail": "Principiante (< 6 meses)",
+  "expNoviceDetail": "Novato (6m - 1 año)",
+  "expIntermediateDetail": "Intermedio (1 - 3 años)",
+  "expAdvancedDetail": "Avanzado (> 3 años)",
+  "clinicalLoading": "Cargando ficha clínica y antropométrica…",
+  "clinicalCardTitle": "FICHA CLÍNICA & ANTROPOMETRÍA",
+  "clinicalHealthAlert": "ALERTA DE SALUD",
+  "clinicalQuickStats": "{weight} · {height} · IMC {bmi} ({category})",
+  "@clinicalQuickStats": {
+    "placeholders": {
+      "weight": { "type": "String" },
+      "height": { "type": "String" },
+      "bmi": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "clinicalMetricsTitle": "MÉTRICAS ANTROPOMÉTRICAS",
+  "clinicalMetricWeight": "PESO",
+  "clinicalMetricHeight": "ALTURA",
+  "clinicalMetricBodyFat": "% GRASA",
+  "clinicalMetricBmiWho": "IMC (OMS)",
+  "clinicalMetricLeanMass": "MASA MAGRA",
+  "clinicalMetricFatMass": "MASA GRASA",
+  "clinicalMetricBmr": "METABOLISMO BASAL",
+  "clinicalMetricTdee": "GASTO DIARIO (TDEE)",
+  "clinicalSportsProfileTitle": "PERFIL DEPORTIVO",
+  "clinicalMainGoal": "Objetivo Principal:",
+  "clinicalActivityLevel": "Nivel de Actividad:",
+  "clinicalFitnessExperience": "Experiencia Fitness:",
+  "clinicalMedicalSectionTitle": "CONDICIONES MÉDICAS & SEGURIDAD",
+  "clinicalDiagnosedCondition": "Condición Médica Diagnosticada:",
+  "clinicalRegisteredAllergies": "Alergias Registradas:",
+  "clinicalStudentNotes": "Notas Generales del Alumno:",
+
+  "clientsLoadError": "Ocurrió un error al cargar la lista de clientes.",
+  "clientsCreateExerciseError": "Ocurrió un error al crear el ejercicio.",
+  "clientsSubtitle": "Busca un cliente y entra a su rutina para revisarla o ajustarla.",
+  "clientsTourSearchTitle": "Buscador de Alumnos",
+  "clientsTourSearchDesc": "Filtra rápidamente a tus alumnos por nombre, condición física u objetivo para consultar sus fichas.",
+  "clientsSearchHint": "Buscar por nombre u objetivo...",
+  "clientsEmpty": "No se encontraron clientes.",
+  "clientsTourListTitle": "Gestión y Agendas",
+  "clientsTourListDesc": "Selecciona a un alumno para acceder a su agenda diaria de ejercicios, historial clínico y personalización de rutinas.",
+  "clientsGoalUndefined": "OBJETIVO NO DEFINIDO",
+
+  "clientRoutinesTitle": "Agenda del Cliente",
+  "clientRoutinesTourHeaderTitle": "Ficha del Alumno",
+  "clientRoutinesTourHeaderDesc": "Consulta los datos del alumno y accede a sus ajustes de métricas corporales y objetivos.",
+  "clientRoutinesStudentTag": "ALUMNO",
+  "clientRoutinesAdjustTooltip": "Ajustar cliente y métricas del alumno",
+  "clientRoutinesTourClinicalTitle": "Historial Clínico",
+  "clientRoutinesTourClinicalDesc": "Revisa patologías, lesiones y alertas de salud antes de prescribir cargas de trabajo.",
+  "clientRoutinesTourControlsTitle": "Planificación y Calendario",
+  "clientRoutinesTourControlsDesc": "Selecciona la fecha en el calendario y crea nuevas rutinas personalizadas para este alumno.",
+  "clientRoutinesNewButton": "Nueva Rutina",
+  "clientRoutinesTourListTitle": "Ejercicios Programados",
+  "clientRoutinesTourListDesc": "Visualiza la lista de ejercicios asignados para el día. Podrás editar repeticiones, series o eliminarlos si cambias el plan.",
+  "clientRoutinesEmptyTitle": "Sin rutinas programadas",
+  "clientRoutinesEmptySubtitle": "No hay ejercicios para el día seleccionado.",
+  "clientRoutinesCreatedSuccess": "Rutina creada exitosamente",
+
+  "clientEditReasonRequired": "Debes ingresar el motivo o justificación del ajuste.",
+  "clientEditSavedSuccess": "Se guardaron los cambios de {name}",
+  "@clientEditSavedSuccess": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "clientEditSaveError": "No se pudo guardar el ajuste de racha. Intenta nuevamente.",
+  "clientEditDefaultGoal": "Entrenamiento personalizado",
+  "clientEditBackToRoutines": "Volver a rutinas",
+  "clientEditPanelTag": "PANEL DE EDICIÓN",
+  "clientEditActivePlanBadge": "PLAN ACTIVO",
+  "clientEditMetricsTitle": "Métricas del alumno",
+  "clientEditMetricsSubtitle": "Ajusta rachas y escudos para gamificación.",
+  "clientEditCurrentStreakLabel": "RACHA ACTUAL",
+  "clientEditCurrentStreakHint": "Días activos",
+  "clientEditLongestStreakLabel": "RACHA MÁXIMA",
+  "clientEditLongestStreakHint": "Récord hist.",
+  "clientEditShieldsLabel": "ESCUDOS",
+  "clientEditShieldsHint": "Disponibles",
+  "clientEditReasonLabel": "RAZÓN DE AJUSTE ",
+  "clientEditReasonHint": "Escribe el motivo o justificación del ajuste...",
+  "clientEditReasonHelper": "Obligatorio. Quedará registrado en la auditoría de cambios del alumno.",
+  "clientEditSaving": "Guardando...",
+  "clientEditPreviewTitle": "VISTA PREVIA",
+  "clientEditRegisteredReason": "RAZÓN REGISTRADA",
+
+  "routineCardCompletedBadge": "COMPLETADO",
+  "routineCardSupersetBadge": "Serie Combinada #{tag} • {order} de {total}",
+  "@routineCardSupersetBadge": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "order": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "routineCardClientComment": "Comentario del cliente:",
+  "routineCardSetsTitle": "Series ({count})",
+  "@routineCardSetsTitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "routineCardSetsProgress": "{completed} de {total} completadas",
+  "@routineCardSetsProgress": {
+    "placeholders": {
+      "completed": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "routineCardSupersetPartners": "Ejercicios en esta combinación:",
+  "routineCardTargetLabel": "Objetivo",
+  "routineCardSetDone": "Hecha",
+  "routineCardSetPending": "Pendiente",
+  "routineCardClientDid": "Cliente realizó: {reps} reps • {weight}",
+  "@routineCardClientDid": {
+    "placeholders": {
+      "reps": { "type": "String" },
+      "weight": { "type": "String" }
+    }
+  },
+  "routineCardDeleteTitle": "Eliminar rutina",
+  "routineCardDeleteConfirm": "¿Seguro que deseas eliminar \"{name}\"?",
+  "@routineCardDeleteConfirm": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+
+  "routineFormUpdateTitle": "Actualizar Rutina",
+  "routineFormSelectMuscleHint": "Seleccionar grupo muscular",
+  "routineFormExerciseCreatedSelected": "Ejercicio \"{name}\" creado y seleccionado",
+  "@routineFormExerciseCreatedSelected": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "routineFormSelectExerciseHint": "Seleccionar ejercicio",
+  "routineFormAssignedDateLabel": "FECHA ASIGNADA",
+  "routineFormSupersetTitle": "Serie Combinada (Superserie)",
+  "routineFormSupersetShortDesc": "Combina ejercicios sin descanso entre ellos.",
+  "routineFormSupersetIdLabel": "COMBINACIÓN (IDENTIFICADOR)",
+  "routineFormSupersetJoinOption": "Unir a Serie #{tag} ({count, plural, =1{1 ejercicio} other{{count} ejercicios}})",
+  "@routineFormSupersetJoinOption": {
+    "placeholders": {
+      "tag": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "routineFormSupersetNewOption": "Nueva Serie Combinada #{tag}",
+  "@routineFormSupersetNewOption": {
+    "placeholders": { "tag": { "type": "String" } }
+  },
+  "routineFormSupersetRestInherited": "DESCANSO DE LA COMBINACIÓN (Heredado de la serie existente)",
+  "routineFormSupersetRestEnd": "DESCANSO AL TERMINAR LA COMBINACIÓN COMPLETA",
+  "routineFormSupersetRoundRestLabel": "Descanso de ronda",
+  "routineFormSupersetJoinInfo": "Este ejercicio se añadirá como #{order} de la combinación #{tag}. El descanso será de {rest}s al completar toda la ronda.",
+  "@routineFormSupersetJoinInfo": {
+    "placeholders": {
+      "order": { "type": "int" },
+      "tag": { "type": "String" },
+      "rest": { "type": "String" }
+    }
+  },
+  "routineFormSupersetNewInfo": "Los ejercicios combinados se realizan seguidos sin descanso. El cronómetro de descanso se activará solo al completar el último ejercicio de la ronda.",
+  "routineFormCoachNotesLabel": "NOTAS DEL ENTRENADOR",
+  "routineFormCoachNotesHint": "Instrucciones o recomendaciones...",
+  "routineFormSetsTitle": "SERIES",
+  "routineFormSetPastedTop": "Nueva serie pegada arriba",
+  "routineFormPasteNew": "Pegar nueva",
+  "routineFormAddSet": "Añadir Serie",
+  "routineFormSetIndex": "Serie {number}",
+  "@routineFormSetIndex": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "routineFormCreateButton": "Crear Rutina",
+  "routineFormSelectBothError": "Selecciona grupo muscular y ejercicio",
+  "routineFormIncompleteSetsError": "Completa todos los campos de las series",
+  "routineFormUpdatedSuccess": "Rutina actualizada exitosamente",
+
+  "legalDocTitle": "Documentación Legal",
+  "legalOfficialBadge": "DOCUMENTACIÓN OFICIAL",
+  "legalEffectiveDateLabel": "Vigencia: Agosto 2026",
+  "legalEffectiveDateFull": "Vigencia: Agosto de 2026",
+  "legalHeaderTitle": "Términos, Privacidad & Exención Médica",
+  "legalHeaderSubtitle": "Regulaciones de acceso, deberes de usuario, exención de responsabilidad de salud y protección de datos para nuestra comunidad Gente Fit.",
+  "legalTabTerms": "1. Términos de Uso",
+  "legalTabPrivacyFull": "2. Política de Privacidad",
+  "legalTabPrivacyShort": "2. Privacidad",
+  "legalDialogIntroTerms": "Bienvenido a PYROSFIT. Estos Términos y Condiciones regulan el acceso y uso de nuestra aplicación móvil para nuestra comunidad de Gente Fit.",
+  "legalDialogIntroPrivacy": "En PYROSFIT, valoramos profundamente la privacidad de nuestra comunidad. Esta política describe cómo recopilamos, usamos y protegemos tu información.",
+  "legalFullPageButton": "Página completa",
+  "legalAcceptButton": "Aceptar",
+  "legalSupportCardTitle": "¿Dudas o consultas legales?",
+  "legalSupportCardEmail": "Escríbenos a {email}",
+  "@legalSupportCardEmail": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "legalFooterCopyright": "© {year} PyrosFit by GeekSolutions. Todos los derechos reservados.",
+  "@legalFooterCopyright": {
+    "placeholders": { "year": { "type": "int" } }
+  },
+  "legalMedicalTitle": "1.3 Exención de Responsabilidad Médica",
+  "legalMedicalImportantBadge": "IMPORTANTE",
+  "legalMedicalNotDoctorsLabel": "No somos profesionales médicos: ",
+  "legalMedicalNotDoctorsBody": "El contenido, rutinas y herramientas de PYROSFIT tienen fines informativos y motivacionales. No constituyen asesoramiento médico, diagnóstico o tratamiento.",
+  "legalMedicalConsultLabel": "Consulta previa: ",
+  "legalMedicalConsultBody": "Debes consultar a un médico antes de iniciar programas de entrenamiento o cambios en tu dieta, especialmente si tienes condiciones preexistentes.",
+  "legalMedicalUserRiskLabel": "Riesgo del usuario: ",
+  "legalMedicalUserRiskBody": "La práctica de las rutinas se realiza bajo tu propia cuenta y riesgo. PYROSFIT no asume responsabilidad por lesiones derivadas de los ejercicios.",
+
+  "releaseNotesScreenTitle": "HISTORIAL DE NOVEDADES",
+  "releaseNotesCurrentBadge": "ACTUAL",
+  "releaseNotesWhatsNewHeader": "NOVEDADES",
+  "releaseNotesGotItTrain": "¡ENTENDIDO, A ENTRENAR!",
+  "releaseTypeFeature": "NUEVO",
+  "releaseTypeImprovement": "MEJORA",
+  "releaseTypeFix": "CORRECCIÓN",
+  "releaseTypeUi": "DISEÑO",
+  "releaseTypePerformance": "RENDIMIENTO",
+  "releaseAudienceAll": "TODOS",
+  "releaseAudienceStudent": "CLIENTE",
+  "releaseAudienceCoach": "COACH",
+
+  "profileUnauthorized": "No autorizado",
+  "profileAppBarTitle": "PERFIL",
+  "profileMyStudents": "Mis Alumnos",
+  "profileCoachDefaultName": "Entrenador",
+  "profileCoachDefaultBio": "Entrena con propósito. Progresa sin excusas.",
+  "profileTourCoachHeroTitle": "Identidad y Portada",
+  "profileTourCoachHeroDesc": "Personaliza tu portada, foto de perfil y lema público visible para todos tus alumnos.",
+  "profileTourCoachKpisTitle": "Métricas de Impacto",
+  "profileTourCoachKpisDesc": "Supervisa de un vistazo el total de alumnos asignados, alumnos activos y aquellos que necesitan seguimiento prioritario.",
+  "profileTourCoachTabsTitle": "Herramientas de Coach",
+  "profileTourCoachTabsDesc": "Accede a tu enlace y código QR de invitación rápida, información de marca deportiva y detalles de tu cuenta.",
+  "profileTabMyBrand": "Mi Marca",
+  "profileTabLinkQr": "Enlace & QR",
+  "profileTabAccount": "Cuenta",
+  "profileTabMetrics": "Métricas",
+  "profileTabGoals": "Objetivos",
+  "profileCoachBannerPlaceholder": "PORTADA DE ENTRENADOR",
+  "profileChangeCover": "Cambiar portada",
+  "profileUploadCover": "Subir portada",
+  "profileCertifiedCoachBadge": "COACH CERTIFICADO",
+  "profileCancelEdit": "Cancelar edición",
+  "profileEditProfile": "Editar Perfil",
+  "profileAboutMyBrand": "Sobre mi marca",
+  "profileEditingInfoBadge": "Editando información",
+  "profileSloganBioLabel": "ESLOGAN / BIOGRAFÍA",
+  "profileNoBioRecorded": "Sin eslogan o biografía registrada.",
+  "profileCertificationsLabel": "CERTIFICACIONES",
+  "profileNoCertifications": "Sin certificaciones registradas.",
+  "profileSubStatSessionsWeek": "Sesiones/sem",
+  "profileSubStatRetention": "Retención",
+  "profileSubStatAvgStreak": "Racha media",
+  "profileBioHint": "Ej: Entrena con propósito. Progresa sin excusas.",
+  "profileCertificationsEditLabel": "CERTIFICACIONES (SEPARADAS POR COMA)",
+  "profileCertificationsHint": "Personal Trainer, Nutrición deportiva, Crossfit L1",
+  "profileTagPreviewLabel": "VISTA PREVIA DE ETIQUETAS:",
+  "profileYearsExperienceLabel": "AÑOS DE EXPERIENCIA",
+  "profileYearsExperienceHint": "Ej: 5",
+  "profileYearsExperienceHelper": "Años de trayectoria ejerciendo como entrenador.",
+  "profileAccessCodeTitle": "Código de acceso",
+  "profileGeneratingQr": "Generando QR...",
+  "profileQrInstructions": "Muéstrale el QR a tus alumnos o comparte el enlace directo para que se unan a tu equipo.",
+  "profileLinkCopiedButton": "¡Enlace copiado!",
+  "profileCopyRegisterLink": "Copiar enlace de registro",
+  "profileTourStudentHeroTitle": "Tus Indicadores Clave",
+  "profileTourStudentHeroDesc": "Consulta rápida de tu Edad, Peso, Estatura (en m y cm) e IMC clasificado con semáforo de salud.",
+  "profileDefaultUserName": "Usuario",
+  "profileStatAge": "Edad",
+  "profileStatWeight": "Peso",
+  "profileStatHeight": "Altura",
+  "profileStatBmi": "IMC",
+  "profileTourUpdateMeasuresTitle": "Actualiza tus Medidas",
+  "profileTourUpdateMeasuresDesc": "Toca aquí para registrar nuevos pesajes, ajustar tu estatura o cambiar tu nivel de actividad física.",
+  "profileBodyCompHeader": "COMPOSICIÓN CORPORAL & BIOMETRÍA",
+  "profileBodyCompSubtitle": "Métricas antropométricas y estimaciones metabólicas",
+  "profileTourBodyCompTitle": "Composición Corporal",
+  "profileTourBodyCompDesc": "Revisa tu peso, altura con equivalencia métrica, % de grasa e IMC clasificado por los rangos de la OMS.",
+  "profileBaseMetricsHeader": "MÉTRICAS BASE",
+  "profileEquivalentTo": "Equivale a {value}",
+  "@profileEquivalentTo": {
+    "placeholders": { "value": { "type": "String" } }
+  },
+  "profileBodyFatPercentLabel": "% DE GRASA",
+  "profileTourMetabolismTitle": "Metabolismo & Gasto Diario",
+  "profileTourMetabolismDesc": "Descubre cuántos kilos son de masa magra vs grasa, las calorías que quemas en reposo (TMB) y tu gasto diario total (TDEE).",
+  "profileMassDistributionHeader": "DISTRIBUCIÓN DE MASA ESTIMADA",
+  "profileFatFreeSubtitle": "{percent} libre de grasa",
+  "@profileFatFreeSubtitle": {
+    "placeholders": { "percent": { "type": "String" } }
+  },
+  "profileBodyFatSubtitle": "{percent} grasa corporal",
+  "@profileBodyFatSubtitle": {
+    "placeholders": { "percent": { "type": "String" } }
+  },
+  "profileMetabolismHeader": "METABOLISMO & GASTO ENERGÉTICO",
+  "profileBmrSubtitle": "Gasto calórico en reposo",
+  "profileTdeeSubtitle": "Mantenimiento con actividad",
+  "profileHealthyWeightHeader": "PESO SALUDABLE ESTIMADO (OMS)",
+  "profileHealthyWeightDesc": "Rango recomendado según IMC normopeso (18.5 - 24.9) para tu estatura.",
+  "profileHabitsHealthHeader": "HÁBITOS & ANTECEDENTES DE SALUD",
+  "profileHabitsHealthSubtitle": "Información clínica para entrenar con seguridad",
+  "profileRegisteredMedicalCondition": "Condición Médica Registrada:",
+  "profileGeneralNotesLabel": "Notas Generales:",
+  "profileNoRestrictiveConditions": "Sin condiciones médicas ni alergias restrictivas registradas.",
+  "profileUpdateDataTitle": "Actualizar Datos & Biometría",
+  "profileUpdateDataSubtitle": "El IMC y métricas metabólicas se recalcularán al guardar.",
+  "profileHeightFieldLabel": "Altura (cm o m - ej. 175 o 1.75)",
+  "profileBodyFatFieldLabel": "% de grasa",
+  "profileActivityFieldLabel": "Nivel de actividad (sedentary, light, moderate, active, very_active)",
+  "profileMedicalConditionsFieldLabel": "Condiciones médicas",
+  "profileAllergiesFieldLabel": "Alergias",
+  "profileExperienceFieldLabel": "Experiencia",
+  "profileNotesFieldLabel": "Notas",
+  "profileChangesSavedSuccess": "Cambios guardados con éxito",
+  "profileSaveError": "Error al guardar los datos",
+  "profileSaveErrorDetail": "Error al guardar datos: {detail}",
+  "@profileSaveErrorDetail": {
+    "placeholders": { "detail": { "type": "String" } }
+  },
+  "profileCoachKpiStudents": "Alumnos",
+  "profileCoachKpiRoutines": "Rutinas",
+  "profileCoachKpiRating": "Rating",
+  "profileCoachKpiExp": "Exp.",
+  "profileYearsCount": "{count, plural, =1{1 año} other{{count} años}}",
+  "@profileYearsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "profilePhotoSheetTitle": "Foto de Perfil",
+  "profileChooseGallery": "Elegir de la galería",
+  "profileTakePhoto": "Tomar foto con la cámara",
+  "profileDeleteCurrentPhoto": "Eliminar foto actual",
+  "profileSavingPhotoCloud": "Guardando foto en la nube...",
+  "profilePhotoUpdatedSuccess": "¡Foto de perfil actualizada con éxito!",
+  "profilePhotoUploadError": "No se pudo subir la foto de perfil. Intenta nuevamente.",
+  "profilePhotoDeleted": "Foto de perfil eliminada",
+  "profilePhotoDeleteError": "Error al eliminar la foto de perfil",
+  "profileBannerSheetTitle": "Imagen de Portada / Banner",
+  "profileSavingBannerCloud": "Guardando banner en la nube...",
+  "profileBannerUpdatedSuccess": "¡Banner actualizado con éxito!",
+  "profileBannerUploadError": "Error al subir banner: {error}",
+  "@profileBannerUploadError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "profileRemovingBanner": "Eliminando banner...",
+  "profileBannerRemovedSuccess": "Banner eliminado correctamente",
+  "profileBannerRemoveError": "Error al eliminar el banner"
+}

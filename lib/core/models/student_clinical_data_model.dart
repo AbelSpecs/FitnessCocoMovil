@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pyrosfitmovil/core/utils/anthropometric_helper.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 class StudentClinicalData {
   final int id;
@@ -247,6 +248,104 @@ class StudentClinicalData {
         return 'Avanzado (> 3 años)';
       default:
         return fitnessExperience != null && fitnessExperience!.trim().isNotEmpty ? fitnessExperience!.trim() : 'No especificada';
+    }
+  }
+
+  // --- Métodos localizados para la UI ---
+
+  String localizedBmiCategory(AppLocalizations l10n) =>
+      AnthropometricHelper.getBMICategory(bmi, l10n: l10n);
+
+  String localizedWeight(AppLocalizations l10n) =>
+      weight != null && weight! > 0
+          ? '${weight!.toStringAsFixed(1)} kg'
+          : l10n.clinicalNotRecorded;
+
+  String localizedHeight(AppLocalizations l10n) {
+    if (height == null || height! <= 0) return l10n.clinicalNotRecorded;
+    final isAlreadyMeters = height! < 3.0;
+    final cm = isAlreadyMeters ? height! * 100.0 : height!;
+    final m = isAlreadyMeters ? height! : height! / 100.0;
+    return '${cm.toStringAsFixed(0)} cm (${m.toStringAsFixed(2)} m)';
+  }
+
+  String localizedBodyFat(AppLocalizations l10n) =>
+      bodyFatPercentage != null && bodyFatPercentage! > 0
+          ? '${bodyFatPercentage!.toStringAsFixed(1)}%'
+          : l10n.clinicalNotRecorded;
+
+  String localizedAge(AppLocalizations l10n) =>
+      age != null ? l10n.clinicalAgeYears(age!) : l10n.clinicalNotRecordedFem;
+
+  String localizedGoal(AppLocalizations l10n) {
+    final g = fitnessGoal?.trim().toLowerCase() ?? '';
+    switch (g) {
+      case 'muscle':
+        return l10n.goalMuscle;
+      case 'fat-loss':
+      case 'fat_loss':
+        return l10n.goalFatLoss;
+      case 'strength':
+        return l10n.goalStrength;
+      case 'endurance':
+        return l10n.goalEndurance;
+      default:
+        return fitnessGoal != null && fitnessGoal!.trim().isNotEmpty
+            ? fitnessGoal!.trim()
+            : 'General';
+    }
+  }
+
+  String localizedActivityLevel(AppLocalizations l10n) {
+    final l = activityLevel?.trim().toLowerCase().replaceAll(' ', '_') ?? '';
+    switch (l) {
+      case 'sedentary':
+      case 'sedentario':
+        return l10n.activitySedentary;
+      case 'light':
+      case 'ligero':
+      case 'ligera':
+        return l10n.activityLight;
+      case 'moderate':
+      case 'moderado':
+      case 'moderada':
+        return l10n.activityModerate;
+      case 'very_active':
+      case 'muy_activo':
+      case 'muy_activa':
+        return l10n.activityVeryActive;
+      case 'extra_active':
+      case 'atleta':
+      case 'intenso':
+        return l10n.activityExtraActive;
+      default:
+        return activityLevel != null && activityLevel!.trim().isNotEmpty
+            ? activityLevel!.trim()
+            : l10n.clinicalNotSpecified;
+    }
+  }
+
+  String localizedExperience(AppLocalizations l10n) {
+    final e = fitnessExperience?.trim().toLowerCase() ?? '';
+    if (e == 'si' || e == 'yes' || e == 'true') return l10n.expWithExperience;
+    if (e == 'no' || e == 'false') return l10n.expBeginner;
+    switch (e) {
+      case 'beginner':
+      case 'principiante':
+        return l10n.expBeginnerDetail;
+      case 'novice':
+      case 'novato':
+        return l10n.expNoviceDetail;
+      case 'intermediate':
+      case 'intermedio':
+        return l10n.expIntermediateDetail;
+      case 'advanced':
+      case 'avanzado':
+        return l10n.expAdvancedDetail;
+      default:
+        return fitnessExperience != null && fitnessExperience!.trim().isNotEmpty
+            ? fitnessExperience!.trim()
+            : l10n.clinicalNotSpecifiedFem;
     }
   }
 }

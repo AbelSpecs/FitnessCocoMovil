@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
 /// Selector modular de video demostrativo para ejercicios (Actividad T-20 / SCRUM-15).
@@ -83,18 +84,22 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
 
       final length = await video.length();
       if (length > ExerciseVideoSelector.maxFileSizeBytes) {
-        setState(() {
-          _errorMessage = 'El archivo supera los 50MB permitidos. Selecciona uno más liviano o usa YouTube.';
-        });
+        if (mounted) {
+          setState(() {
+            _errorMessage = context.l10n.exerciseVideoSelectorTooLarge;
+          });
+        }
         return;
       }
 
       final ext = video.name.split('.').last.toLowerCase();
       final allowed = ['mp4', 'mov', 'webm'];
       if (!allowed.contains(ext)) {
-        setState(() {
-          _errorMessage = 'Formato no admitido (solo .mp4, .mov, .webm).';
-        });
+        if (mounted) {
+          setState(() {
+            _errorMessage = context.l10n.exerciseVideoSelectorInvalidFormat;
+          });
+        }
         return;
       }
 
@@ -102,9 +107,11 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
       widget.onFileSelected(video);
       widget.onBytesSelected(bytes);
     } catch (e) {
-      setState(() {
-        _errorMessage = 'Error al seleccionar video: $e';
-      });
+      if (mounted) {
+        setState(() {
+          _errorMessage = context.l10n.exerciseVideoSelectorPickError(e.toString());
+        });
+      }
     }
   }
 
@@ -116,6 +123,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final ytId = ExerciseVideoSelector.extractYoutubeId(_urlController.text);
     final isDirectVideo = _urlController.text.endsWith('.mp4') ||
         _urlController.text.endsWith('.webm') ||
@@ -127,13 +135,13 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Row(
+            Row(
               children: [
-                Icon(Icons.video_library_rounded, size: 14, color: AppTheme.primaryGlow),
-                SizedBox(width: 6),
+                const Icon(Icons.video_library_rounded, size: 14, color: AppTheme.primaryGlow),
+                const SizedBox(width: 6),
                 Text(
-                  'VIDEO DEMOSTRATIVO',
-                  style: TextStyle(
+                  l10n.exerciseVideoSelectorTitle,
+                  style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.5,
@@ -143,7 +151,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
               ],
             ),
             Text(
-              '(opcional)',
+              l10n.commonOptional,
               style: TextStyle(fontSize: 10, color: Colors.grey.withValues(alpha: 0.6)),
             ),
           ],
@@ -191,7 +199,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'Enlace Web',
+                          l10n.exerciseVideoSelectorWebLinkTab,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: widget.videoMode == 0 ? FontWeight.bold : FontWeight.normal,
@@ -233,7 +241,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'Subir Video',
+                          l10n.exerciseFormUploadVideoTab,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: widget.videoMode == 1 ? FontWeight.bold : FontWeight.normal,
@@ -257,7 +265,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
             enabled: !widget.disabled && !widget.isUploading,
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
-              hintText: 'https://youtube.com/watch?v=... o enlace .mp4',
+              hintText: l10n.exerciseVideoSelectorUrlHint,
               hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.35),
@@ -335,13 +343,13 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           children: [
-                            Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 14),
-                            SizedBox(width: 4),
+                            const Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 14),
+                            const SizedBox(width: 4),
                             Text(
-                              'YouTube Detectado',
-                              style: TextStyle(
+                              l10n.exerciseVideoSelectorYoutubeDetected,
+                              style: const TextStyle(
                                 color: Color(0xFF10B981),
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
@@ -369,13 +377,15 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: AppTheme.primary.withValues(alpha: 0.4)),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.check_circle_rounded, color: AppTheme.primaryGlow, size: 14),
-                  SizedBox(width: 6),
-                  Text(
-                    'Video directo compatible (.mp4 / .mov / .webm)',
-                    style: TextStyle(color: Colors.white70, fontSize: 11),
+                  const Icon(Icons.check_circle_rounded, color: AppTheme.primaryGlow, size: 14),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      l10n.exerciseVideoSelectorDirectCompatible,
+                      style: const TextStyle(color: Colors.white70, fontSize: 11),
+                    ),
                   ),
                 ],
               ),
@@ -409,14 +419,16 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                       child: const Icon(Icons.cloud_upload_outlined, color: AppTheme.primaryGlow, size: 28),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Toca para seleccionar video de tu dispositivo',
-                      style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                    Text(
+                      l10n.exerciseVideoSelectorTapToSelect,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 3),
-                    const Text(
-                      'Formatos admitidos: MP4, MOV, WEBM (máx. 50MB)',
-                      style: TextStyle(color: Colors.grey, fontSize: 10),
+                    Text(
+                      l10n.exerciseVideoSelectorSupportedMax,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.grey, fontSize: 10),
                     ),
                   ],
                 ),
@@ -459,9 +471,9 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                               ),
                             ),
                             const SizedBox(height: 2),
-                            const Text(
-                              'Listo para subir a Cloudflare R2',
-                              style: TextStyle(color: Color(0xFF10B981), fontSize: 10),
+                            Text(
+                              l10n.exerciseVideoSelectorReadyR2,
+                              style: const TextStyle(color: Color(0xFF10B981), fontSize: 10),
                             ),
                           ],
                         ),
@@ -470,7 +482,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                         IconButton(
                           icon: const Icon(Icons.delete_outline, color: Colors.redAccent, size: 18),
                           onPressed: _clearSelectedFile,
-                          tooltip: 'Quitar video',
+                          tooltip: l10n.exerciseVideoSelectorRemoveTooltip,
                         ),
                     ],
                   ),
@@ -487,7 +499,7 @@ class _ExerciseVideoSelectorState extends State<ExerciseVideoSelector> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Subiendo video: ${(widget.uploadProgress * 100).toStringAsFixed(0)}%',
+                      l10n.exerciseVideoSelectorUploadingPct((widget.uploadProgress * 100).toStringAsFixed(0)),
                       style: const TextStyle(color: Colors.white70, fontSize: 10),
                     ),
                   ],

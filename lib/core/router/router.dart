@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'; // Necesario para kDebugMode
 import 'package:go_router/go_router.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 
 /// 1. Equivalente a DefaultErrorComponent
 class DefaultErrorScreen extends StatelessWidget {
@@ -49,7 +50,7 @@ class DefaultErrorScreen extends StatelessWidget {
 
                 // Título
                 Text(
-                  "Something went wrong",
+                  context.l10n.errorTitle,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold, // font-bold
                     letterSpacing: -0.5, // tracking-tight
@@ -62,7 +63,7 @@ class DefaultErrorScreen extends StatelessWidget {
 
                 // Subtítulo
                 Text(
-                  "An unexpected error occurred. Please try again.",
+                  context.l10n.errorSubtitle,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme
                         .colorScheme.onSurfaceVariant, // text-muted-foreground
@@ -121,7 +122,7 @@ class DefaultErrorScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12), // px-4 py-2
                       ),
-                      child: const Text("Try again"),
+                      child: Text(context.l10n.errorTryAgain),
                     ),
 
                     const SizedBox(width: 12), // gap-3
@@ -142,7 +143,7 @@ class DefaultErrorScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
                       ),
-                      child: const Text("Go home"),
+                      child: Text(context.l10n.errorGoHome),
                     ),
                   ],
                 ),

@@ -7,6 +7,7 @@ import 'package:pyrosfitmovil/core/models/muscle_group_model.dart';
 import 'package:pyrosfitmovil/core/services/routine_service.dart';
 import 'package:pyrosfitmovil/core/utils/logger.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 class RoutinesProvider extends ChangeNotifier {
   final AuthProvider authProvider;
@@ -28,6 +29,20 @@ class RoutinesProvider extends ChangeNotifier {
   List<ExerciseModel> get exercises => _exercises;
   bool get isLoading => _isLoading;
   DateTime get selectedDate => _selectedDate;
+
+  void _showErrorSnackBar({bool isCreateExercise = false}) {
+    final ctx = scaffoldMessengerKey.currentContext;
+    final l10n = ctx != null ? AppLocalizations.of(ctx) : null;
+    final msg = isCreateExercise
+        ? (l10n?.clientsCreateExerciseError ?? 'Ocurrió un error al crear el ejercicio.')
+        : (l10n?.commonGenericRetryError ?? 'Ocurrió un error, por favor intenta de nuevo.');
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: Colors.red,
+      ),
+    );
+  }
 
   Future<void> loadRoutinesForStudent(int studentId, DateTime date) async {
     _currentStudentId = studentId;
@@ -68,12 +83,7 @@ class RoutinesProvider extends ChangeNotifier {
         logDebug('Parsed empty routines: $_routines');
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showErrorSnackBar();
       debugPrint("Error loading routines: $e");
       _routines = [];
     } finally {
@@ -90,12 +100,7 @@ class RoutinesProvider extends ChangeNotifier {
         notifyListeners();
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showErrorSnackBar();
       debugPrint("Error loading muscle groups: $e");
     }
   }
@@ -110,12 +115,7 @@ class RoutinesProvider extends ChangeNotifier {
         notifyListeners();
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showErrorSnackBar();
       debugPrint("Error loading exercises: $e");
     }
   }
@@ -143,12 +143,7 @@ class RoutinesProvider extends ChangeNotifier {
         return true;
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showErrorSnackBar();
       debugPrint("Error saving new routine: $e");
     }
     return false;
@@ -174,12 +169,7 @@ class RoutinesProvider extends ChangeNotifier {
         return true;
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showErrorSnackBar();
       debugPrint("Error updating routine: $e");
     }
     return false;
@@ -229,12 +219,7 @@ class RoutinesProvider extends ChangeNotifier {
         return created;
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error al crear el ejercicio.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showErrorSnackBar(isCreateExercise: true);
       debugPrint("Error creating custom exercise: $e");
     }
     return null;

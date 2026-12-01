@@ -25,4 +25,14 @@ class UserService {
     });
     return response.data as Map<String, dynamic>;
   }
+
+  static Future<void> updatePreferredLanguage(
+    int userId,
+    String language,
+  ) async {
+    await _api.put('/Users/$userId/language', data: {
+      'userId': userId,
+      'language': language,
+    });
+  }
 }

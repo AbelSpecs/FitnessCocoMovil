@@ -3,6 +3,7 @@ import 'package:pyrosfitmovil/core/utils/weight_utils.dart';
 import 'package:pyrosfitmovil/core/widgets/weight_input_field.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/daily_student_exercise_model.dart';
 import 'package:pyrosfitmovil/core/models/muscle_group_model.dart';
 import 'package:pyrosfitmovil/core/models/exercise_model.dart';
@@ -160,7 +161,10 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Serie copiada: ${set['targetReps']?.toString().isNotEmpty == true ? set['targetReps'] : '0'} reps • ${formatWeightWithEquivalent(set['targetWeight'])}',
+          context.l10n.routineSetCopiedToast(
+            set['targetReps']?.toString().isNotEmpty == true ? set['targetReps'].toString() : '0',
+            formatWeightWithEquivalent(set['targetWeight']),
+          ),
         ),
         duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
@@ -180,9 +184,9 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
     });
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Serie duplicada: Se añadió una copia arriba'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(context.l10n.routineSetDuplicatedToast),
+        duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -220,9 +224,9 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
     });
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Borrador limpiado: Se han restablecido los campos del ejercicio'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(context.l10n.routineDraftCleared),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
@@ -251,6 +255,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final provider = context.watch<RoutinesProvider>();
     final isEditing = widget.routineToEdit != null;
@@ -370,7 +375,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    isEditing ? 'Actualizar Rutina' : 'Nueva Rutina',
+                    isEditing ? l10n.routineFormUpdateTitle : l10n.clientRoutinesNewButton,
                     style: theme.textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
@@ -382,14 +387,14 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
               ),
               const SizedBox(height: 16),
 
-              // Muscle Group (Habilitado tanto en creacin como en edicin)
-              Text('GRUPO MUSCULAR', style: _labelStyle(theme)),
+              // Muscle Group (Habilitado tanto en creación como en edición)
+              Text(l10n.quickExerciseMuscleGroupLabel, style: _labelStyle(theme)),
               const SizedBox(height: 8),
               DropdownButtonFormField<MuscleGroup>(
                 key: ValueKey('mg_${_selectedMuscleGroup?.id}'),
                 isExpanded: true,
                 initialValue: _selectedMuscleGroup,
-                hint: const Text('Seleccionar grupo muscular', style: TextStyle(fontSize: 14)),
+                hint: Text(l10n.routineFormSelectMuscleHint, style: const TextStyle(fontSize: 14)),
                 items: muscleGroupItems
                     .map((m) => DropdownMenuItem(
                           value: m,
@@ -456,7 +461,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'Ejercicio "${newEx.name}" creado y seleccionado',
+                            context.l10n.routineFormExerciseCreatedSelected(newEx.name),
                           ),
                           backgroundColor: Colors.green,
                         ),
@@ -464,18 +469,18 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                     }
                   },
                   borderRadius: BorderRadius.circular(8),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
                         vertical: 6, horizontal: 12),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.add_circle_outline,
+                        const Icon(Icons.add_circle_outline,
                             size: 16, color: AppTheme.primary),
-                        SizedBox(width: 6),
+                        const SizedBox(width: 6),
                         Text(
-                          '¿No encuentras el ejercicio? Crear nuevo',
-                          style: TextStyle(
+                          l10n.routineCreateExerciseLink,
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppTheme.primary,
                             fontWeight: FontWeight.w600,
@@ -489,14 +494,14 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
 
               const SizedBox(height: 16),
 
-              // Exercise (Habilitado tanto en creacin como en edicin)
-              Text('EJERCICIO', style: _labelStyle(theme)),
+              // Exercise (Habilitado tanto en creación como en edición)
+              Text(l10n.routineExerciseLabel, style: _labelStyle(theme)),
               const SizedBox(height: 8),
               DropdownButtonFormField<ExerciseModel>(
                 key: ValueKey('ex_${_selectedExercise?.id}'),
                 isExpanded: true,
                 initialValue: _selectedExercise,
-                hint: const Text('Seleccionar ejercicio', style: TextStyle(fontSize: 14)),
+                hint: Text(l10n.routineFormSelectExerciseHint, style: const TextStyle(fontSize: 14)),
                 items: exerciseItems
                     .map((e) => DropdownMenuItem(
                           value: e,
@@ -524,7 +529,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
               const SizedBox(height: 16),
 
               // Date Picker
-              Text('FECHA ASIGNADA', style: _labelStyle(theme)),
+              Text(l10n.routineFormAssignedDateLabel, style: _labelStyle(theme)),
               const SizedBox(height: 8),
               InkWell(
                 onTap: () async {
@@ -597,7 +602,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Serie Combinada (Superserie)',
+                                l10n.routineFormSupersetTitle,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14,
@@ -607,7 +612,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                                 ),
                               ),
                               Text(
-                                'Combina ejercicios sin descanso entre ellos.',
+                                l10n.routineFormSupersetShortDesc,
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: theme.colorScheme.onSurfaceVariant,
@@ -639,7 +644,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                     if (_isSuperSet) ...[
                       const Divider(height: 16),
                       Text(
-                        'COMBINACIN (IDENTIFICADOR)',
+                        l10n.routineFormSupersetIdLabel,
                         style: theme.textTheme.labelSmall?.copyWith(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -669,7 +674,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                             return DropdownMenuItem<String>(
                               value: tag,
                               child: Text(
-                                'Unir a Serie #$tag ($count ejercicio${count == 1 ? '' : 's'})',
+                                l10n.routineFormSupersetJoinOption(tag, count),
                                 style: const TextStyle(fontSize: 13),
                               ),
                             );
@@ -677,7 +682,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                           DropdownMenuItem<String>(
                             value: nextAvailableTag,
                             child: Text(
-                              'Nueva Serie Combinada #$nextAvailableTag',
+                              l10n.routineFormSupersetNewOption(nextAvailableTag),
                               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFFF59E0B)),
                             ),
                           ),
@@ -705,8 +710,8 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                       // Descanso de la ronda combinada
                       Text(
                         hasExistingInSelectedTag
-                            ? 'DESCANSO DE LA COMBINACIN (Heredado de la serie existente)'
-                            : 'DESCANSO AL TERMINAR LA COMBINACIN COMPLETA',
+                            ? l10n.routineFormSupersetRestInherited
+                            : l10n.routineFormSupersetRestEnd,
                         style: theme.textTheme.labelSmall?.copyWith(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -718,7 +723,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                       RestTimeInputField(
                         key: ValueKey('combined_rest_$_combinedRestTime'),
                         initialValue: _combinedRestTime,
-                        label: 'Descanso de ronda',
+                        label: l10n.routineFormSupersetRoundRestLabel,
                         enabled: !hasExistingInSelectedTag,
                         onChanged: (val) {
                           setState(() {
@@ -732,8 +737,12 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                       const SizedBox(height: 6),
                       Text(
                         hasExistingInSelectedTag
-                            ? 'Este ejercicio se aadir como #$effectiveOrder de la combinacin #$effectiveTag. El descanso ser de ${_combinedRestTime.isNotEmpty ? _combinedRestTime : "90"}s al completar toda la ronda.'
-                            : 'Los ejercicios combinados se realizan seguidos sin descanso. El cronmetro de descanso se activar slo al completar el ltimo ejercicio de la ronda.',
+                            ? l10n.routineFormSupersetJoinInfo(
+                                effectiveOrder,
+                                effectiveTag,
+                                _combinedRestTime.isNotEmpty ? _combinedRestTime : '90',
+                              )
+                            : l10n.routineFormSupersetNewInfo,
                         style: const TextStyle(fontSize: 11, color: Colors.white70),
                       ),
                     ],
@@ -744,13 +753,13 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
               const SizedBox(height: 16),
 
               // Coach Notes
-              Text('NOTAS DEL ENTRENADOR', style: _labelStyle(theme)),
+              Text(l10n.routineFormCoachNotesLabel, style: _labelStyle(theme)),
               const SizedBox(height: 8),
               TextField(
                 controller: _coachNotesController,
                 maxLines: 3,
                 decoration: InputDecoration(
-                  hintText: 'Instrucciones o recomendaciones...',
+                  hintText: l10n.routineFormCoachNotesHint,
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12)),
                   filled: true,
@@ -765,7 +774,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('SERIES', style: _labelStyle(theme)),
+                  Text(l10n.routineFormSetsTitle, style: _labelStyle(theme)),
                   Row(
                     children: [
                       if (_copiedSet != null)
@@ -782,22 +791,22 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                             });
                             ScaffoldMessenger.of(context).hideCurrentSnackBar();
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Nueva serie pegada arriba'),
-                                duration: Duration(seconds: 1),
+                              SnackBar(
+                                content: Text(l10n.routineFormSetPastedTop),
+                                duration: const Duration(seconds: 1),
                                 behavior: SnackBarBehavior.floating,
                               ),
                             );
                           },
                           icon: const Icon(Icons.paste_rounded, size: 14),
-                          label: const Text('Pegar nueva',
-                              style: TextStyle(fontSize: 12)),
+                          label: Text(l10n.routineFormPasteNew,
+                              style: const TextStyle(fontSize: 12)),
                         ),
                       TextButton.icon(
                         onPressed: _addEmptySet,
                         icon: const Icon(Icons.add, size: 16),
-                        label: const Text('Añadir Serie',
-                            style: TextStyle(fontSize: 12)),
+                        label: Text(l10n.routineFormAddSet,
+                            style: const TextStyle(fontSize: 12)),
                       ),
                     ],
                   ),
@@ -822,7 +831,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Serie ${_sets.length - idx}',
+                          Text(l10n.routineFormSetIndex(_sets.length - idx),
                               style:
                                   const TextStyle(fontWeight: FontWeight.bold)),
                           Row(
@@ -831,8 +840,8 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                               TextButton.icon(
                                 onPressed: () => _copySet(set),
                                 icon: const Icon(Icons.copy_rounded, size: 13),
-                                label: const Text('Copiar',
-                                    style: TextStyle(fontSize: 11)),
+                                label: Text(l10n.commonCopy,
+                                    style: const TextStyle(fontSize: 11)),
                                 style: TextButton.styleFrom(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 6, vertical: 2),
@@ -846,8 +855,8 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                                 icon: const Icon(
                                     Icons.control_point_duplicate_rounded,
                                     size: 13),
-                                label: const Text('Duplicar',
-                                    style: TextStyle(fontSize: 11)),
+                                label: Text(l10n.commonDuplicate,
+                                    style: const TextStyle(fontSize: 11)),
                                 style: TextButton.styleFrom(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 6, vertical: 2),
@@ -863,7 +872,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                                   onPressed: () => _removeSet(idx),
                                   constraints: const BoxConstraints(),
                                   padding: const EdgeInsets.all(4),
-                                  tooltip: 'Eliminar serie',
+                                  tooltip: l10n.routineDeleteSetTooltip,
                                 ),
                               ],
                             ],
@@ -899,7 +908,9 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                               key: ValueKey('rest_${set['_key'] ?? idx}'),
                               initialValue: set['restTime'] ?? '',
                               enabled: !_isSuperSet,
-                              label: _isSuperSet ? 'Descanso (Fijo)' : 'Descanso',
+                              label: _isSuperSet
+                                  ? l10n.restInputFixedLabel
+                                  : l10n.restInputDefaultLabel,
                               onChanged: (v) => set['restTime'] = v,
                             ),
                           ),
@@ -917,9 +928,9 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                   child: TextButton.icon(
                     onPressed: _resetForm,
                     icon: const Icon(Icons.delete_sweep_outlined, size: 16, color: Colors.white70),
-                    label: const Text(
-                      'Limpiar campos',
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    label: Text(
+                      l10n.routineClearFields,
+                      style: const TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                     style: TextButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -944,7 +955,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: Text(isEditing ? 'Guardar Cambios' : 'Crear Rutina'),
+                  child: Text(isEditing ? l10n.exerciseFormSaveChanges : l10n.routineFormCreateButton),
                 ),
               ),
             ],
@@ -968,11 +979,12 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
     required String effectiveTag,
     required int effectiveOrder,
   }) async {
+    final l10n = context.l10n;
     final isEditing = widget.routineToEdit != null;
 
     if (_selectedMuscleGroup == null || _selectedExercise == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Selecciona grupo muscular y ejercicio')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(l10n.routineFormSelectBothError)));
       return;
     }
 
@@ -981,8 +993,8 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
       if (s['targetReps'].isEmpty ||
           s['targetWeight'].isEmpty ||
           s['restTime'].isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Completa todos los campos de las series')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(l10n.routineFormIncompleteSetsError)));
         return;
       }
     }
@@ -1047,8 +1059,8 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
       if (success && context.mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Rutina actualizada exitosamente'),
+          SnackBar(
+            content: Text(context.l10n.routineFormUpdatedSuccess),
             backgroundColor: Colors.green,
           ),
         );

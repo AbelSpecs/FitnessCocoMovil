@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pyrosfitmovil/core/constants/legal_constants.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/legal/medical_disclaimer_card.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
@@ -150,6 +151,11 @@ class _TermsDialogState extends State<TermsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final langCode = Localizations.localeOf(context).languageCode;
+    final termsSections = getTermsOfUseSections(langCode);
+    final privacySections = getPrivacyPolicySections(langCode);
+
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -183,22 +189,22 @@ class _TermsDialogState extends State<TermsDialog> {
                     child: const Icon(Icons.shield_outlined, color: AppTheme.primaryGlow, size: 18),
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Documentación Legal',
-                          style: TextStyle(
+                          l10n.legalDocTitle,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
-                          'Vigencia: Agosto de 2026',
-                          style: TextStyle(fontSize: 10, color: Colors.grey),
+                          l10n.legalEffectiveDateFull,
+                          style: const TextStyle(fontSize: 10, color: Colors.grey),
                         ),
                       ],
                     ),
@@ -250,7 +256,7 @@ class _TermsDialogState extends State<TermsDialog> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                '1. Términos de Uso',
+                                l10n.legalTabTerms,
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: _activeTab == 0 ? FontWeight.bold : FontWeight.normal,
@@ -287,7 +293,7 @@ class _TermsDialogState extends State<TermsDialog> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                '2. Privacidad',
+                                l10n.legalTabPrivacyShort,
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: _activeTab == 1 ? FontWeight.bold : FontWeight.normal,
@@ -321,15 +327,15 @@ class _TermsDialogState extends State<TermsDialog> {
                       ),
                       child: Text(
                         _activeTab == 0
-                            ? 'Bienvenido a PYROSFIT. Estos Términos y Condiciones regulan el acceso y uso de nuestra aplicación móvil para nuestra comunidad de Gente Fit.'
-                            : 'En PYROSFIT, valoramos profundamente la privacidad de nuestra comunidad. Esta política describe cómo recopilamos, usamos y protegemos tu información.',
+                            ? l10n.legalDialogIntroTerms
+                            : l10n.legalDialogIntroPrivacy,
                         style: const TextStyle(color: Colors.white70, fontSize: 11, height: 1.35),
                       ),
                     ),
                     if (_activeTab == 0)
-                      ...termsOfUseSections.map(_buildSectionItem)
+                      ...termsSections.map(_buildSectionItem)
                     else
-                      ...privacyPolicySections.map(_buildSectionItem),
+                      ...privacySections.map(_buildSectionItem),
                   ],
                 ),
               ),
@@ -347,9 +353,9 @@ class _TermsDialogState extends State<TermsDialog> {
                       context.push('/terms');
                     },
                     icon: const Icon(Icons.open_in_new_rounded, size: 14, color: AppTheme.primaryGlow),
-                    label: const Text(
-                      'Página completa',
-                      style: TextStyle(color: AppTheme.primaryGlow, fontSize: 11),
+                    label: Text(
+                      l10n.legalFullPageButton,
+                      style: const TextStyle(color: AppTheme.primaryGlow, fontSize: 11),
                     ),
                   ),
                   const Spacer(),
@@ -361,7 +367,7 @@ class _TermsDialogState extends State<TermsDialog> {
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
-                    child: const Text('Cerrar', style: TextStyle(fontSize: 12)),
+                    child: Text(l10n.commonClose, style: const TextStyle(fontSize: 12)),
                   ),
                   if (widget.onAccept != null) ...[
                     const SizedBox(width: 8),
@@ -371,7 +377,7 @@ class _TermsDialogState extends State<TermsDialog> {
                         Navigator.of(context).pop();
                       },
                       icon: const Icon(Icons.check_circle_rounded, size: 14),
-                      label: const Text('Aceptar', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      label: Text(l10n.legalAcceptButton, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.primary,
                         foregroundColor: Colors.white,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/exercise_model.dart';
 import 'package:pyrosfitmovil/core/models/muscle_group_model.dart';
 import 'package:pyrosfitmovil/core/services/routine_service.dart';
@@ -127,9 +128,9 @@ class _AddStudentDailyExerciseSheetState
     });
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Borrador limpiado: Se han restablecido los campos del ejercicio'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(context.l10n.routineDraftCleared),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
@@ -220,7 +221,10 @@ class _AddStudentDailyExerciseSheetState
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Serie copiada: ${set['targetReps']} reps • ${formatWeightWithEquivalent(set['targetWeight'])}',
+          context.l10n.routineSetCopiedToast(
+            set['targetReps'] ?? '',
+            formatWeightWithEquivalent(set['targetWeight']),
+          ),
         ),
         duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
@@ -239,9 +243,9 @@ class _AddStudentDailyExerciseSheetState
     });
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Serie duplicada: Se añadió una copia arriba'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(context.l10n.routineSetDuplicatedToast),
+        duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -259,9 +263,9 @@ class _AddStudentDailyExerciseSheetState
     });
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Serie pegada: Se añadió la serie copiada arriba'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(context.l10n.routineSetPastedToast),
+        duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -308,9 +312,10 @@ class _AddStudentDailyExerciseSheetState
     required String effectiveTag,
     required int effectiveOrder,
   }) async {
+    final l10n = context.l10n;
     if (_selectedExercise == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Selecciona un ejercicio para agregar')),
+        SnackBar(content: Text(l10n.routineSelectExerciseError)),
       );
       return;
     }
@@ -358,14 +363,14 @@ class _AddStudentDailyExerciseSheetState
           Navigator.pop(context, true);
         }
       } else {
-        throw Exception('Error al registrar ejercicio diario');
+        throw Exception('Error registering daily exercise');
       }
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo agregar el ejercicio a la rutina.'),
+          SnackBar(
+            content: Text(l10n.routineAddExerciseError),
             backgroundColor: Colors.red,
           ),
         );
@@ -375,6 +380,7 @@ class _AddStudentDailyExerciseSheetState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     // Superset data calculation based on existingExercises
@@ -408,7 +414,6 @@ class _AddStudentDailyExerciseSheetState
 
     final effectiveOrder =
         hasExistingInSelectedTag ? currentTagExercises.length + 1 : 1;
-// effectiveRestTime
 
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
@@ -422,13 +427,13 @@ class _AddStudentDailyExerciseSheetState
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.fitness_center_rounded, color: AppTheme.primary, size: 20),
-                    SizedBox(width: 8),
+                    const Icon(Icons.fitness_center_rounded, color: AppTheme.primary, size: 20),
+                    const SizedBox(width: 8),
                     Text(
-                      'AGREGAR EJERCICIO',
-                      style: TextStyle(
+                      l10n.routineAddExerciseTitle,
+                      style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.2,
@@ -448,9 +453,9 @@ class _AddStudentDailyExerciseSheetState
             const SizedBox(height: 16),
 
             // Grupo Muscular
-            const Text(
-              'GRUPO MUSCULAR',
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2),
+            Text(
+              l10n.quickExerciseMuscleGroupLabel,
+              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2),
             ),
             const SizedBox(height: 6),
             if (_isLoadingGroups)
@@ -487,9 +492,9 @@ class _AddStudentDailyExerciseSheetState
             const SizedBox(height: 14),
 
             // Ejercicio
-            const Text(
-              'EJERCICIO',
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2),
+            Text(
+              l10n.routineExerciseLabel,
+              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2),
             ),
             const SizedBox(height: 6),
             if (_isLoadingExercises)
@@ -507,7 +512,7 @@ class _AddStudentDailyExerciseSheetState
                     value: _selectedExercise,
                     isExpanded: true,
                     dropdownColor: const Color(0xFF1E1E22),
-                    hint: const Text('Selecciona un ejercicio', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                    hint: Text(l10n.routineSelectExerciseHint, style: const TextStyle(color: Colors.grey, fontSize: 13)),
                     items: _exercises.map((ex) {
                       return DropdownMenuItem(
                         value: ex,
@@ -544,9 +549,9 @@ class _AddStudentDailyExerciseSheetState
                     }
                   },
                   icon: const Icon(Icons.add_circle_outline, size: 14, color: AppTheme.primary),
-                  label: const Text(
-                    '¿No encuentras el ejercicio? Crear nuevo',
-                    style: TextStyle(color: AppTheme.primary, fontSize: 12),
+                  label: Text(
+                    l10n.routineCreateExerciseLink,
+                    style: const TextStyle(color: AppTheme.primary, fontSize: 12),
                   ),
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.zero,
@@ -589,9 +594,9 @@ class _AddStudentDailyExerciseSheetState
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              '¿Es una Serie Combinada (Superserie)?',
-                              style: TextStyle(
+                            Text(
+                              l10n.routineSupersetQuestion,
+                              style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                                 color: Colors.white,
@@ -599,7 +604,7 @@ class _AddStudentDailyExerciseSheetState
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Ejecuta este ejercicio junto a otros en la misma ronda sin descanso intermedio.',
+                              l10n.routineSupersetDesc,
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Colors.white.withValues(alpha: 0.65),
@@ -631,9 +636,9 @@ class _AddStudentDailyExerciseSheetState
                     const SizedBox(height: 10),
 
                     // Selección de Serie / Grupo
-                    const Text(
-                      'SELECCIONA EL BLOQUE COMBINADO',
-                      style: TextStyle(
+                    Text(
+                      l10n.routineSupersetSelectBlock,
+                      style: const TextStyle(
                         fontSize: 10,
                         letterSpacing: 1.1,
                         fontWeight: FontWeight.bold,
@@ -662,7 +667,7 @@ class _AddStudentDailyExerciseSheetState
                               size: 14,
                               color: isSelected ? Colors.black : const Color(0xFFF59E0B),
                             ),
-                            label: Text('Serie #$tag ($count ejerc.)'),
+                            label: Text(l10n.routineSupersetChip(tag, count)),
                             onSelected: (_) {
                               final tagExs = existingSuperSetsByTag[tag] ?? [];
                               final rest = tagExs.isNotEmpty &&
@@ -675,7 +680,7 @@ class _AddStudentDailyExerciseSheetState
                         }),
                         ActionChip(
                           avatar: const Icon(Icons.add, size: 14, color: Color(0xFFF59E0B)),
-                          label: Text('+ Nueva Serie (#$nextAvailableTag)'),
+                          label: Text(l10n.routineSupersetNewChip(nextAvailableTag)),
                           backgroundColor: effectiveTag == nextAvailableTag
                               ? const Color(0xFFF59E0B)
                               : Colors.transparent,
@@ -715,7 +720,7 @@ class _AddStudentDailyExerciseSheetState
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                '#$effectiveTag • Ejercicio #$effectiveOrder',
+                                l10n.routineSupersetOrderBadge(effectiveTag, effectiveOrder),
                                 style: const TextStyle(
                                   color: Colors.black,
                                   fontSize: 11,
@@ -729,12 +734,16 @@ class _AddStudentDailyExerciseSheetState
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Vinculado a Serie #$effectiveTag existente',
+                                    l10n.routineSupersetLinkedTitle(effectiveTag),
                                     style: const TextStyle(
                                         fontSize: 12, fontWeight: FontWeight.bold),
                                   ),
                                   Text(
-                                    'Descanso sincronizado con el 1er ejercicio (${firstExerciseInSelectedTag?.exerciseName ?? "Ejercicio #1"}): ${establishedRestInSelectedTag}s',
+                                    l10n.routineSupersetLinkedDesc(
+                                      firstExerciseInSelectedTag?.exerciseName ??
+                                          l10n.routineSupersetFirstExFallback,
+                                      establishedRestInSelectedTag,
+                                    ),
                                     style: TextStyle(
                                         fontSize: 11,
                                         color: Colors.white.withValues(alpha: 0.65)),
@@ -766,7 +775,7 @@ class _AddStudentDailyExerciseSheetState
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
-                                    '#$effectiveTag • Ejercicio #1',
+                                    l10n.routineSupersetOrderBadge(effectiveTag, 1),
                                     style: const TextStyle(
                                       color: Colors.black,
                                       fontSize: 11,
@@ -777,7 +786,7 @@ class _AddStudentDailyExerciseSheetState
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    'Descanso Único para Serie #$effectiveTag',
+                                    l10n.routineSupersetSingleRestTitle(effectiveTag),
                                     style: const TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
@@ -794,7 +803,7 @@ class _AddStudentDailyExerciseSheetState
                                 _updateCombinedRestTime(
                                     val.trim().isNotEmpty ? val.trim() : '90');
                               },
-                              label: 'Descanso único de la ronda combinada',
+                              label: l10n.routineSupersetCombinedRestLabel,
                             ),
                           ],
                         ),
@@ -812,13 +821,13 @@ class _AddStudentDailyExerciseSheetState
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'SERIES (${_sets.length})',
+                  l10n.routineSetsHeader(_sets.length),
                   style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white70, letterSpacing: 1.2),
                 ),
                 TextButton.icon(
                   onPressed: _addSet,
                   icon: const Icon(Icons.add, size: 16, color: AppTheme.primary),
-                  label: const Text('Agregar serie (arriba)', style: TextStyle(color: AppTheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
+                  label: Text(l10n.routineAddSetTop, style: const TextStyle(color: AppTheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
@@ -830,7 +839,10 @@ class _AddStudentDailyExerciseSheetState
                   onPressed: _pasteSet,
                   icon: const Icon(Icons.paste_rounded, size: 14, color: AppTheme.primaryGlow),
                   label: Text(
-                    'Pegar serie (${_copiedSet!['targetReps']} reps • ${formatWeightWithEquivalent(_copiedSet!['targetWeight'])})',
+                    l10n.routinePasteSetButton(
+                      _copiedSet!['targetReps'] ?? '',
+                      formatWeightWithEquivalent(_copiedSet!['targetWeight']),
+                    ),
                     style: const TextStyle(color: AppTheme.primaryGlow, fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -866,7 +878,7 @@ class _AddStudentDailyExerciseSheetState
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Serie #${_sets.length - idx}',
+                          l10n.dailyRoutineSetNumber(_sets.length - idx),
                           style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold, fontSize: 12),
                         ),
                         Row(
@@ -875,7 +887,7 @@ class _AddStudentDailyExerciseSheetState
                             TextButton.icon(
                               onPressed: () => _copySet(set),
                               icon: const Icon(Icons.copy_rounded, size: 13, color: Colors.white70),
-                              label: const Text('Copiar', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                              label: Text(l10n.commonCopy, style: const TextStyle(color: Colors.white70, fontSize: 11)),
                               style: TextButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 minimumSize: Size.zero,
@@ -886,7 +898,7 @@ class _AddStudentDailyExerciseSheetState
                             TextButton.icon(
                               onPressed: () => _duplicateSet(set),
                               icon: const Icon(Icons.control_point_duplicate_rounded, size: 13, color: Colors.white70),
-                              label: const Text('Duplicar', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                              label: Text(l10n.commonDuplicate, style: const TextStyle(color: Colors.white70, fontSize: 11)),
                               style: TextButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 minimumSize: Size.zero,
@@ -900,7 +912,7 @@ class _AddStudentDailyExerciseSheetState
                                 onPressed: () => _removeSet(idx),
                                 constraints: const BoxConstraints(),
                                 padding: const EdgeInsets.all(4),
-                                tooltip: 'Eliminar serie',
+                                tooltip: l10n.routineDeleteSetTooltip,
                               ),
                             ],
                           ],
@@ -937,7 +949,9 @@ class _AddStudentDailyExerciseSheetState
                             key: ValueKey('rest_${set['_key'] ?? idx}'),
                             initialValue: set['restTime'] ?? '90',
                             enabled: !_isSuperSet,
-                            label: _isSuperSet ? 'Descanso (Fijo)' : 'Descanso',
+                            label: _isSuperSet
+                                ? l10n.restInputFixedLabel
+                                : l10n.restInputDefaultLabel,
                             onChanged: (v) => set['restTime'] = v,
                           ),
                         ),
@@ -954,9 +968,9 @@ class _AddStudentDailyExerciseSheetState
             TextFormField(
               controller: _notesController,
               style: const TextStyle(color: Colors.white, fontSize: 13),
-              decoration: const InputDecoration(
-                labelText: 'Notas / Instrucciones (opcional)',
-                hintText: 'Ej. Controlar la bajada en 3 segundos',
+              decoration: InputDecoration(
+                labelText: l10n.routineNotesInstructionsLabel,
+                hintText: l10n.routineNotesInstructionsHint,
                 isDense: true,
               ),
               maxLines: 2,
@@ -969,9 +983,9 @@ class _AddStudentDailyExerciseSheetState
                 child: TextButton.icon(
                   onPressed: _resetForm,
                   icon: const Icon(Icons.delete_sweep_outlined, size: 16, color: Colors.white70),
-                  label: const Text(
-                    'Limpiar campos',
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                  label: Text(
+                    l10n.routineClearFields,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                   style: TextButton.styleFrom(
                     padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -1003,7 +1017,7 @@ class _AddStudentDailyExerciseSheetState
                     ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                     : const Icon(Icons.check_circle_outline, size: 20),
                 label: Text(
-                  _isSaving ? 'Guardando ejercicio...' : 'Agregar Ejercicio a Rutina',
+                  _isSaving ? l10n.routineSavingExercise : l10n.routineAddExerciseSubmit,
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
               ),

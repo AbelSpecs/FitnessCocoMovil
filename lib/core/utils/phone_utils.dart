@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 class CountryPhoneConfig {
   final String countryName;
@@ -139,20 +140,26 @@ String formatPhoneNumber(String value, CountryPhoneConfig config) {
 
 ({bool isValid, String? message}) validatePhoneNumber(
   String? phone,
-  CountryPhoneConfig config,
-) {
+  CountryPhoneConfig config, {
+  AppLocalizations? l10n,
+}) {
   final clean = cleanPhoneNumber(phone);
   if (clean.isEmpty) {
-    return (isValid: false, message: 'El teléfono es obligatorio');
+    return (
+      isValid: false,
+      message: l10n?.authErrPhoneRequired ?? 'El teléfono es obligatorio',
+    );
   }
 
   if (clean.length != config.digits) {
+    final fallbackCountry = l10n?.authErrSelectedCountry ?? 'el país seleccionado';
     final countryLabel = config.countryName != 'Default'
         ? config.countryName
-        : (config.phoneCode.isNotEmpty ? config.phoneCode : 'el país seleccionado');
+        : (config.phoneCode.isNotEmpty ? config.phoneCode : fallbackCountry);
     return (
       isValid: false,
-      message: 'El número de teléfono debe tener ${config.digits} dígitos para $countryLabel',
+      message: l10n?.authErrPhoneDigits(config.digits, countryLabel) ??
+          'El número de teléfono debe tener ${config.digits} dígitos para $countryLabel',
     );
   }
 

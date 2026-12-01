@@ -5,6 +5,7 @@ import 'package:pyrosfitmovil/core/services/routine_service.dart';
 import 'package:pyrosfitmovil/features/dashboard/data/services/dashboard_service.dart';
 import 'package:pyrosfitmovil/features/dashboard/data/models/dashboard_models.dart';
 import 'package:pyrosfitmovil/core/utils/logger.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 class StudentRoutinesProvider extends ChangeNotifier {
   bool _isLoading = false;
@@ -16,6 +17,20 @@ class StudentRoutinesProvider extends ChangeNotifier {
   List<GetDailyStudentExerciseDto> _dailyExercises = [];
   List<GetDailyStudentExerciseDto> get dailyExercises => _dailyExercises;
 
+  void _showGenericErrorSnackBar() {
+    final ctx = scaffoldMessengerKey.currentContext;
+    final message = ctx != null
+        ? (AppLocalizations.of(ctx)?.commonGenericRetryError ??
+            'Ocurrió un error, por favor intenta de nuevo.')
+        : 'Ocurrió un error, por favor intenta de nuevo.';
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+      ),
+    );
+  }
+
   Future<void> fetchWeeklyExercises(int studentId, String dateStart, String dateEnd) async {
     _isLoading = true;
     notifyListeners();
@@ -24,12 +39,7 @@ class StudentRoutinesProvider extends ChangeNotifier {
           studentId, dateStart, dateEnd);
       _weeklyExercises = data;
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showGenericErrorSnackBar();
       logError('Error fetching weekly exercises: $e');
     } finally {
       _isLoading = false;
@@ -63,12 +73,7 @@ class StudentRoutinesProvider extends ChangeNotifier {
 
       _dailyExercises = enriched;
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showGenericErrorSnackBar();
       logError('Error fetching daily exercises: $e');
     } finally {
       _isLoading = false;
@@ -115,12 +120,7 @@ class StudentRoutinesProvider extends ChangeNotifier {
       }
       return false;
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error, por favor intenta de nuevo.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showGenericErrorSnackBar();
       logError('Error completing set: $e');
       return false;
     }

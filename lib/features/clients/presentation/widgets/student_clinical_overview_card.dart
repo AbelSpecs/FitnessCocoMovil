@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/student_clinical_data_model.dart';
 import 'package:pyrosfitmovil/core/services/student_service.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
@@ -47,6 +48,7 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (_isLoading) {
       return Container(
         margin: const EdgeInsets.only(bottom: 20),
@@ -56,17 +58,19 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppTheme.border.withValues(alpha: 0.5)),
         ),
-        child: const Row(
+        child: Row(
           children: [
-            SizedBox(
+            const SizedBox(
               width: 20,
               height: 20,
               child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primary),
             ),
-            SizedBox(width: 14),
-            Text(
-              'Cargando ficha clínica y antropométrica…',
-              style: TextStyle(color: Colors.grey, fontSize: 13),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                l10n.clinicalLoading,
+                style: const TextStyle(color: Colors.grey, fontSize: 13),
+              ),
             ),
           ],
         ),
@@ -79,6 +83,7 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
     }
 
     final hasAlert = data.hasHealthAlert;
+    final bmiCat = data.localizedBmiCategory(l10n);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
@@ -141,9 +146,9 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                           runSpacing: 4,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            const Text(
-                              'FICHA CLÍNICA & ANTROPOMETRÍA',
-                              style: TextStyle(
+                            Text(
+                              l10n.clinicalCardTitle,
+                              style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0.8,
@@ -160,14 +165,14 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                                     color: const Color(0xFFEF4444).withValues(alpha: 0.5),
                                   ),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(Icons.warning_amber_rounded, color: Color(0xFFF87171), size: 12),
-                                    SizedBox(width: 4),
+                                    const Icon(Icons.warning_amber_rounded, color: Color(0xFFF87171), size: 12),
+                                    const SizedBox(width: 4),
                                     Text(
-                                      'ALERTA DE SALUD',
-                                      style: TextStyle(
+                                      l10n.clinicalHealthAlert,
+                                      style: const TextStyle(
                                         color: Color(0xFFF87171),
                                         fontSize: 9,
                                         fontWeight: FontWeight.bold,
@@ -182,7 +187,12 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                         const SizedBox(height: 4),
                         // Quick Stats Row
                         Text(
-                          '${data.formattedWeight} · ${data.formattedHeight} · IMC ${data.bmi?.toStringAsFixed(1) ?? "--"} (${data.bmiCategory})',
+                          l10n.clinicalQuickStats(
+                            data.localizedWeight(l10n),
+                            data.localizedHeight(l10n),
+                            data.bmi?.toStringAsFixed(1) ?? '--',
+                            bmiCat,
+                          ),
                           style: const TextStyle(color: Colors.grey, fontSize: 11),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -208,9 +218,9 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // 1. Biometrics Grid (4 Cards)
-                  const Text(
-                    'MÉTRICAS ANTROPOMÉTRICAS',
-                    style: TextStyle(
+                  Text(
+                    l10n.clinicalMetricsTitle,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.0,
@@ -222,14 +232,14 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     children: [
                       _buildMetricTile(
                         icon: Icons.scale_rounded,
-                        label: 'PESO',
-                        value: data.formattedWeight,
+                        label: l10n.clinicalMetricWeight,
+                        value: data.localizedWeight(l10n),
                       ),
                       const SizedBox(width: 8),
                       _buildMetricTile(
                         icon: Icons.height_rounded,
-                        label: 'ALTURA',
-                        value: data.formattedHeight,
+                        label: l10n.clinicalMetricHeight,
+                        value: data.localizedHeight(l10n),
                       ),
                     ],
                   ),
@@ -238,8 +248,8 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     children: [
                       _buildMetricTile(
                         icon: Icons.pie_chart_outline_rounded,
-                        label: '% GRASA',
-                        value: data.formattedBodyFat,
+                        label: l10n.clinicalMetricBodyFat,
+                        value: data.localizedBodyFat(l10n),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -257,9 +267,9 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                                 children: [
                                   Icon(Icons.monitor_heart_rounded, color: data.bmiColor, size: 16),
                                   const SizedBox(width: 6),
-                                  const Text(
-                                    'IMC (OMS)',
-                                    style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold),
+                                  Text(
+                                    l10n.clinicalMetricBmiWho,
+                                    style: const TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold),
                                   ),
                                 ],
                               ),
@@ -279,7 +289,7 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                                   const SizedBox(width: 6),
                                   Flexible(
                                     child: Text(
-                                      data.bmiCategory,
+                                      bmiCat,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -303,13 +313,13 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     children: [
                       _buildMetricTile(
                         icon: Icons.fitness_center_rounded,
-                        label: 'MASA MAGRA',
+                        label: l10n.clinicalMetricLeanMass,
                         value: data.formattedLeanMass,
                       ),
                       const SizedBox(width: 8),
                       _buildMetricTile(
                         icon: Icons.water_drop_outlined,
-                        label: 'MASA GRASA',
+                        label: l10n.clinicalMetricFatMass,
                         value: data.formattedFatMass,
                       ),
                     ],
@@ -320,13 +330,13 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     children: [
                       _buildMetricTile(
                         icon: Icons.local_fire_department_rounded,
-                        label: 'METABOLISMO BASAL',
+                        label: l10n.clinicalMetricBmr,
                         value: data.formattedBMR,
                       ),
                       const SizedBox(width: 8),
                       _buildMetricTile(
                         icon: Icons.bolt_rounded,
-                        label: 'GASTO DIARIO (TDEE)',
+                        label: l10n.clinicalMetricTdee,
                         value: data.formattedTDEE,
                       ),
                     ],
@@ -335,9 +345,9 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                   const SizedBox(height: 16),
 
                   // 2. Sports Profile
-                  const Text(
-                    'PERFIL DEPORTIVO',
-                    style: TextStyle(
+                  Text(
+                    l10n.clinicalSportsProfileTitle,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.0,
@@ -355,11 +365,11 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     ),
                     child: Column(
                       children: [
-                        _buildProfileRow('Objetivo Principal:', data.formattedGoal, Icons.flag_rounded),
+                        _buildProfileRow(l10n.clinicalMainGoal, data.localizedGoal(l10n), Icons.flag_rounded),
                         const Divider(height: 14, color: Color(0xFF27272A)),
-                        _buildProfileRow('Nivel de Actividad:', data.formattedActivityLevel, Icons.directions_run_rounded),
+                        _buildProfileRow(l10n.clinicalActivityLevel, data.localizedActivityLevel(l10n), Icons.directions_run_rounded),
                         const Divider(height: 14, color: Color(0xFF27272A)),
-                        _buildProfileRow('Experiencia Fitness:', data.formattedExperience, Icons.fitness_center_rounded),
+                        _buildProfileRow(l10n.clinicalFitnessExperience, data.localizedExperience(l10n), Icons.fitness_center_rounded),
                       ],
                     ),
                   ),
@@ -367,9 +377,9 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                   // 3. Clinical Alerts & Medical Warnings
                   if (hasAlert || data.hasGeneralNotes) ...[
                     const SizedBox(height: 16),
-                    const Text(
-                      'CONDICIONES MÉDICAS & SEGURIDAD',
-                      style: TextStyle(
+                    Text(
+                      l10n.clinicalMedicalSectionTitle,
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.0,
@@ -381,7 +391,7 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     // Medical conditions badge
                     if (data.hasMedicalConditions)
                       _buildAlertTile(
-                        title: 'Condición Médica Diagnosticada:',
+                        title: l10n.clinicalDiagnosedCondition,
                         content: data.medicalConditions!,
                         icon: Icons.health_and_safety_rounded,
                         accentColor: const Color(0xFFEF4444),
@@ -392,7 +402,7 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     if (data.hasAllergies) ...[
                       const SizedBox(height: 8),
                       _buildAlertTile(
-                        title: 'Alergias Registradas:',
+                        title: l10n.clinicalRegisteredAllergies,
                         content: data.allergies!,
                         icon: Icons.warning_amber_rounded,
                         accentColor: const Color(0xFFF59E0B),
@@ -404,7 +414,7 @@ class _StudentClinicalOverviewCardState extends State<StudentClinicalOverviewCar
                     if (data.hasGeneralNotes) ...[
                       const SizedBox(height: 8),
                       _buildAlertTile(
-                        title: 'Notas Generales del Alumno:',
+                        title: l10n.clinicalStudentNotes,
                         content: data.generalNotes!,
                         icon: Icons.notes_rounded,
                         accentColor: AppTheme.primary,

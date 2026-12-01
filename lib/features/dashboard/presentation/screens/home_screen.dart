@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/utils/exercise_filter.dart';
 import 'package:pyrosfitmovil/core/widgets/user_avatar.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +64,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: AppTheme.primaryGlow,
               size: 22,
             ),
-            tooltip: 'Novedades de la versión',
+            tooltip: context.l10n.homeTooltipWhatsNew,
             onPressed: () {
               WhatsNewBottomSheet.show(context);
             },
@@ -74,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: AppTheme.primaryGlow,
               size: 22,
             ),
-            tooltip: 'Ver tour interactivo',
+            tooltip: context.l10n.homeTooltipTour,
             onPressed: () {
               if (ReleaseNotesService.instance.isWhatsNewShowing) return;
               if (isCoach) {
@@ -110,36 +111,36 @@ class _HomeScreenState extends State<HomeScreen> {
                 }
               },
               itemBuilder: (context) => [
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'profile',
                   child: Row(
                     children: [
-                      Icon(Icons.person_outline, size: 20, color: AppTheme.primaryGlow),
-                      SizedBox(width: 8),
-                      Text('Mi Perfil',
-                          style: TextStyle(color: AppTheme.foreground)),
+                      const Icon(Icons.person_outline, size: 20, color: AppTheme.primaryGlow),
+                      const SizedBox(width: 8),
+                      Text(context.l10n.homeMenuProfile,
+                          style: const TextStyle(color: AppTheme.foreground)),
                     ],
                   ),
                 ),
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'novedades',
                   child: Row(
                     children: [
-                      Icon(Icons.auto_awesome, size: 20, color: AppTheme.primaryGlow),
-                      SizedBox(width: 8),
-                      Text('Historial de Novedades',
-                          style: TextStyle(color: AppTheme.foreground)),
+                      const Icon(Icons.auto_awesome, size: 20, color: AppTheme.primaryGlow),
+                      const SizedBox(width: 8),
+                      Text(context.l10n.homeMenuReleaseNotes,
+                          style: const TextStyle(color: AppTheme.foreground)),
                     ],
                   ),
                 ),
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'logout',
                   child: Row(
                     children: [
-                      Icon(Icons.logout, size: 20, color: Colors.grey),
-                      SizedBox(width: 8),
-                      Text('Cerrar sesión',
-                          style: TextStyle(color: AppTheme.foreground)),
+                      const Icon(Icons.logout, size: 20, color: Colors.grey),
+                      const SizedBox(width: 8),
+                      Text(context.l10n.profileLogout,
+                          style: const TextStyle(color: AppTheme.foreground)),
                     ],
                   ),
                 ),

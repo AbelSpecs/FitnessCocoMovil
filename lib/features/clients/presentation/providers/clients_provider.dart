@@ -5,6 +5,7 @@ import 'package:pyrosfitmovil/core/services/coach_service.dart';
 import 'package:pyrosfitmovil/core/services/student_service.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 class ClientsProvider extends ChangeNotifier {
   final AuthProvider authProvider;
@@ -28,6 +29,20 @@ class ClientsProvider extends ChangeNotifier {
       return c.name.toLowerCase().contains(query) ||
           c.fitnessGoal.toLowerCase().contains(query);
     }).toList();
+  }
+
+  void _showLoadErrorSnackBar() {
+    final ctx = scaffoldMessengerKey.currentContext;
+    final msg = ctx != null
+        ? (AppLocalizations.of(ctx)?.clientsLoadError ??
+            'Ocurrió un error al cargar la lista de clientes.')
+        : 'Ocurrió un error al cargar la lista de clientes.';
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: Colors.red,
+      ),
+    );
   }
 
   Future<void> _loadClients() async {
@@ -73,12 +88,7 @@ class ClientsProvider extends ChangeNotifier {
         }).toList();
       }
     } catch (e) {
-      scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Ocurrió un error al cargar la lista de clientes.'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _showLoadErrorSnackBar();
       debugPrint("Error loading clients: $e");
     } finally {
       _isLoading = false;

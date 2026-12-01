@@ -1,4 +1,5 @@
 import 'package:pyrosfitmovil/core/widgets/pyros_pull_to_refresh.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/features/clients/presentation/widgets/student_clinical_overview_card.dart';
 import 'package:pyrosfitmovil/core/widgets/user_avatar.dart';
 import 'package:flutter/material.dart';
@@ -139,6 +140,8 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
     final theme = Theme.of(context);
     final provider = context.watch<RoutinesProvider>();
     final client = widget.client;
@@ -153,14 +156,14 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text('Agenda del Cliente', style: TextStyle(fontWeight: FontWeight.bold)),
+          title: Text(l10n.clientRoutinesTitle, style: const TextStyle(fontWeight: FontWeight.bold)),
           backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: false,
           actions: [
             IconButton(
               icon: const Icon(Icons.help_outline_rounded, color: AppTheme.primaryGlow, size: 22),
-              tooltip: 'Ver tour interactivo',
+              tooltip: l10n.homeTooltipTour,
               onPressed: () {
                 if (!ReleaseNotesService.instance.isWhatsNewShowing) {
                   _startRoutinesTour();
@@ -184,8 +187,8 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                   PyrosShowcase(
                     showcaseKey: _studentHeaderTourKey,
                     scope: 'client_routines_tour',
-                    title: 'Ficha del Alumno',
-                    description: 'Consulta los datos del alumno y accede a sus ajustes de métricas corporales y objetivos.',
+                    title: l10n.clientRoutinesTourHeaderTitle,
+                    description: l10n.clientRoutinesTourHeaderDesc,
                     child: Container(
                       padding: const EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
@@ -208,7 +211,7 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'ALUMNO',
+                                  l10n.clientRoutinesStudentTag,
                                   style: theme.textTheme.labelSmall?.copyWith(
                                     letterSpacing: 1.5,
                                     fontWeight: FontWeight.w600,
@@ -242,7 +245,7 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                               );
                             },
                             icon: const Icon(Icons.manage_accounts_rounded, size: 22),
-                            tooltip: 'Ajustar cliente y métricas del alumno',
+                            tooltip: l10n.clientRoutinesAdjustTooltip,
                             style: IconButton.styleFrom(
                               backgroundColor: AppTheme.primary.withValues(alpha: 0.15),
                               foregroundColor: AppTheme.primaryGlow,
@@ -263,8 +266,8 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                   PyrosShowcase(
                     showcaseKey: _clinicalCardTourKey,
                     scope: 'client_routines_tour',
-                    title: 'Historial Clínico',
-                    description: 'Revisa patologías, lesiones y alertas de salud antes de prescribir cargas de trabajo.',
+                    title: l10n.clientRoutinesTourClinicalTitle,
+                    description: l10n.clientRoutinesTourClinicalDesc,
                     child: StudentClinicalOverviewCard(
                       studentId: client.studentId,
                       initiallyExpanded: false,
@@ -275,8 +278,8 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                   PyrosShowcase(
                     showcaseKey: _routineControlsTourKey,
                     scope: 'client_routines_tour',
-                    title: 'Planificación y Calendario',
-                    description: 'Selecciona la fecha en el calendario y crea nuevas rutinas personalizadas para este alumno.',
+                    title: l10n.clientRoutinesTourControlsTitle,
+                    description: l10n.clientRoutinesTourControlsDesc,
                     child: Row(
                       children: [
                         Expanded(
@@ -298,7 +301,7 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                               color: Colors.white,
                             ),
                             label: Text(
-                              DateFormat('dd MMM yyyy').format(provider.selectedDate),
+                              DateFormat('dd MMM yyyy', localeCode).format(provider.selectedDate),
                               style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
                             ),
                             style: OutlinedButton.styleFrom(
@@ -312,7 +315,7 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                           child: FilledButton.icon(
                             onPressed: () => _showAddRoutineSheet(context, provider),
                             icon: const Icon(Icons.add, size: 18),
-                            label: const Text('Nueva Rutina', style: TextStyle(fontWeight: FontWeight.bold)),
+                            label: Text(l10n.clientRoutinesNewButton, style: const TextStyle(fontWeight: FontWeight.bold)),
                             style: FilledButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -329,8 +332,8 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                   PyrosShowcase(
                     showcaseKey: _routinesListTourKey,
                     scope: 'client_routines_tour',
-                    title: 'Ejercicios Programados',
-                    description: 'Visualiza la lista de ejercicios asignados para el día. Podrás editar repeticiones, series o eliminarlos si cambias el plan.',
+                    title: l10n.clientRoutinesTourListTitle,
+                    description: l10n.clientRoutinesTourListDesc,
                     child: provider.isLoading
                         ? const Padding(
                             padding: EdgeInsets.symmetric(vertical: 40.0),
@@ -348,7 +351,7 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                                     ),
                                     const SizedBox(height: 16),
                                     Text(
-                                      'Sin rutinas programadas',
+                                      l10n.clientRoutinesEmptyTitle,
                                       style: theme.textTheme.titleMedium?.copyWith(
                                         color: theme.colorScheme.onSurfaceVariant,
                                         fontWeight: FontWeight.bold,
@@ -356,7 +359,7 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
-                                      'No hay ejercicios para el día seleccionado.',
+                                      l10n.clientRoutinesEmptySubtitle,
                                       style: theme.textTheme.bodyMedium?.copyWith(
                                         color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
                                       ),
@@ -412,8 +415,8 @@ class _ClientRoutinesScreenContentState extends State<_ClientRoutinesScreenConte
       final success = await provider.saveNewRoutine(result);
       if (success && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Rutina creada exitosamente'),
+          SnackBar(
+            content: Text(context.l10n.clientRoutinesCreatedSuccess),
             backgroundColor: Colors.green,
           ),
         );

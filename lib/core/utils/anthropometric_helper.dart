@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 /// Helper centralizado para todos los cálculos antropométricos y metabólicos
 /// derivados a partir de los datos físicos del alumno (peso, altura, % grasa, fecha de nacimiento, nivel de actividad).
@@ -18,12 +19,12 @@ class AnthropometricHelper {
   }
 
   /// Categoría OMS según el IMC
-  static String getBMICategory(double? bmi) {
-    if (bmi == null) return 'No registrado';
-    if (bmi < 18.5) return 'Bajo peso';
-    if (bmi < 25.0) return 'Normal';
-    if (bmi < 30.0) return 'Sobrepeso';
-    return 'Obesidad';
+  static String getBMICategory(double? bmi, {AppLocalizations? l10n}) {
+    if (bmi == null) return l10n?.clinicalNotRecorded ?? 'No registrado';
+    if (bmi < 18.5) return l10n?.bmiUnderweight ?? 'Bajo peso';
+    if (bmi < 25.0) return l10n?.bmiNormal ?? 'Normal';
+    if (bmi < 30.0) return l10n?.bmiOverweight ?? 'Sobrepeso';
+    return l10n?.bmiObesity ?? 'Obesidad';
   }
 
   /// Color semántico según la categoría de IMC

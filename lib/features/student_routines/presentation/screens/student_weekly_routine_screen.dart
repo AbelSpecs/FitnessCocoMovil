@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:intl/intl.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/services/tutorial_service.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_showcase.dart';
 import 'package:pyrosfitmovil/features/release_notes/services/release_notes_service.dart';
@@ -146,6 +147,8 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
     final provider = context.watch<StudentRoutinesProvider>();
     final theme = Theme.of(context);
     final isTodayWeek = _getStartOfWeek(DateTime.now()).isAtSameMomentAs(_currentWeekStart);
@@ -164,8 +167,8 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
         title: PyrosShowcase(
           scope: 'weekly_routine_tour',
           showcaseKey: _weekNavTourKey,
-          title: 'Navegación Semanal',
-          description: 'Usa las flechas para explorar tus rutinas de semanas anteriores o consultar la planificación de las próximas semanas.',
+          title: l10n.weeklyRoutineTourNavTitle,
+          description: l10n.weeklyRoutineTourNavDesc,
           hasNext: true,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -181,8 +184,10 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
               ),
               Text(
                 isTodayWeek
-                    ? 'Esta Semana'
-                    : 'Semana del ${DateFormat('d MMM', 'es_US').format(_currentWeekStart)}',
+                    ? l10n.weeklyRoutineThisWeek
+                    : l10n.weeklyRoutineWeekOf(
+                        DateFormat('d MMM', localeCode).format(_currentWeekStart),
+                      ),
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               IconButton(
@@ -200,7 +205,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
         actions: [
           IconButton(
             icon: const Icon(Icons.help_outline_rounded, color: AppTheme.primaryGlow, size: 20),
-            tooltip: 'Ver tour de rutina semanal',
+            tooltip: l10n.weeklyRoutineTourTooltip,
             onPressed: () {
               if (ReleaseNotesService.instance.isWhatsNewShowing) return;
               _startWeeklyTour();
@@ -217,15 +222,15 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
             child: PyrosShowcase(
               scope: 'weekly_routine_tour',
               showcaseKey: _programHeaderTourKey,
-              title: 'Tu Plan de Entrenamiento',
-              description: 'Aquí se organiza tu rutina dividida por días. Puedes tocar cualquier día para registrar tus ejercicios.',
+              title: l10n.weeklyRoutineTourProgramTitle,
+              description: l10n.weeklyRoutineTourProgramDesc,
               hasNext: true,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'TU PROGRAMA',
-                    style: TextStyle(
+                  Text(
+                    l10n.weeklyRoutineProgramTag,
+                    style: const TextStyle(
                       fontSize: 10,
                       letterSpacing: 3.0,
                       color: AppTheme.primary,
@@ -233,9 +238,9 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Rutina semanal',
-                    style: TextStyle(
+                  Text(
+                    l10n.weeklyRoutineTitle,
+                    style: const TextStyle(
                       fontFamily: 'BebasNeue',
                       fontSize: 32,
                       letterSpacing: 1,
@@ -244,7 +249,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Pulsa cualquier día para ver los ejercicios, registrar tu sesión y consultar el historial.',
+                    l10n.weeklyRoutineSubtitle,
                     style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 14),
                   ),
                 ],
@@ -257,10 +262,10 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
             child: PyrosShowcase(
               scope: 'weekly_routine_tour',
               showcaseKey: _dayGridTourKey,
-              title: 'Días de Rutina y Músculos',
-              description: 'Cada tarjeta indica el grupo muscular trabajado (ej. Pecho, Pierna o Descanso) y el check verde cuando completas la sesión.',
+              title: l10n.weeklyRoutineTourGridTitle,
+              description: l10n.weeklyRoutineTourGridDesc,
               hasNext: false,
-              finishButtonText: 'Entendido',
+              finishButtonText: l10n.commonUnderstood,
               child: PageView.builder(
                 controller: _pageController,
                 onPageChanged: _onPageChanged,
@@ -271,7 +276,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
 
                   return PyrosPullToRefresh(
                     onRefresh: () async => _loadWeek(_currentWeekStart),
-                    child: _buildWeekGrid(provider, theme),
+                    child: _buildWeekGrid(context, provider, theme),
                   );
                 },
               ),
@@ -283,7 +288,9 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
     );
   }
 
-  Widget _buildWeekGrid(StudentRoutinesProvider provider, ThemeData theme) {
+  Widget _buildWeekGrid(BuildContext context, StudentRoutinesProvider provider, ThemeData theme) {
+    final l10n = context.l10n;
+    final localeCode = Localizations.localeOf(context).languageCode;
     // Construir la lista de 7 días
     final days = List.generate(7, (index) {
       final date = _currentWeekStart.add(Duration(days: index));
@@ -293,11 +300,12 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
       final dayExercises = provider.weeklyExercises.where((ex) => ex.scheduledDate.startsWith(dateString)).toList();
       final isRest = dayExercises.isEmpty;
       final isCompleted = dayExercises.isNotEmpty && dayExercises.every((ex) => ex.isCompleted);
-      final muscleGroup = isRest ? 'Descanso' : dayExercises.first.muscleGroupName;
-      final dayShort = DateFormat('E', 'es_US').format(date).substring(0, 1).toUpperCase();
-      final dayName = DateFormat('EEEE', 'es_US').format(date);
+      final muscleGroup = isRest ? l10n.dashboardRestDay : dayExercises.first.muscleGroupName;
+      final dayShort = DateFormat('E', localeCode).format(date).substring(0, 1).toUpperCase();
+      final dayName = DateFormat('EEEE', localeCode).format(date);
 
       return _buildDayCard(
+        context: context,
         date: date,
         dateString: dateString,
         isToday: isToday,
@@ -323,6 +331,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
   }
 
   Widget _buildDayCard({
+    required BuildContext context,
     required DateTime date,
     required String dateString,
     required bool isToday,
@@ -334,6 +343,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
     required int exerciseCount,
     required ThemeData theme,
   }) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () {
         context.go('/rutina/${widget.studentId}/$dateString');
@@ -374,7 +384,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isToday ? 'HOY' : dayName.toUpperCase(),
+                      isToday ? l10n.commonTodayUpper : dayName.toUpperCase(),
                       style: TextStyle(
                         fontSize: 10,
                         letterSpacing: 2.0,
@@ -420,7 +430,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  'Descanso',
+                  l10n.dashboardRestDay,
                   style: TextStyle(
                     fontSize: 12,
                     color: isToday ? Colors.white : Colors.white70,
@@ -440,7 +450,7 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        '$exerciseCount ej.',
+                        l10n.weeklyRoutineExercisesShort(exerciseCount),
                         style: TextStyle(
                           fontSize: 12,
                           color: isToday ? Colors.white70 : Colors.white54,
@@ -458,18 +468,18 @@ class _StudentWeeklyRoutineScreenState extends State<StudentWeeklyRoutineScreen>
                           color: const Color(0xFF10B981).withValues(alpha: 0.4),
                         ),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.check_circle,
                             size: 10,
                             color: Color(0xFF34D399),
                           ),
-                          SizedBox(width: 3),
+                          const SizedBox(width: 3),
                           Text(
-                            'Hecho',
-                            style: TextStyle(
+                            l10n.commonDone,
+                            style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                               color: Color(0xFF34D399),

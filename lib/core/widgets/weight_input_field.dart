@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/utils/weight_utils.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
 
 class WeightInputField extends StatefulWidget {
   final String initialValue;
   final ValueChanged<String> onChanged;
-  final String label;
+  final String? label;
   final bool compact;
   final bool enabled;
 
@@ -13,7 +14,7 @@ class WeightInputField extends StatefulWidget {
     super.key,
     required this.initialValue,
     required this.onChanged,
-    this.label = 'Peso',
+    this.label,
     this.compact = false,
     this.enabled = true,
   });
@@ -127,9 +128,9 @@ class _WeightInputFieldState extends State<WeightInputField> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Pesos comunes sugeridos',
-                      style: TextStyle(
+                    Text(
+                      ctx.l10n.weightInputPresetsTitle,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -188,6 +189,7 @@ class _WeightInputFieldState extends State<WeightInputField> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final rawText = _controller.text.trim();
     final numVal = double.tryParse(rawText) ?? 0.0;
     String? equivalentText;
@@ -214,9 +216,9 @@ class _WeightInputFieldState extends State<WeightInputField> {
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
-                  labelText: '${widget.label} (${_unit.toUpperCase()})',
+                  labelText: '${widget.label ?? l10n.weightInputDefaultLabel} (${_unit.toUpperCase()})',
                   isDense: true,
-                  hintText: _unit == 'lbs' ? 'Ej. 45' : 'Ej. 20',
+                  hintText: _unit == 'lbs' ? l10n.weightInputHintLbs : l10n.weightInputHintKg,
                   hintStyle: const TextStyle(color: Colors.grey, fontSize: 11),
                   suffixIcon: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -248,7 +250,7 @@ class _WeightInputFieldState extends State<WeightInputField> {
                       IconButton(
                         icon: const Icon(Icons.fitness_center, color: AppTheme.primary, size: 16),
                         onPressed: widget.enabled ? () => _showPresetsModal(context) : null,
-                        tooltip: 'Pesos sugeridos',
+                        tooltip: l10n.weightInputPresetsTooltip,
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
                       ),
@@ -263,7 +265,7 @@ class _WeightInputFieldState extends State<WeightInputField> {
         if (equivalentText != null) ...[
           const SizedBox(height: 3),
           Text(
-            'Equivale a: $equivalentText',
+            l10n.inputEquivalentTo(equivalentText),
             style: const TextStyle(
               color: AppTheme.primaryGlow,
               fontSize: 10,

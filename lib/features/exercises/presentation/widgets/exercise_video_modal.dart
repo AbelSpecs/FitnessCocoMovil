@@ -5,10 +5,13 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/models/exercise_model.dart';
 import 'package:pyrosfitmovil/core/services/storage_service.dart';
 import 'package:pyrosfitmovil/features/exercises/presentation/widgets/video_thumbnail_badge.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
+
+enum _VideoErrorType { noSource, youtubeLoadFailed, playbackFailed }
 
 class ExerciseVideoModal extends StatefulWidget {
   final ExerciseModel exercise;
@@ -35,7 +38,8 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
   String? _resolvedUrl;
   String? _youtubeId;
   bool _isLoading = true;
-  String? _errorMessage;
+  _VideoErrorType? _errorType;
+  String? _errorDetail;
 
   // VideoPlayer Controller (para videos de R2 / MP4)
   VideoPlayerController? _videoPlayerController;
@@ -62,7 +66,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
     if (raw.isEmpty) {
       setState(() {
         _isLoading = false;
-        _errorMessage = 'No hay enlace ni archivo de video disponible para este ejercicio.';
+        _errorType = _VideoErrorType.noSource;
       });
       return;
     }
@@ -163,7 +167,8 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
       if (mounted) {
         setState(() {
           _isLoading = false;
-          _errorMessage = 'Error al cargar el reproductor de YouTube: $e';
+          _errorType = _VideoErrorType.youtubeLoadFailed;
+          _errorDetail = e.toString();
         });
       }
     }
@@ -195,7 +200,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
       if (mounted) {
         setState(() {
           _isLoading = false;
-          _errorMessage = 'No se pudo reproducir el video. Verifica tu conexión a internet o el formato del archivo.';
+          _errorType = _VideoErrorType.playbackFailed;
         });
       }
     }
@@ -229,6 +234,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.only(
@@ -320,7 +326,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
                 color: Colors.black,
                 height: 220,
                 width: double.infinity,
-                child: _buildPlayerContent(),
+                child: _buildPlayerContent(context),
               ),
             ),
             const SizedBox(height: 12),
@@ -365,7 +371,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
               ElevatedButton.icon(
                 onPressed: _openExternalYouTube,
                 icon: const Icon(Icons.smart_display_rounded, color: Colors.white, size: 18),
-                label: const Text('Ver directamente en YouTube', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                label: Text(l10n.exerciseVideoWatchOnYoutube, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFCC0000),
                   foregroundColor: Colors.white,
@@ -389,13 +395,13 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.info_outline_rounded, size: 14, color: AppTheme.primaryGlow),
-                        SizedBox(width: 6),
+                        const Icon(Icons.info_outline_rounded, size: 14, color: AppTheme.primaryGlow),
+                        const SizedBox(width: 6),
                         Text(
-                          'Técnica y ejecución',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
+                          l10n.exerciseVideoTechniqueTitle,
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                       ],
                     ),
@@ -415,16 +421,16 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
             if (_resolvedUrl != null || _youtubeId != null)
               OutlinedButton.icon(
                 icon: const Icon(Icons.copy_rounded, size: 15, color: Colors.white70),
-                label: const Text('Copiar enlace del video', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                label: Text(l10n.exerciseVideoCopyLink, style: const TextStyle(color: Colors.white70, fontSize: 12)),
                 onPressed: () async {
                   final link = _resolvedUrl ?? 'https://www.youtube.com/watch?v=$_youtubeId';
                   await Clipboard.setData(ClipboardData(text: link));
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Enlace copiado al portapapeles'),
-                        backgroundColor: Color(0xFF10B981),
-                        duration: Duration(seconds: 2),
+                      SnackBar(
+                        content: Text(context.l10n.exerciseVideoLinkCopied),
+                        backgroundColor: const Color(0xFF10B981),
+                        duration: const Duration(seconds: 2),
                       ),
                     );
                   }
@@ -441,24 +447,40 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
     );
   }
 
-  Widget _buildPlayerContent() {
+  String? _resolveErrorMessage(BuildContext context) {
+    final l10n = context.l10n;
+    switch (_errorType) {
+      case _VideoErrorType.noSource:
+        return l10n.exerciseVideoNoSource;
+      case _VideoErrorType.youtubeLoadFailed:
+        return l10n.exerciseVideoYoutubeError(_errorDetail ?? '');
+      case _VideoErrorType.playbackFailed:
+        return l10n.exerciseVideoPlaybackError;
+      case null:
+        return null;
+    }
+  }
+
+  Widget _buildPlayerContent(BuildContext context) {
+    final l10n = context.l10n;
     if (_isLoading) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(color: AppTheme.primary),
-            SizedBox(height: 12),
+            const CircularProgressIndicator(color: AppTheme.primary),
+            const SizedBox(height: 12),
             Text(
-              'Cargando reproductor de video...',
-              style: TextStyle(color: Colors.white60, fontSize: 12),
+              l10n.exerciseVideoLoadingPlayer,
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
             ),
           ],
         ),
       );
     }
 
-    if (_errorMessage != null) {
+    final errorMessage = _resolveErrorMessage(context);
+    if (errorMessage != null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
@@ -468,7 +490,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
               const Icon(Icons.error_outline_rounded, size: 36, color: Colors.redAccent),
               const SizedBox(height: 8),
               Text(
-                _errorMessage!,
+                errorMessage,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white70, fontSize: 12),
               ),
@@ -477,7 +499,7 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
                 ElevatedButton.icon(
                   onPressed: _openExternalYouTube,
                   icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                  label: const Text('Abrir en YouTube'),
+                  label: Text(l10n.exerciseVideoOpenYoutube),
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
                 ),
               ],
@@ -524,10 +546,10 @@ class _ExerciseVideoModalState extends State<ExerciseVideoModal> {
       );
     }
 
-    return const Center(
+    return Center(
       child: Text(
-        'Video no disponible',
-        style: TextStyle(color: Colors.white54, fontSize: 13),
+        l10n.exerciseVideoUnavailable,
+        style: const TextStyle(color: Colors.white54, fontSize: 13),
       ),
     );
   }

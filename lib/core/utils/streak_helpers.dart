@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pyrosfitmovil/core/models/streak_models.dart';
 import 'package:pyrosfitmovil/features/dashboard/data/models/dashboard_models.dart';
+import 'package:pyrosfitmovil/l10n/generated/app_localizations.dart';
 
 const List<StreakTier> streakTiers = [
   StreakTier(
@@ -440,7 +441,18 @@ const List<Map<String, dynamic>> fireTierTitles = [
   {'min': 0, 'title': 'Chispa de Esparta'},
 ];
 
-String getTitleForStreak(int streak) {
+String getLocalizedTierLabel(int minStreak, AppLocalizations l10n) {
+  if (minStreak >= 30) return l10n.streakTierTitans;
+  if (minStreak >= 14) return l10n.streakTierPhoenix;
+  if (minStreak >= 7) return l10n.streakTierHephaestus;
+  if (minStreak >= 3) return l10n.streakTierOlympic;
+  return l10n.streakTierSpark;
+}
+
+String getTitleForStreak(int streak, {AppLocalizations? l10n}) {
+  if (l10n != null) {
+    return getLocalizedTierLabel(streak, l10n);
+  }
   for (final t in fireTierTitles) {
     if (streak >= (t['min'] as int)) {
       return t['title'] as String;
@@ -454,6 +466,7 @@ List<AthleteRankingInfo> mapLeaderboardToAthletes(
   int currentStudentId = 0,
   String coachLabel = 'PyrosFit',
   Map<int, int>? studentToUserMap,
+  AppLocalizations? l10n,
 }) {
   if (items == null || items.isEmpty) {
     return [];
@@ -462,7 +475,7 @@ List<AthleteRankingInfo> mapLeaderboardToAthletes(
   return items.map((item) {
     final studentName = (item.studentName.trim().isNotEmpty)
         ? item.studentName
-        : 'Alumno #${item.studentId}';
+        : (l10n?.rankingDefaultStudentName(item.studentId) ?? 'Alumno #${item.studentId}');
     final nameParts = studentName.trim().split(RegExp(r'\s+'));
     final initials = nameParts.length >= 2
         ? '${nameParts[0][0]}${nameParts[1][0]}'.toUpperCase()
@@ -473,7 +486,7 @@ List<AthleteRankingInfo> mapLeaderboardToAthletes(
     final streak = item.currentStreak;
     final longestStreak = item.longestStreak;
     final points = streak * 100 + longestStreak * 25 + item.freezeShieldsAvailable * 10;
-    final title = getTitleForStreak(streak);
+    final title = getTitleForStreak(streak, l10n: l10n);
 
     final resolvedUserId = item.userId ?? studentToUserMap?[item.studentId];
     final resolvedAvatar = item.avatarUrl ??

@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_flame_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -69,12 +70,15 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
   final _weightCtrl = TextEditingController();
   String? _selectedGoal;
 
-  final Map<String, String> _goalLabels = {
-    "muscle": "Ganancia muscular",
-    "fat-loss": "Perder grasa",
-    "strength": "Ganar fuerza",
-    "endurance": "Ganar resistencia",
-  };
+  Map<String, String> _localizedGoalLabels(BuildContext context) {
+    final l10n = context.l10n;
+    return {
+      "muscle": l10n.goalMuscle,
+      "fat-loss": l10n.goalFatLoss,
+      "strength": l10n.goalStrength,
+      "endurance": l10n.goalEndurance,
+    };
+  }
 
   int get _totalSteps => widget.type == "student" ? 3 : 2;
 
@@ -175,66 +179,70 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
   }
 
   Future<void> _submit() async {
+    final l10n = context.l10n;
     // Validaciones Paso 1
     if (_firstNameCtrl.text.trim().isEmpty) {
-      Notify.error(context, "Error", "El nombre es obligatorio");
+      Notify.error(context, l10n.commonError, l10n.authErrFirstNameRequired);
       return;
     }
     if (_lastNameCtrl.text.trim().isEmpty) {
-      Notify.error(context, "Error", "El apellido es obligatorio");
+      Notify.error(context, l10n.commonError, l10n.authErrLastNameRequired);
       return;
     }
     if (_emailCtrl.text.trim().isEmpty) {
-      Notify.error(context, "Error", "El email es obligatorio");
+      Notify.error(context, l10n.commonError, l10n.authErrEmailRequired);
       return;
     }
     if (!_emailCtrl.text.contains('@')) {
-      Notify.error(context, "Error", "Introduce un correo electrónico válido");
+      Notify.error(context, l10n.commonError, l10n.authErrEmailInvalid);
       return;
     }
     if (_userNameCtrl.text.trim().isEmpty) {
-      Notify.error(context, "Error", "El usuario es obligatorio");
+      Notify.error(context, l10n.commonError, l10n.authErrUsernameRequired);
       return;
     }
     if (_passwordCtrl.text != _confirmPasswordCtrl.text) {
-      Notify.error(context, "Error", "Las contraseñas no coinciden");
+      Notify.error(context, l10n.commonError, l10n.authErrPasswordMismatch);
       return;
     }
     if (_passwordCtrl.text.length < 8) {
-      Notify.error(
-          context, "Error", "La contraseña debe tener al menos 8 caracteres");
+      Notify.error(context, l10n.commonError, l10n.authErrPasswordMinLength);
       return;
     }
 
     // Validaciones Paso 2
     if (_birthdate == null) {
-      Notify.error(context, "Error", "Selecciona una fecha de nacimiento");
+      Notify.error(context, l10n.commonError, l10n.authErrBirthdateRequired);
       return;
     }
     final age = _calculateAge(_birthdate!);
     if (age < 10 || age > 120) {
-      Notify.error(context, "Error", "Ingresa una fecha de nacimiento válida");
+      Notify.error(context, l10n.commonError, l10n.authErrBirthdateInvalid);
       return;
     }
     if (_selectedCountry == null) {
-      Notify.error(context, "Error", "Selecciona un país");
+      Notify.error(context, l10n.commonError, l10n.authErrCountryRequired);
       return;
     }
     if (_selectedCity == null) {
-      Notify.error(context, "Error", "Selecciona una ciudad");
+      Notify.error(context, l10n.commonError, l10n.authErrCityRequired);
       return;
     }
     if (_selectedPhoneCode == null) {
-      Notify.error(context, "Error", "El código de teléfono es obligatorio");
+      Notify.error(context, l10n.commonError, l10n.authErrPhoneCodeRequired);
       return;
     }
-    final phoneValidation = validatePhoneNumber(_phoneCtrl.text, _currentPhoneConfig);
+    final phoneValidation = validatePhoneNumber(
+      _phoneCtrl.text,
+      _currentPhoneConfig,
+      l10n: l10n,
+    );
     if (!phoneValidation.isValid) {
-      Notify.error(context, "Error", phoneValidation.message ?? "El teléfono es obligatorio");
+      Notify.error(context, l10n.commonError, phoneValidation.message ?? l10n.authErrPhoneRequired);
       return;
     }
     if (_addressCtrl.text.trim().isEmpty) {
-      Notify.error(context, "Error", "La dirección es obligatoria");
+      Notify.error(context, l10n.commonError, l10n.authErrAddressRequired);
       return;
     }
 
@@ -242,11 +250,11 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
     if (widget.type == "student") {
       final weightVal = double.tryParse(_weightCtrl.text);
       if (weightVal == null || weightVal < 30 || weightVal > 300) {
-        Notify.error(context, "Error", "El peso debe estar entre 30 y 300 kg");
+        Notify.error(context, l10n.commonError, l10n.authErrWeightRange);
         return;
       }
       if (_selectedGoal == null) {
-        Notify.error(context, "Error", "Debes seleccionar un objetivo");
+        Notify.error(context, l10n.commonError, l10n.authErrGoalRequired);
         return;
       }
     }
@@ -284,7 +292,7 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
         );
       }
       if (mounted) {
-        Notify.error(context, "Error", errorMessage);
+        Notify.error(context, l10n.commonError, errorMessage);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -386,8 +394,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
                                           borderRadius:
                                               BorderRadius.circular(8)),
                                     ),
-                                    child: const Text('Anterior',
-                                        style: TextStyle(color: Colors.white)),
+                                    child: Text(context.l10n.commonPrevious,
+                                        style: const TextStyle(color: Colors.white)),
                                   ),
                                 ),
                               Expanded(
@@ -425,8 +433,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
                                             child: Spinner(size: 20))
                                         : Text(
                                             _step == _totalSteps
-                                                ? 'Registrar'
-                                                : 'Siguiente',
+                                                ? context.l10n.authRegisterButton
+                                                : context.l10n.commonNext,
                                             style: const TextStyle(
                                                 color: Colors.black,
                                                 fontWeight: FontWeight.bold)),
@@ -440,13 +448,13 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Text('¿Ya tienes cuenta? ',
-                                  style: TextStyle(
+                              Text(context.l10n.authAlreadyHaveAccount,
+                                  style: const TextStyle(
                                       color: textMuted, fontSize: 14)),
                               GestureDetector(
                                 onTap: () => context.go('/login'),
-                                child: const Text('Inicia sesión',
-                                    style: TextStyle(
+                                child: Text(context.l10n.authSignInLink,
+                                    style: const TextStyle(
                                         color: Color(0xFFF97316),
                                         fontWeight: FontWeight.bold)),
                               ),
@@ -466,32 +474,35 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
   }
 
   Widget _buildStep1(Color borderColor) {
+    final l10n = context.l10n;
     return Column(
       spacing: 16,
       children: [
-        Text('Paso 1 de $_totalSteps: Información básica',
+        Text(l10n.authStep1Title(_totalSteps),
             style: const TextStyle(color: Color(0xFFA1A1AA), fontSize: 12)),
-        _buildInput('Nombre', _firstNameCtrl, borderColor, hintText: 'Nombre'),
-        _buildInput('Apellido', _lastNameCtrl, borderColor,
-            hintText: 'Apellido'),
-        _buildInput('Email', _emailCtrl, borderColor,
-            isEmail: true, hintText: 'tu@email.com'),
-        _buildInput('Usuario', _userNameCtrl, borderColor,
-            hintText: 'Nombre de usuario'),
-        _buildInput('Contraseña', _passwordCtrl, borderColor,
+        _buildInput(l10n.authFirstNameLabel, _firstNameCtrl, borderColor,
+            hintText: l10n.authFirstNameLabel),
+        _buildInput(l10n.authLastNameLabel, _lastNameCtrl, borderColor,
+            hintText: l10n.authLastNameLabel),
+        _buildInput(l10n.authEmailLabel, _emailCtrl, borderColor,
+            isEmail: true, hintText: l10n.authEmailHint),
+        _buildInput(l10n.authUsernameLabel, _userNameCtrl, borderColor,
+            hintText: l10n.authUsernameInputHint),
+        _buildInput(l10n.authPasswordLabel, _passwordCtrl, borderColor,
             isPassword: true, hintText: '••••••••'),
-        _buildInput('Confirmar Contraseña', _confirmPasswordCtrl, borderColor,
+        _buildInput(l10n.authConfirmPasswordLabel, _confirmPasswordCtrl, borderColor,
             isPassword: true, hintText: '••••••••'),
       ],
     );
   }
 
   Widget _buildStep2(Color borderColor) {
+    final l10n = context.l10n;
     return Column(
       spacing: 16,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Paso 2 de $_totalSteps: Información adicional',
+        Text(l10n.authStep2Title(_totalSteps),
             style: const TextStyle(color: Color(0xFFA1A1AA), fontSize: 12),
             textAlign: TextAlign.center),
 
@@ -500,8 +511,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
           children: [
-            const Text('Fecha de Nacimiento',
-                style: TextStyle(
+            Text(l10n.authBirthdateLabel,
+                style: const TextStyle(
                     color: Colors.white, fontWeight: FontWeight.w500)),
             GestureDetector(
               onTap: () => _selectDate(context),
@@ -514,7 +525,7 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
                     border: Border.all(color: borderColor)),
                 child: Text(
                   _birthdate == null
-                      ? 'Selecciona tu fecha'
+                      ? l10n.authBirthdateHint
                       : DateFormat('dd/MM/yyyy').format(_birthdate!),
                   style: TextStyle(
                       color: _birthdate == null
@@ -528,8 +539,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
 
         // País
         _buildDropdownSearch<Country>(
-          label: 'País',
-          hintText: 'Selecciona tu país',
+          label: l10n.authCountryLabel,
+          hintText: l10n.authCountryHint,
           items: widget.countries,
           selectedItem: _selectedCountry,
           itemAsString: (c) => c.name,
@@ -539,8 +550,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
 
         // Ciudad
         _buildDropdownSearch<City>(
-          label: 'Ciudad',
-          hintText: 'Selecciona la ciudad',
+          label: l10n.authCityLabel,
+          hintText: l10n.authCityHint,
           items: _cities,
           selectedItem: _selectedCity,
           itemAsString: (c) => c.name,
@@ -553,8 +564,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            const Text('Teléfono',
-                style: TextStyle(
+            Text(l10n.authPhoneLabel,
+                style: const TextStyle(
                     color: Colors.white, fontWeight: FontWeight.w500)),
             Row(
               spacing: 8,
@@ -618,28 +629,30 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
         ),
 
         // Dirección
-        _buildInput('Dirección', _addressCtrl, borderColor,
-            hintText: 'Dirección'),
+        _buildInput(l10n.authAddressLabel, _addressCtrl, borderColor,
+            hintText: l10n.authAddressLabel),
       ],
     );
   }
 
   Widget _buildStep3(Color borderColor) {
+    final l10n = context.l10n;
+    final goalLabels = _localizedGoalLabels(context);
     return Column(
       spacing: 16,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Paso 3 de 3: Entrenamiento',
-            style: TextStyle(color: Color(0xFFA1A1AA), fontSize: 12),
+        Text(l10n.authStep3Title,
+            style: const TextStyle(color: Color(0xFFA1A1AA), fontSize: 12),
             textAlign: TextAlign.center),
-        _buildInput('Peso (kg)', _weightCtrl, borderColor,
-            isNumber: true, hintText: 'Peso (kg)'),
-        const Text('Objetivos',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500)),
+        _buildInput(l10n.authWeightKgLabel, _weightCtrl, borderColor,
+            isNumber: true, hintText: l10n.authWeightKgLabel),
+        Text(l10n.authGoalsLabel,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500)),
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: _goalLabels.entries.map((entry) {
+          children: goalLabels.entries.map((entry) {
             final isSelected = _selectedGoal == entry.key;
             return GestureDetector(
               onTap: () => setState(() => _selectedGoal = entry.key),
@@ -817,8 +830,8 @@ class _RegistrationFormWidgetState extends State<RegistrationFormWidget> {
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () => context.go('/login'),
-                child: const Text('Iniciar sesión',
-                    style: TextStyle(
+                child: Text(context.l10n.authLoginTitle,
+                    style: const TextStyle(
                         color: Color(0xFFF97316), fontWeight: FontWeight.bold)),
               ),
             ],

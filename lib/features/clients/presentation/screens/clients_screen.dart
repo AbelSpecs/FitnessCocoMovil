@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
 import 'package:pyrosfitmovil/core/services/tutorial_service.dart';
 import 'package:pyrosfitmovil/core/widgets/pyros_showcase.dart';
 import 'package:pyrosfitmovil/features/release_notes/services/release_notes_service.dart';
@@ -117,6 +118,7 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
 
     return context.pyrosStyles.buildMeshBackground(
@@ -128,7 +130,7 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
             shaderCallback: (bounds) => context.pyrosStyles.gradientPrimary.createShader(
               Rect.fromLTWH(0, 0, bounds.width, bounds.height),
             ),
-            child: const Text('Clientes', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+            child: Text(l10n.navClients, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
           ),
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -136,7 +138,7 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
           actions: [
             IconButton(
               icon: const Icon(Icons.help_outline_rounded, color: AppTheme.primaryGlow, size: 22),
-              tooltip: 'Ver tour interactivo',
+              tooltip: l10n.homeTooltipTour,
               onPressed: () {
                 if (!ReleaseNotesService.instance.isWhatsNewShowing) {
                   _startClientsTour();
@@ -166,7 +168,7 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Busca un cliente y entra a su rutina para revisarla o ajustarla.',
+                            l10n.clientsSubtitle,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
@@ -175,12 +177,12 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
                           PyrosShowcase(
                             showcaseKey: _searchClientsKey,
                             scope: 'clients_tour',
-                            title: 'Buscador de Alumnos',
-                            description: 'Filtra rápidamente a tus alumnos por nombre, condición física u objetivo para consultar sus fichas.',
+                            title: l10n.clientsTourSearchTitle,
+                            description: l10n.clientsTourSearchDesc,
                             child: TextField(
                               onChanged: provider.setSearchQuery,
                               decoration: InputDecoration(
-                                hintText: 'Buscar por nombre u objetivo...',
+                                hintText: l10n.clientsSearchHint,
                                 prefixIcon: const Icon(Icons.search),
                                 filled: true,
                                 fillColor: theme.colorScheme.surfaceContainerHighest,
@@ -201,7 +203,7 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
                       hasScrollBody: false,
                       child: Center(
                         child: Text(
-                          'No se encontraron clientes.',
+                          l10n.clientsEmpty,
                           style: theme.textTheme.titleMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -225,8 +227,8 @@ class _ClientsScreenContentState extends State<_ClientsScreenContent> {
                               return PyrosShowcase(
                                 showcaseKey: _clientsListKey,
                                 scope: 'clients_tour',
-                                title: 'Gestión y Agendas',
-                                description: 'Selecciona a un alumno para acceder a su agenda diaria de ejercicios, historial clínico y personalización de rutinas.',
+                                title: l10n.clientsTourListTitle,
+                                description: l10n.clientsTourListDesc,
                                 child: card,
                               );
                             }
