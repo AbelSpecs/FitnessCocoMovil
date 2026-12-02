@@ -5,10 +5,12 @@ import 'package:pyrosfitmovil/core/models/exercise_model.dart';
 import 'package:pyrosfitmovil/core/models/muscle_group_model.dart';
 import 'package:pyrosfitmovil/core/services/routine_service.dart';
 import 'package:pyrosfitmovil/core/utils/exercise_filter.dart';
+import 'package:pyrosfitmovil/core/widgets/exercise_dropdown_item.dart';
 import 'package:pyrosfitmovil/core/widgets/rest_time_input_field.dart';
 import 'package:pyrosfitmovil/core/utils/weight_utils.dart';
 import 'package:pyrosfitmovil/core/widgets/weight_input_field.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
+import 'package:pyrosfitmovil/features/clients/presentation/providers/routines_provider.dart';
 import 'package:pyrosfitmovil/features/dashboard/data/models/dashboard_models.dart';
 import 'package:pyrosfitmovil/features/exercises/presentation/widgets/quick_create_exercise_dialog.dart';
 import 'package:pyrosfitmovil/features/student_routines/presentation/providers/student_routines_provider.dart';
@@ -520,7 +522,10 @@ class _AddStudentDailyExerciseSheetState
                     items: _exercises.map((ex) {
                       return DropdownMenuItem(
                         value: ex,
-                        child: Text(ex.name, style: const TextStyle(color: Colors.white, fontSize: 13)),
+                        child: ExerciseDropdownItem(
+                          exercise: ex,
+                          textStyle: const TextStyle(color: Colors.white, fontSize: 13),
+                        ),
                       );
                     }).toList(),
                     onChanged: (val) {
@@ -536,8 +541,11 @@ class _AddStudentDailyExerciseSheetState
                   onPressed: () async {
                     final created = await showDialog<ExerciseModel>(
                       context: context,
-                      builder: (_) => QuickCreateExerciseDialog(
-                        initialMuscleGroupId: _selectedGroup?.id,
+                      builder: (_) => ChangeNotifierProvider(
+                        create: (ctx) => RoutinesProvider(ctx.read<AuthProvider>()),
+                        child: QuickCreateExerciseDialog(
+                          initialMuscleGroupId: _selectedGroup?.id,
+                        ),
                       ),
                     );
                     if (created != null && mounted) {

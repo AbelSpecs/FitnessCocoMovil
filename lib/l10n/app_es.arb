@@ -1098,5 +1098,8 @@
   },
   "profileRemovingBanner": "Eliminando banner...",
   "profileBannerRemovedSuccess": "Banner eliminado correctamente",
-  "profileBannerRemoveError": "Error al eliminar el banner"
+  "profileBannerRemoveError": "Error al eliminar el banner",
+
+  "exerciseTagVariant": "Variante",
+  "exerciseTagBase": "Base"
 }

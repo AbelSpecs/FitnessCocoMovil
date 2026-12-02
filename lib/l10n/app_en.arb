@@ -800,5 +800,8 @@
   "profileBannerUploadError": "Error uploading banner: {error}",
   "profileRemovingBanner": "Removing banner...",
   "profileBannerRemovedSuccess": "Banner removed successfully",
-  "profileBannerRemoveError": "Error removing banner"
+  "profileBannerRemoveError": "Error removing banner",
+
+  "exerciseTagVariant": "Variant",
+  "exerciseTagBase": "Base"
 }
