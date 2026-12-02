@@ -223,19 +223,28 @@ class AuthProvider extends ChangeNotifier {
         bool? syncedIsAdmin = data['isAdmin'] is bool
             ? data['isAdmin'] as bool
             : null;
+        bool? syncedIsSupervisor = data['isSupervisor'] is bool
+            ? data['isSupervisor'] as bool
+            : null;
 
-        if (syncedIsAdmin == null) {
+        if (syncedIsAdmin == null || syncedIsSupervisor == null) {
           try {
             final base = await UserService.getUser(_user!.id.toString());
             final baseData = base['data'] as Map<String, dynamic>?;
-            if (baseData != null && baseData['isAdmin'] is bool) {
-              syncedIsAdmin = baseData['isAdmin'] as bool;
+            if (baseData != null) {
+              if (syncedIsAdmin == null && baseData['isAdmin'] is bool) {
+                syncedIsAdmin = baseData['isAdmin'] as bool;
+              }
+              if (syncedIsSupervisor == null && baseData['isSupervisor'] is bool) {
+                syncedIsSupervisor = baseData['isSupervisor'] as bool;
+              }
             }
           } catch (_) {}
         }
 
         _user = _user!.copyWith(
           isAdmin: syncedIsAdmin,
+          isSupervisor: syncedIsSupervisor,
           profilePictureKey: profileKey,
           profilePictureUrl: profileUrl,
           bannerPictureKey: bannerKey,

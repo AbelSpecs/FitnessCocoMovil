@@ -474,16 +474,17 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                     (context, index) {
                       final item = items[index];
                       final auth = context.read<AuthProvider>();
-                      final canManage = canManageExercise(item, auth.user);
+                      final canEdit = canManageExercise(item, auth.user);
+                      final canDelete = canDeleteExercise(item, auth.user);
 
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 14.0),
                         child: ExerciseCard(
                           exercise: item,
-                          isOwner: canManage,
+                          isOwner: canEdit || canDelete,
                           onPlayVideo: () => ExerciseVideoModal.show(context, item),
-                          onEdit: canManage ? () => ExerciseFormSheet.show(context, exercise: item) : null,
-                          onDelete: canManage ? () => _confirmDelete(context, item) : null,
+                          onEdit: canEdit ? () => ExerciseFormSheet.show(context, exercise: item) : null,
+                          onDelete: canDelete ? () => _confirmDelete(context, item) : null,
                         ),
                       );
                     },
