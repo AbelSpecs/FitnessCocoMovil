@@ -62,16 +62,16 @@ class ReleaseNotesService {
   }
 
   /// Obtiene las notas de la versión actual instalada (o la más reciente si coincide)
-  Future<ReleaseNote> getCurrentOrLatestRelease() async {
+  Future<ReleaseNote> getCurrentOrLatestRelease({String langCode = 'es'}) async {
     final current = await getCurrentAppVersion();
-    final match = ReleaseNotesCatalog.getByVersion(current);
-    return match ?? ReleaseNotesCatalog.latestRelease;
+    final match = ReleaseNotesCatalog.getByVersion(current, langCode: langCode);
+    return match ?? ReleaseNotesCatalog.latestReleaseForLocale(langCode);
   }
 
   /// Obtiene la lista de todas las versiones que el usuario aún no ha visto
-  Future<List<ReleaseNote>> getPendingReleases() async {
+  Future<List<ReleaseNote>> getPendingReleases({String langCode = 'es'}) async {
     final lastSeen = await getLastSeenVersion();
-    return ReleaseNotesCatalog.getUnseenReleases(lastSeen);
+    return ReleaseNotesCatalog.getUnseenReleases(lastSeen, langCode: langCode);
   }
 
   /// Marca una versión específica como vista

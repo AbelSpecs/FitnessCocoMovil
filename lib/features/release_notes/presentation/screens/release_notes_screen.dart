@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
+import 'package:pyrosfitmovil/core/providers/locale_provider.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/models/release_note_model.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/release_notes_catalog.dart';
 import 'package:pyrosfitmovil/theme/app_theme.dart';
@@ -12,7 +14,7 @@ class ReleaseNotesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final langCode = Localizations.localeOf(context).languageCode;
+    final langCode = context.watch<LocaleProvider>().effectiveLanguageCode;
     final releases = ReleaseNotesCatalog.allReleasesForLocale(langCode);
 
     return Scaffold(
@@ -48,7 +50,7 @@ class ReleaseNotesScreen extends StatelessWidget {
   Widget _buildReleaseCard(
       BuildContext context, ReleaseNote release, bool isLatest) {
     final l10n = context.l10n;
-    final localeCode = Localizations.localeOf(context).languageCode;
+    final localeCode = context.watch<LocaleProvider>().effectiveLanguageCode;
     final formattedDate =
         DateFormat('d MMMM yyyy', localeCode).format(release.releaseDate);
 

@@ -14,6 +14,41 @@ class ReleaseNotesCatalog {
   static final List<ReleaseNote> _releases = [
     ReleaseNote(
       version: '1.0.0',
+      buildNumber: 18,
+      releaseDate: DateTime(2026, 12, 2),
+      title: 'Nuevo soporte de idiomas y mejoras en ejercicios',
+      subtitle:
+          'Ahora puedes usar PyrosFit en español o inglés y disfrutar de un catálogo de ejercicios más claro y ordenado.',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'PyrosFit ahora en Español e Inglés',
+          description:
+              'Puedes elegir tu idioma preferido desde tu perfil para navegar por toda la app como prefieras.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.language,
+        ),
+        const ReleaseItem(
+          title: 'Ejercicios mejor identificados',
+          description:
+              'Ahora es más fácil distinguir entre los ejercicios de la biblioteca base y los personalizados al armar rutinas.',
+          type: ReleaseItemType.improvement,
+          audience: TargetAudience.all,
+          icon: Icons.label_outline,
+        ),
+        const ReleaseItem(
+          title: 'Mejoras en la lista de ejercicios y estabilidad',
+          description:
+              'Ajustamos la organización de ejercicios para que veas siempre tu catálogo y la biblioteca base, junto con mejoras generales.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.build_circle_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
       buildNumber: 17,
       releaseDate: DateTime(2026, 11, 25),
       title: 'Modificación de campos en la edición de perfil',
@@ -219,6 +254,41 @@ class ReleaseNotesCatalog {
   static final List<ReleaseNote> _releasesEn = [
     ReleaseNote(
       version: '1.0.0',
+      buildNumber: 18,
+      releaseDate: DateTime(2026, 12, 2),
+      title: 'New language support & exercise improvements',
+      subtitle:
+          'You can now use PyrosFit in Spanish or English and enjoy a clearer, better-organized exercise catalog.',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'PyrosFit now in Spanish & English',
+          description:
+              'Choose your preferred language right from your profile to browse the entire app your way.',
+          type: ReleaseItemType.feature,
+          audience: TargetAudience.all,
+          icon: Icons.language,
+        ),
+        const ReleaseItem(
+          title: 'Clearer exercise labels',
+          description:
+              'It is now easier to tell base library exercises apart from custom ones when building routines.',
+          type: ReleaseItemType.improvement,
+          audience: TargetAudience.all,
+          icon: Icons.label_outline,
+        ),
+        const ReleaseItem(
+          title: 'Exercise filtering & stability fixes',
+          description:
+              'Improved exercise organization so you always see only your catalog and the base library, along with general improvements.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.build_circle_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
       buildNumber: 17,
       releaseDate: DateTime(2026, 11, 25),
       title: 'Profile editing field updates',
@@ -411,18 +481,23 @@ class ReleaseNotesCatalog {
     ),
   ];
 
+  static String _normalizeLangCode(String langCode) {
+    final base = langCode.trim().toLowerCase().split('_').first.split('-').first;
+    return base == 'es' ? 'es' : 'en';
+  }
+
   /// Obtiene la lista completa de versiones localizada según el código de idioma.
   static List<ReleaseNote> allReleasesForLocale(String langCode) =>
-      List.unmodifiable(langCode == 'es' ? _releases : _releasesEn);
+      List.unmodifiable(_normalizeLangCode(langCode) == 'es' ? _releases : _releasesEn);
 
   /// Obtiene la nota de lanzamiento más reciente localizada según el idioma.
   static ReleaseNote latestReleaseForLocale(String langCode) =>
-      langCode == 'es' ? _releases.first : _releasesEn.first;
+      _normalizeLangCode(langCode) == 'es' ? _releases.first : _releasesEn.first;
 
   /// Devuelve la versión traducida de [note] si existe en el catálogo para [langCode].
   static ReleaseNote localizeRelease(ReleaseNote note, String langCode) {
-    if (langCode == 'es') return note;
-    return _releasesEn
+    final targetList = _normalizeLangCode(langCode) == 'es' ? _releases : _releasesEn;
+    return targetList
             .where((r) => r.fullVersion == note.fullVersion)
             .firstOrNull ??
         note;
@@ -432,27 +507,32 @@ class ReleaseNotesCatalog {
   static ReleaseNote get latestRelease => _releases.first;
 
   /// Busca las notas de una versión específica (ej. "1.0.0" o "1.0.0+8").
-  static ReleaseNote? getByVersion(String version) {
+  static ReleaseNote? getByVersion(String version, {String langCode = 'es'}) {
     try {
+      final list = _normalizeLangCode(langCode) == 'es' ? _releases : _releasesEn;
       final clean = version.replaceAll('v', '').trim();
-      final exactMatch = _releases.where((r) => r.fullVersion == clean).firstOrNull;
+      final exactMatch = list.where((r) => r.fullVersion == clean).firstOrNull;
       if (exactMatch != null) return exactMatch;
 
       final semver = clean.split('+').first;
-      return _releases.firstWhere((r) => r.version == semver);
+      return list.firstWhere((r) => r.version == semver);
     } catch (_) {
       return null;
     }
   }
 
   /// Retorna las versiones que son posteriores a la última versión que vio el usuario.
-  static List<ReleaseNote> getUnseenReleases(String? lastSeenVersion) {
+  static List<ReleaseNote> getUnseenReleases(
+    String? lastSeenVersion, {
+    String langCode = 'es',
+  }) {
+    final list = _normalizeLangCode(langCode) == 'es' ? _releases : _releasesEn;
     if (lastSeenVersion == null || lastSeenVersion.isEmpty) {
-      return [_releases.first];
+      return [list.first];
     }
 
     final unseen = <ReleaseNote>[];
-    for (final release in _releases) {
+    for (final release in list) {
       if (release.fullVersion == lastSeenVersion || release.version == lastSeenVersion) {
         break;
       }

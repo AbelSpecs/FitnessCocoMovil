@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:pyrosfitmovil/core/extensions/l10n_extension.dart';
+import 'package:pyrosfitmovil/core/providers/locale_provider.dart';
 import 'package:pyrosfitmovil/features/auth/presentation/controllers/auth_provider.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/models/release_note_model.dart';
 import 'package:pyrosfitmovil/features/release_notes/data/release_notes_catalog.dart';
@@ -28,7 +29,8 @@ class WhatsNewBottomSheet extends StatelessWidget {
       return false;
     }
 
-    final latestRelease = await service.getCurrentOrLatestRelease();
+    final langCode = context.read<LocaleProvider>().effectiveLanguageCode;
+    final latestRelease = await service.getCurrentOrLatestRelease(langCode: langCode);
     if (!context.mounted) return false;
 
     await show(
@@ -49,7 +51,10 @@ class WhatsNewBottomSheet extends StatelessWidget {
     ReleaseNote? releaseNote,
     VoidCallback? onDismiss,
   }) async {
-    final note = releaseNote ?? ReleaseNotesCatalog.latestRelease;
+    final langCode = context.read<LocaleProvider>().effectiveLanguageCode;
+    final note = releaseNote != null
+        ? ReleaseNotesCatalog.localizeRelease(releaseNote, langCode)
+        : ReleaseNotesCatalog.latestReleaseForLocale(langCode);
     final service = ReleaseNotesService.instance;
     service.isWhatsNewOpen.value = true;
 
@@ -71,7 +76,7 @@ class WhatsNewBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final localeCode = Localizations.localeOf(context).languageCode;
+    final localeCode = context.watch<LocaleProvider>().effectiveLanguageCode;
     final localizedNote =
         ReleaseNotesCatalog.localizeRelease(releaseNote, localeCode);
     final formattedDate =
