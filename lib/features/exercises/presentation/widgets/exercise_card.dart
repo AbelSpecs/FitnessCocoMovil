@@ -179,19 +179,21 @@ class ExerciseCard extends StatelessWidget {
                       ),
                     ],
                     const Spacer(),
-                    if (isOwner) ...[
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined, size: 18, color: Colors.white70),
-                        onPressed: onEdit,
-                        tooltip: l10n.exerciseEditTooltip,
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
-                        onPressed: onDelete,
-                        tooltip: l10n.exerciseDeleteTooltip,
-                        visualDensity: VisualDensity.compact,
-                      ),
+                    if (isOwner && (onEdit != null || onDelete != null)) ...[
+                      if (onEdit != null)
+                        IconButton(
+                          icon: const Icon(Icons.edit_outlined, size: 18, color: Colors.white70),
+                          onPressed: onEdit,
+                          tooltip: l10n.exerciseEditTooltip,
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      if (onDelete != null)
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
+                          onPressed: onDelete,
+                          tooltip: l10n.exerciseDeleteTooltip,
+                          visualDensity: VisualDensity.compact,
+                        ),
                     ] else ...[
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),

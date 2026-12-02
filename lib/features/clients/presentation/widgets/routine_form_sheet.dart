@@ -1,3 +1,4 @@
+import 'package:pyrosfitmovil/core/widgets/exercise_dropdown_item.dart';
 import 'package:pyrosfitmovil/core/widgets/rest_time_input_field.dart';
 import 'package:pyrosfitmovil/core/utils/weight_utils.dart';
 import 'package:pyrosfitmovil/core/widgets/weight_input_field.dart';
@@ -505,8 +506,7 @@ class _RoutineFormSheetState extends State<RoutineFormSheet> {
                 items: exerciseItems
                     .map((e) => DropdownMenuItem(
                           value: e,
-                          child: Text(e.name,
-                              style: const TextStyle(fontSize: 14)),
+                          child: ExerciseDropdownItem(exercise: e),
                         ))
                     .toList(),
                 onChanged: (ExerciseModel? data) {

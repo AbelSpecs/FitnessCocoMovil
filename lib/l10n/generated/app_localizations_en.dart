@@ -2605,4 +2605,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileBannerRemoveError => 'Error removing banner';
+
+  @override
+  String get exerciseTagVariant => 'Variant';
+
+  @override
+  String get exerciseTagBase => 'Base';
 }

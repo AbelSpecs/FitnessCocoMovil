@@ -4670,6 +4670,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Error al eliminar el banner'**
   String get profileBannerRemoveError;
+
+  /// No description provided for @exerciseTagVariant.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante'**
+  String get exerciseTagVariant;
+
+  /// No description provided for @exerciseTagBase.
+  ///
+  /// In es, this message translates to:
+  /// **'Base'**
+  String get exerciseTagBase;
 }
 
 class _AppLocalizationsDelegate

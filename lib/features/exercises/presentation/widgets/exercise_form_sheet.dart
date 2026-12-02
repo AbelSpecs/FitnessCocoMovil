@@ -101,12 +101,12 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
 
     final l10n = context.l10n;
     final authUser = context.read<AuthProvider>().user;
-    final isAdmin = isAdminUser(authUser);
+    final canEditGeneral = canEditGeneralExercises(authUser);
     final currentUserId = authUser?.id;
     final coachId = authUser?.coachId ?? authUser?.id ?? 1;
     final exProvider = context.read<ExercisesProvider>();
 
-    if (widget.exercise != null && isGeneralExercise(widget.exercise!) && !isAdmin) {
+    if (widget.exercise != null && isGeneralExercise(widget.exercise!) && !canEditGeneral) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.exerciseFormAdminOnlyGeneralError),
@@ -170,7 +170,7 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
         );
       } else {
         // Create mode
-        final createAsGeneral = isAdmin && !_isCustom;
+        final createAsGeneral = canEditGeneral && !_isCustom;
         final targetCoachId = createAsGeneral ? null : coachId;
         final targetIsCustom = createAsGeneral ? false : true;
 
@@ -630,8 +630,8 @@ class _ExerciseFormSheetState extends State<ExerciseFormSheet> {
               ),
               const SizedBox(height: 12),
 
-              // Switch Publicar como ejercicio general (solo Admin en modo creación)
-              if (!isEditing && isAdminUser(context.read<AuthProvider>().user))
+              // Switch Publicar como ejercicio general (Admin y Supervisor en modo creación)
+              if (!isEditing && canEditGeneralExercises(context.read<AuthProvider>().user))
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(l10n.exerciseFormPublishGeneralTitle, style: const TextStyle(color: Colors.white, fontSize: 13)),

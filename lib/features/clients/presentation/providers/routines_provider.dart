@@ -107,8 +107,11 @@ class RoutinesProvider extends ChangeNotifier {
 
   Future<void> loadExercisesForMuscleGroup(int muscleGroupId) async {
     try {
-      final rawData =
-          await RoutineService.getExerciseByMuscleGroupId(muscleGroupId);
+      final coachId = resolveCoachIdForExerciseQuery(authProvider.user);
+      final rawData = await RoutineService.getExerciseByMuscleGroupId(
+        muscleGroupId,
+        coachId: coachId,
+      );
       if (rawData != null) {
         final list = rawData.map((e) => ExerciseModel.fromJson(e)).toList();
         _exercises = filterExercisesForUser(list, authProvider.user, _currentStudentId);
@@ -183,14 +186,20 @@ class RoutinesProvider extends ChangeNotifier {
     String? description,
   }) async {
     try {
-      final coachId = authProvider.user?.coachId;
-      if (coachId == null) return null;
+      final user = authProvider.user;
+      final isIndependent = isUserIndependent(user);
+      final coachId = isIndependent
+          ? ((user?.coachId != null && user!.coachId! > 0)
+              ? user.coachId
+              : (user?.myCoachId != null && user!.myCoachId! > 0 ? user.myCoachId : null))
+          : user?.coachId;
+      if (!isIndependent && coachId == null) return null;
 
       final data = {
         "exercise": {
           "coachId": coachId,
           "name": name.trim(),
-          "description": "",
+          "description": description?.trim() ?? "",
           "muscleGroupId": muscleGroupId,
           "videoKey": videoKey?.trim().isNotEmpty == true ? videoKey!.trim() : null,
           "videoUrl": videoUrl?.trim().isNotEmpty == true ? videoUrl!.trim() : null,
@@ -200,7 +209,7 @@ class RoutinesProvider extends ChangeNotifier {
 
       final response = await RoutineService.postExercise(
         data,
-        userId: authProvider.user?.id,
+        userId: user?.id,
       );
       if (response != null) {
         await loadExercisesForMuscleGroup(muscleGroupId);
@@ -210,6 +219,7 @@ class RoutinesProvider extends ChangeNotifier {
             id: response['id'] ?? response['exercise']?['id'] ?? 0,
             coachId: coachId,
             name: name.trim(),
+            description: description?.trim(),
             muscleGroupId: muscleGroupId,
             videoKey: videoKey,
             videoUrl: videoUrl,

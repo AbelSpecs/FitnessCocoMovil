@@ -134,6 +134,7 @@ class _LoginPageState extends State<LoginPage> {
         coachId: coachId != 0 ? coachId : null,
         myCoachId: myCoachId != 0 ? myCoachId : null,
         isAdmin: data['isAdmin'] == true || userMap?['isAdmin'] == true,
+        isSupervisor: data['isSupervisor'] == true || userMap?['isSupervisor'] == true,
         email: userMap?['email'] as String?,
         firstName: userMap?['firstName'] as String?,
         role: role,

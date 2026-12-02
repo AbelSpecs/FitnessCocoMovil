@@ -2624,4 +2624,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileBannerRemoveError => 'Error al eliminar el banner';
+
+  @override
+  String get exerciseTagVariant => 'Variante';
+
+  @override
+  String get exerciseTagBase => 'Base';
 }
