@@ -101,10 +101,8 @@ class AuthProvider extends ChangeNotifier {
   bool get isInitialized => _isInitialized;
   bool get isAuthenticated => _token != null;
 
-  // Constructor: Al instanciarse, lee automáticamente el disco (Equivalente a tu inicialización nativa)
-  AuthProvider() {
-    initAuth();
-  }
+  // Constructor: la inicialización explícita se ejecuta mediante initAuth() en main.dart
+  AuthProvider();
 
   /// Inicializa y recupera la sesión asíncronamente (Equivalente al getAuth/lectura inicial)
   Future<void> initAuth() async {
@@ -113,15 +111,26 @@ class AuthProvider extends ChangeNotifier {
       final tokenData = await _safeRead("pyrosfit_token");
       final userData = await _safeRead("pyrosfit_user");
 
-      if (tokenData != null && userData != null) {
-        _token = tokenData;
-        _user = UserAuth.fromJson(jsonDecode(userData));
-        // Sincronizar en segundo plano fotos y detalles actualizados
-        refreshUserProfile();
-        NotificationService.syncTokenWithBackend(userId: _user?.id);
+      if (tokenData != null && tokenData.isNotEmpty && userData != null && userData.isNotEmpty) {
+        final decoded = jsonDecode(userData);
+        if (decoded is Map<String, dynamic>) {
+          final parsedUser = UserAuth.fromJson(decoded);
+          _token = tokenData;
+          _user = parsedUser;
+          // Sincronizar en segundo plano fotos y detalles actualizados
+          refreshUserProfile();
+          NotificationService.syncTokenWithBackend(userId: _user?.id);
+        } else {
+          await _safeDelete("pyrosfit_token");
+          await _safeDelete("pyrosfit_user");
+        }
       }
     } catch (e) {
-      debugPrint("Error inicializando autenticación: $e");
+      debugPrint("Error inicializando autenticación (limpiando sesión corrupta): $e");
+      _token = null;
+      _user = null;
+      await _safeDelete("pyrosfit_token");
+      await _safeDelete("pyrosfit_user");
     } finally {
       _isInitialized = true;
       notifyListeners();

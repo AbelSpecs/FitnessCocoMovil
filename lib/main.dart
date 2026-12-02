@@ -24,12 +24,25 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   const envFile = kReleaseMode ? '.env.production' : '.env.development';
-  await dotenv.load(fileName: envFile);
-  await initializeDateFormatting('es', null);
-  await initializeDateFormatting('en', null);
+  try {
+    await dotenv.load(fileName: envFile);
+  } catch (e) {
+    debugPrint('Aviso al cargar $envFile: $e');
+  }
+
+  try {
+    await initializeDateFormatting('es', null);
+    await initializeDateFormatting('en', null);
+  } catch (e) {
+    debugPrint('Aviso al inicializar formato de fechas: $e');
+  }
 
   final localeProvider = LocaleProvider();
-  await localeProvider.init();
+  try {
+    await localeProvider.init();
+  } catch (e) {
+    debugPrint('Aviso al inicializar idioma: $e');
+  }
 
   try {
     await Firebase.initializeApp();
@@ -40,7 +53,11 @@ Future<void> main() async {
 
   // Inicializar y esperar la sesión guardada ANTES de inicializar el router y los widgets
   final authProvider = AuthProvider();
-  await authProvider.initAuth();
+  try {
+    await authProvider.initAuth();
+  } catch (e) {
+    debugPrint('Aviso al inicializar sesión: $e');
+  }
 
   final router = AppRouter.createRouter(authProvider);
 

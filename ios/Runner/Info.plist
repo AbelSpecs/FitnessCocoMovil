@@ -55,5 +55,36 @@
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>FLTEnableImpeller</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>PyrosFit necesita acceso a tu cámara para tomar fotos de perfil, escanear códigos QR y grabar videos de ejercicios.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PyrosFit necesita acceso a tu galería para seleccionar fotos de perfil, banners y videos demostrativos de ejercicios.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>PyrosFit necesita permiso para guardar imágenes o comprobantes en tu galería.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PyrosFit necesita acceso al micrófono al grabar videos demostrativos de ejercicios.</string>
 </dict>
 </plist>
