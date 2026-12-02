@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:pyrosfitmovil/features/exercises/presentation/controllers/exercises_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -39,22 +40,15 @@ Future<void> main() async {
 
   final localeProvider = LocaleProvider();
   try {
-    await localeProvider.init();
+    await localeProvider.init().timeout(const Duration(seconds: 3));
   } catch (e) {
     debugPrint('Aviso al inicializar idioma: $e');
-  }
-
-  try {
-    await Firebase.initializeApp();
-    await NotificationService.initialize();
-  } catch (e) {
-    debugPrint('Aviso al inicializar Firebase/Notificaciones: $e');
   }
 
   // Inicializar y esperar la sesión guardada ANTES de inicializar el router y los widgets
   final authProvider = AuthProvider();
   try {
-    await authProvider.initAuth();
+    await authProvider.initAuth().timeout(const Duration(seconds: 3));
   } catch (e) {
     debugPrint('Aviso al inicializar sesión: $e');
   }
@@ -70,6 +64,18 @@ Future<void> main() async {
     ],
     child: MyApp(router: router),
   ));
+
+  // Inicializar Firebase y notificaciones DESPUÉS de montar la UI para nunca bloquear el primer frame en iOS
+  unawaited(_initFirebaseAndNotifications());
+}
+
+Future<void> _initFirebaseAndNotifications() async {
+  try {
+    await Firebase.initializeApp();
+    await NotificationService.initialize();
+  } catch (e) {
+    debugPrint('Aviso al inicializar Firebase/Notificaciones: $e');
+  }
 }
 
 class MyApp extends StatelessWidget {
