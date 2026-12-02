@@ -180,10 +180,14 @@ class _AddStudentDailyExerciseSheetState
       _selectedExercise = null;
     });
     try {
-      final raw = await RoutineService.getExerciseByMuscleGroupId(groupId);
+      final auth = context.read<AuthProvider>();
+      final coachId = resolveCoachIdForExerciseQuery(auth.user);
+      final raw = await RoutineService.getExerciseByMuscleGroupId(
+        groupId,
+        coachId: coachId,
+      );
       if (raw != null && mounted) {
         final list = raw.map((e) => ExerciseModel.fromJson(e)).toList();
-        final auth = context.read<AuthProvider>();
         final filtered = filterExercisesForUser(list, auth.user, widget.studentId);
         setState(() {
           _exercises = filtered;

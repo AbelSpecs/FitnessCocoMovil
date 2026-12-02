@@ -18,9 +18,16 @@ class RoutineService {
   }
 
   // Exercises
-  static Future<List<dynamic>?> getExerciseByMuscleGroupId(int id) async {
+  static Future<List<dynamic>?> getExerciseByMuscleGroupId(
+    int id, {
+    int? coachId,
+  }) async {
     try {
-      final response = await _api.get('/Exercises/muscle-group/$id');
+      final response = await _api.get(
+        '/Exercises/muscle-group/$id',
+        queryParameters:
+            coachId != null && coachId > 0 ? {'coachId': coachId} : null,
+      );
       if (response.data != null && response.data['data'] != null) {
         return response.data['data'] as List<dynamic>;
       }

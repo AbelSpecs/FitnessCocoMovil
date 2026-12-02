@@ -220,9 +220,19 @@ class AuthProvider extends ChangeNotifier {
             ? StorageService.getServeUrl(bannerKey)
             : null;
 
-        final bool? syncedIsAdmin = data['isAdmin'] is bool
+        bool? syncedIsAdmin = data['isAdmin'] is bool
             ? data['isAdmin'] as bool
             : null;
+
+        if (syncedIsAdmin == null) {
+          try {
+            final base = await UserService.getUser(_user!.id.toString());
+            final baseData = base['data'] as Map<String, dynamic>?;
+            if (baseData != null && baseData['isAdmin'] is bool) {
+              syncedIsAdmin = baseData['isAdmin'] as bool;
+            }
+          } catch (_) {}
+        }
 
         _user = _user!.copyWith(
           isAdmin: syncedIsAdmin,

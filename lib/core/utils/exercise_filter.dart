@@ -68,17 +68,41 @@ String cleanExerciseDescription(String? description) {
   return text;
 }
 
+/// Resuelve el `coachId` que debe enviarse al backend al consultar ejercicios por grupo muscular.
+/// - Entrenador real: su propio `coachId`.
+/// - Cliente con entrenador asignado: `myCoachId`.
+/// - Cliente independiente: `null` (sus ejercicios custom se guardan con `coachId = null` y se filtran por `[studentId:X]`).
+int? resolveCoachIdForExerciseQuery(UserAuth? user) {
+  if (user == null || isUserIndependent(user)) return null;
+  if (user.role == Role.coach) {
+    return (user.coachId != null && user.coachId! > 0) ? user.coachId : null;
+  }
+  return (user.myCoachId != null && user.myCoachId! > 0) ? user.myCoachId : null;
+}
+
 /// Filtra la lista de ejercicios según el usuario y alcance:
-/// - Si es entrenador o cliente con entrenador asignado: no filtra por studentId (ve el catálogo normal).
-/// - Si es cliente independiente: ve todos los ejercicios del sistema (isCustom = false)
-///   y ÚNICAMENTE sus propios ejercicios personalizados (que contienen su studentId en la descripción).
+/// - Entrenador: ve la biblioteca base de PyrosFit (`!isCustom && coachId == null`) y sus propios ejercicios (`coachId == user.coachId`).
+/// - Cliente con entrenador asignado: ve la biblioteca base y los ejercicios de su entrenador (`coachId == user.myCoachId`).
+/// - Cliente independiente: ve la biblioteca base y ÚNICAMENTE sus propios ejercicios personalizados (`[studentId:X]` en la descripción).
 List<ExerciseModel> filterExercisesForUser(
   List<ExerciseModel> exercisesList,
   UserAuth? user, [
   int? currentStudentId,
 ]) {
+  bool isBaseLibrary(ExerciseModel exercise) =>
+      !exercise.isCustom && (exercise.coachId == null || exercise.coachId == 0);
+
   if (!isUserIndependent(user)) {
-    return exercisesList;
+    final effectiveCoachId = resolveCoachIdForExerciseQuery(user);
+    return exercisesList.where((exercise) {
+      if (isBaseLibrary(exercise)) {
+        return true;
+      }
+      if (effectiveCoachId != null && effectiveCoachId > 0) {
+        return exercise.coachId == effectiveCoachId;
+      }
+      return false;
+    }).toList();
   }
 
   final effectiveId = (currentStudentId != null && currentStudentId != 0)
@@ -87,7 +111,7 @@ List<ExerciseModel> filterExercisesForUser(
 
   return exercisesList.where((exercise) {
     // 1. Ejercicios globales / base de PyrosFit: visibles para todos
-    if (!exercise.isCustom) {
+    if (isBaseLibrary(exercise)) {
       return true;
     }
 

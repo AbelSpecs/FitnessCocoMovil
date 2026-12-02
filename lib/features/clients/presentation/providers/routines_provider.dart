@@ -107,8 +107,11 @@ class RoutinesProvider extends ChangeNotifier {
 
   Future<void> loadExercisesForMuscleGroup(int muscleGroupId) async {
     try {
-      final rawData =
-          await RoutineService.getExerciseByMuscleGroupId(muscleGroupId);
+      final coachId = resolveCoachIdForExerciseQuery(authProvider.user);
+      final rawData = await RoutineService.getExerciseByMuscleGroupId(
+        muscleGroupId,
+        coachId: coachId,
+      );
       if (rawData != null) {
         final list = rawData.map((e) => ExerciseModel.fromJson(e)).toList();
         _exercises = filterExercisesForUser(list, authProvider.user, _currentStudentId);
