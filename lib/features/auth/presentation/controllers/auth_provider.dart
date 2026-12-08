@@ -119,7 +119,9 @@ class AuthProvider extends ChangeNotifier {
           _user = parsedUser;
           // Sincronizar en segundo plano fotos y detalles actualizados
           refreshUserProfile();
-          NotificationService.syncTokenWithBackend(userId: _user?.id);
+          if (NotificationService.isInitialized) {
+            NotificationService.syncTokenWithBackend(userId: _user?.id);
+          }
         } else {
           await _safeDelete("pyrosfit_token");
           await _safeDelete("pyrosfit_user");

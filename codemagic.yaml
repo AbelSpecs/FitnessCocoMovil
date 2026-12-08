@@ -14,11 +14,6 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
-      - name: Set up code signing
-        script: |
-          keychain initialize
-          keychain add-certificates
-          xcode-project use-profiles
       - name: Generate production environment file
         script: |
           echo "Creando .env.production para modo Release..."
@@ -27,34 +22,45 @@ workflows:
           EOF
           echo "Contenido generado (verificación):"
           cat .env.production
-      - name: Debug and Verify Profiles
+      - name: Get Flutter packages
+        script: |
+          flutter packages pub get
+      - name: Set up code signing
+        script: |
+          keychain initialize
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Verify Provisioning Profile and APNs Entitlement
         script: |
           echo "=== Listando perfiles en el sistema ==="
           ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
           echo "=== Listando identidades en Keychain ==="
           security find-identity -v -p codesigning || true
-      - name: Get Flutter packages
-        script: |
-          flutter packages pub get
-      - name: Build iOS Archive (no codesign)
-        script: |
-          flutter build ipa --release --no-codesign
-      - name: Export and Sign IPA
-        script: |
-          # 1. Localizar el perfil instalado
-          PROFILE_PATH=$(find "$HOME/Library/MobileDevice/Provisioning Profiles" -name "*.mobileprovision" | head -n 1)
 
+          PROFILE_PATH=$(find "$HOME/Library/MobileDevice/Provisioning Profiles" -name "*.mobileprovision" | head -n 1)
           if [ -z "$PROFILE_PATH" ]; then
             echo "ERROR CRÍTICO: No se encontró ningún archivo .mobileprovision en la máquina virtual."
             exit 1
           fi
 
-          echo "Ruta encontrada: $PROFILE_PATH"
-          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /dev/stdin <<< $(security cms -D -i "$PROFILE_PATH"))
-          echo "Nombre del Perfil: $PROFILE_NAME"
+          echo "=== Entitlements del Provisioning Profile ==="
+          security cms -D -i "$PROFILE_PATH" > /tmp/profile.plist
+          /usr/libexec/PlistBuddy -c "Print :Entitlements" /tmp/profile.plist || true
 
-          # 2. Generar el export options válido
-          cat <<EOF > /Users/builder/custom_export_options.plist
+          APS_ENV=$(/usr/libexec/PlistBuddy -c "Print :Entitlements:aps-environment" /tmp/profile.plist 2>/dev/null || echo "")
+          if [ -z "$APS_ENV" ]; then
+            echo "ERROR CRÍTICO: El Provisioning Profile NO incluye aps-environment. Activa Push Notifications en el App ID com.geeksolutions.pyrosfit en Apple Developer y regenera el perfil de distribución."
+            exit 1
+          fi
+          echo "OK: Provisioning Profile incluye aps-environment = $APS_ENV"
+      - name: Build and Sign iOS IPA
+        script: |
+          EXPORT_OPTIONS="/Users/builder/export_options.plist"
+          if [ ! -f "$EXPORT_OPTIONS" ]; then
+            PROFILE_PATH=$(find "$HOME/Library/MobileDevice/Provisioning Profiles" -name "*.mobileprovision" | head -n 1)
+            security cms -D -i "$PROFILE_PATH" > /tmp/profile.plist
+            PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /tmp/profile.plist)
+            cat <<EOF > "$EXPORT_OPTIONS"
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
@@ -75,12 +81,34 @@ workflows:
           </dict>
           </plist>
           EOF
+          fi
 
-          # 3. Exportar IPA
-          xcodebuild -exportArchive \
-            -archivePath build/ios/archive/Runner.xcarchive \
-            -exportPath build/ios/ipa \
-            -exportOptionsPlist /Users/builder/custom_export_options.plist
+          echo "=== ExportOptions.plist usado ==="
+          cat "$EXPORT_OPTIONS"
+
+          # Compilar y firmar el archive directamente (sin --no-codesign) para incrustar Runner.entitlements (aps-environment)
+          flutter build ipa --release --export-options-plist="$EXPORT_OPTIONS"
+      - name: Verify Signed IPA Contains Push Entitlement
+        script: |
+          IPA_PATH=$(find build/ios/ipa -name "*.ipa" | head -n 1)
+          if [ -z "$IPA_PATH" ]; then
+            echo "ERROR CRÍTICO: No se generó el archivo .ipa"
+            exit 1
+          fi
+
+          rm -rf /tmp/verify_ipa
+          unzip -q "$IPA_PATH" -d /tmp/verify_ipa
+          APP_PATH=$(find /tmp/verify_ipa/Payload -maxdepth 1 -name "*.app" | head -n 1)
+
+          echo "=== Entitlements firmados dentro del IPA ==="
+          ENTITLEMENTS=$(codesign -d --entitlements - --xml "$APP_PATH" 2>/dev/null || codesign -d --entitlements :- "$APP_PATH" 2>/dev/null || true)
+          echo "$ENTITLEMENTS"
+
+          if ! echo "$ENTITLEMENTS" | grep -aq "aps-environment"; then
+            echo "ERROR CRÍTICO: El IPA final NO tiene aps-environment incrustado."
+            exit 1
+          fi
+          echo "OK: El IPA final contiene aps-environment correctamente firmado."
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

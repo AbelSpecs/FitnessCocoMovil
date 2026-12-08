@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
@@ -14,14 +15,20 @@ final _logger = Logger();
 /// Manejador de mensajes en segundo plano (requiere ser función de nivel superior con @pragma)
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp();
+  }
   _logger.i('Mensaje en segundo plano recibido: ${message.messageId}');
 }
 
 class NotificationService {
-  static final FirebaseMessaging _fcm = FirebaseMessaging.instance;
+  static FirebaseMessaging get _fcm => FirebaseMessaging.instance;
   static final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
+
+  static final Completer<void> _readyCompleter = Completer<void>();
+  static bool _isInitialized = false;
+  static bool get isInitialized => _isInitialized;
 
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'pyrosfit_high_importance_channel',
@@ -33,7 +40,12 @@ class NotificationService {
 
   /// Inicializa los escuchadores de Firebase Messaging y Notificaciones Locales
   static Future<void> initialize() async {
+    if (_isInitialized) return;
     try {
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp();
+      }
+
       // 1. Manejador en segundo plano
       FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
@@ -91,6 +103,11 @@ class NotificationService {
       // 5. Escuchar notificaciones cuando la app está abierta (Foreground)
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         _logger.i('Push recibido en primer plano: ${message.notification?.title}');
+        // En iOS, setForegroundNotificationPresentationOptions ya muestra el banner nativo
+        // cuando el mensaje trae payload `notification`. Evitamos duplicarlo con local notifications.
+        if (Platform.isIOS && message.notification != null) {
+          return;
+        }
         _showForegroundNotification(message);
       });
 
@@ -114,15 +131,23 @@ class NotificationService {
         _logger.i('FCM Token renovado');
         syncTokenWithBackend(tokenOverride: newToken);
       });
+
+      _isInitialized = true;
     } catch (e) {
       _logger.e('Error inicializando NotificationService: $e');
+    } finally {
+      if (!_readyCompleter.isCompleted) {
+        _readyCompleter.complete();
+      }
     }
   }
 
   /// Muestra banner emergente local cuando llega un mensaje con la app en primer plano
   static Future<void> _showForegroundNotification(RemoteMessage message) async {
     final notification = message.notification;
-    if (notification == null) return;
+    final title = notification?.title ?? message.data['title']?.toString();
+    final body = notification?.body ?? message.data['body']?.toString();
+    if (title == null && body == null) return;
 
     final androidDetails = AndroidNotificationDetails(
       _channel.id,
@@ -146,9 +171,9 @@ class NotificationService {
     );
 
     await _localNotifications.show(
-      notification.hashCode,
-      notification.title,
-      notification.body,
+      notification?.hashCode ?? message.hashCode,
+      title,
+      body,
       details,
       payload: jsonEncode(message.data),
     );
@@ -179,17 +204,38 @@ class NotificationService {
     String? languageOverride,
   }) async {
     try {
-      if (Platform.isIOS) {
+      // Esperar a que Firebase y NotificationService.initialize() completen
+      // (evita el error [core/no-app] cuando initAuth() corre antes de Firebase.initializeApp())
+      if (!_readyCompleter.isCompleted) {
+        await _readyCompleter.future.timeout(
+          const Duration(seconds: 12),
+          onTimeout: () {},
+        );
+      }
+
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp();
+      }
+
+      if (Platform.isIOS && (tokenOverride == null || tokenOverride.isEmpty)) {
         String? apnsToken;
         try {
           apnsToken = await _fcm.getAPNSToken();
           int attempts = 0;
-          while (apnsToken == null && attempts < 15) {
+          while (apnsToken == null && attempts < 20) {
             await Future.delayed(const Duration(milliseconds: 500));
             apnsToken = await _fcm.getAPNSToken();
             attempts++;
           }
-          _logger.i('Estado APNs Token iOS: ${apnsToken != null ? "obtenido ($attempts intentos)" : "no disponible aún"}');
+          _logger.i(
+            'Estado APNs Token iOS: ${apnsToken != null ? "obtenido ($attempts intentos)" : "no disponible tras $attempts intentos"}',
+          );
+          if (apnsToken == null) {
+            _logger.w(
+              'APNs token aún no disponible en iOS; se esperará a onTokenRefresh para registrar el token.',
+            );
+            return;
+          }
         } catch (e) {
           _logger.w('Error verificando APNs token: $e');
         }
@@ -199,7 +245,7 @@ class NotificationService {
       try {
         token = tokenOverride ?? await _fcm.getToken();
       } catch (e) {
-        _logger.e('Fallo al llamar FirebaseMessaging.getToken() en iOS: $e');
+        _logger.e('Fallo al llamar FirebaseMessaging.getToken(): $e');
         return;
       }
 
@@ -213,7 +259,10 @@ class NotificationService {
         try {
           const storage = FlutterSecureStorage(
             aOptions: AndroidOptions(resetOnError: true),
-            iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
+            iOptions: IOSOptions(
+              accessibility: KeychainAccessibility.first_unlock,
+              synchronizable: false,
+            ),
           );
           final userData = await storage.read(key: "pyrosfit_user");
           if (userData != null && userData.isNotEmpty) {
@@ -253,6 +302,7 @@ class NotificationService {
   /// Desvincula el token al cerrar sesión (Logout)
   static Future<void> unregisterToken() async {
     try {
+      if (Firebase.apps.isEmpty) return;
       final token = await _fcm.getToken();
       if (token == null || token.isEmpty) return;
 

@@ -66,13 +66,18 @@ Future<void> main() async {
   ));
 
   // Inicializar Firebase y notificaciones DESPUÉS de montar la UI para nunca bloquear el primer frame en iOS
-  unawaited(_initFirebaseAndNotifications());
+  unawaited(_initFirebaseAndNotifications(initialUserId: authProvider.user?.id));
 }
 
-Future<void> _initFirebaseAndNotifications() async {
+Future<void> _initFirebaseAndNotifications({int? initialUserId}) async {
   try {
-    await Firebase.initializeApp();
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp();
+    }
     await NotificationService.initialize();
+    if (initialUserId != null && initialUserId > 0) {
+      await NotificationService.syncTokenWithBackend(userId: initialUserId);
+    }
   } catch (e) {
     debugPrint('Aviso al inicializar Firebase/Notificaciones: $e');
   }
