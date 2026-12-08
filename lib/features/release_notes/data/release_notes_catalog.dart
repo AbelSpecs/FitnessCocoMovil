@@ -14,6 +14,25 @@ class ReleaseNotesCatalog {
   static final List<ReleaseNote> _releases = [
     ReleaseNote(
       version: '1.0.0',
+      buildNumber: 21,
+      releaseDate: DateTime(2026, 12, 7),
+      title: 'Notificaciones corregidas en iPhone',
+      subtitle:
+          'Mejoramos el registro y la recepción de notificaciones push en dispositivos iOS.',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Notificaciones push corregidas en iPhone',
+          description:
+              'Solucionamos el problema que impedía registrar y recibir notificaciones push en iPhone (iOS), mejorando además su visualización cuando la app está abierta.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.notifications_active_outlined,
+        ),
+      ],
+    ),
+    ReleaseNote(
+      version: '1.0.0',
       buildNumber: 18,
       releaseDate: DateTime(2026, 12, 2),
       title: 'Nuevo soporte de idiomas y mejoras en ejercicios',
@@ -252,6 +271,25 @@ class ReleaseNotesCatalog {
 
   /// Versión en inglés del catálogo histórico de novedades.
   static final List<ReleaseNote> _releasesEn = [
+    ReleaseNote(
+      version: '1.0.0',
+      buildNumber: 21,
+      releaseDate: DateTime(2026, 12, 7),
+      title: 'iPhone notifications fixed',
+      subtitle:
+          'Improved push notification registration and delivery on iOS devices.',
+      isMajor: false,
+      items: [
+        const ReleaseItem(
+          title: 'Fixed push notifications on iPhone',
+          description:
+              'Resolved the issue that prevented iPhone (iOS) devices from registering and receiving push notifications, and improved foreground alert handling.',
+          type: ReleaseItemType.fix,
+          audience: TargetAudience.all,
+          icon: Icons.notifications_active_outlined,
+        ),
+      ],
+    ),
     ReleaseNote(
       version: '1.0.0',
       buildNumber: 18,
